@@ -1,0 +1,27 @@
+# Python & environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Project data, checkpoints, and outputs (local only, never commit)
+checkpoints/
+results/
+data/
+*.pkl
+*.pt
+*.pth
+*.safetensors
+*.bin
+logs/
+runs/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

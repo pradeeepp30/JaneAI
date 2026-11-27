@@ -1,0 +1,128 @@
+# Ensemble ViT Deepfake Detector - Model Registry & Inference Configuration
+# Never hardcode class label semantics: each model's config.id2label is resolved
+# against the fake_labels / real_labels lists below (case-insensitive).
+
+models:
+  - name: "Deep-Fake-Detector-v2 (ViT)"
+    source: "prithivMLmods/Deep-Fake-Detector-v2-Model"
+    architecture: "vit"
+    enabled: true
+    weight: 1.0
+    fake_labels:
+      - "Deepfake"
+      - "fake"
+      - "1"
+    real_labels:
+      - "Realism"
+      - "real"
+      - "0"
+    replacements:
+      - "dima806/deepfake_vs_real_image_detection"
+      - "prithivMLmods/Deep-Fake-Detector-Model"
+
+  - name: "Deepfake-ViT (ashish-001)"
+    source: "ashish-001/deepfake-detection-using-ViT"
+    architecture: "vit"
+    enabled: true
+    weight: 1.0
+    # Model config omits id2label (defaults to LABEL_0/LABEL_1); model card specifies 0=Fake, 1=Real
+    fake_labels:
+      - "LABEL_0"
+      - "Fake"
+      - "fake"
+    real_labels:
+      - "LABEL_1"
+      - "Real"
+      - "real"
+    replacements:
+      - "prithivMLmods/Deep-Fake-Detector-v2-Model"
+      - "dima806/deepfake_vs_real_image_detection"
+
+  - name: "Deep-Fake-Detector-v1 (SigLIP)"
+    source: "prithivMLmods/Deep-Fake-Detector-Model"
+    architecture: "siglip"
+    enabled: false
+    weight: 0.9
+    fake_labels:
+      - "Fake"
+      - "fake"
+      - "Deepfake"
+    real_labels:
+      - "Real"
+      - "real"
+      - "Realism"
+    replacements:
+      - "prithivMLmods/Deep-Fake-Detector-v2-Model"
+
+  # Local fine-tuned checkpoints (auto-enabled when valid checkpoint files exist)
+  - name: "Fine-tuned ViT (Local)"
+    source: "checkpoints/vit"
+    architecture: "vit"
+    enabled: false
+    auto_enable_if_exists: true
+    weight: 1.2
+    fake_labels:
+      - "fake"
+      - "Fake"
+      - "Deepfake"
+      - "LABEL_1"
+    real_labels:
+      - "real"
+      - "Real"
+      - "Realism"
+      - "LABEL_0"
+
+  - name: "Fine-tuned Swin (Local)"
+    source: "checkpoints/swin"
+    architecture: "swin"
+    enabled: false
+    auto_enable_if_exists: true
+    weight: 1.2
+    fake_labels:
+      - "fake"
+      - "Fake"
+      - "Deepfake"
+      - "LABEL_1"
+    real_labels:
+      - "real"
+      - "Real"
+      - "Realism"
+      - "LABEL_0"
+
+  - name: "Fine-tuned DeiT (Local)"
+    source: "checkpoints/deit"
+    architecture: "deit"
+    enabled: false
+    auto_enable_if_exists: true
+    weight: 1.2
+    fake_labels:
+      - "fake"
+      - "Fake"
+      - "Deepfake"
+      - "LABEL_1"
+    real_labels:
+      - "real"
+      - "Real"
+      - "Realism"
+      - "LABEL_0"
+
+fusion:
+  default_method: "weighted_vote"   # soft_vote | weighted_vote | stacking
+  stacking_model_path: "checkpoints/meta.pkl"
+
+thresholds:
+  decision_threshold: 0.50
+  uncertain_low: 0.40
+  uncertain_high: 0.60
+
+video:
+  default_num_frames: 16
+  max_file_size_mb: 100
+  max_duration_sec: 60
+  default_aggregation: "mean"       # mean | topk_mean
+  topk_ratio: 0.25
+
+face_detection:
+  min_confidence: 0.85
+  margin_ratio: 0.25
+  min_face_size: 20
