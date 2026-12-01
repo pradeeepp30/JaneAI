@@ -1,0 +1,2 @@
+# Optional native JPEG coefficient reader for CAT-Net v2.
+jpeglib==1.0.2

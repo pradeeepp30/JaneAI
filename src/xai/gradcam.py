@@ -86,6 +86,17 @@ def _get_target_layer_and_transform(
     architecture: str,
 ) -> tuple[list[torch.nn.Module], Callable[[torch.Tensor], torch.Tensor]]:
     arch = architecture.strip().lower()
+    if arch == "dda":
+        return [hf_model.backbone.blocks[-1].norm1], lambda t: _reshape_vit_tokens(t, 1)
+    if arch == "bfree":
+        raise XAIError("B-Free uses five native-resolution views; its spatial explanation is not implemented. Select DDA for a whole-image explanation.")
+    if arch in {"gend_pe", "community_forensics"}:
+        backbone = hf_model.feature_extractor.backbone if arch == "gend_pe" else hf_model.vit
+        # Both released timm backbones have a CLS prefix; use the actual count.
+        return [backbone.blocks[-1].norm1], lambda t: _reshape_vit_tokens(t, backbone.num_prefix_tokens)
+    if arch == "gend_clip":
+        layer = hf_model.feature_extractor.vision_model.encoder.layers[-1].layer_norm1
+        return [layer], lambda t: _reshape_vit_tokens(t, drop_tokens=1)
     if arch == "vit":
         layer = hf_model.vit.encoder.layer[-1].layernorm_before
         return [layer], lambda t: _reshape_vit_tokens(t, drop_tokens=1)
@@ -152,16 +163,16 @@ def compute_gradcam(
     input_tensor = wrapper.preprocess_tensor(image)
     logits_model = _HFLogitsWrapper(hf_model)
 
-    with torch.enable_grad():
-        with GradCAM(
-            model=logits_model,
-            target_layers=target_layers,
-            reshape_transform=reshape_fn,
-        ) as cam:
-            grayscale_cam = cam(
-                input_tensor=input_tensor,
-                targets=[ClassifierOutputTarget(fake_idx)],
-            )[0]
+    trainable = [parameter.requires_grad for parameter in hf_model.parameters()]
+    try:
+        # Parameter gradients are unnecessary for activation saliency and cost >1 GB on ViT-L.
+        hf_model.requires_grad_(False)
+        input_tensor.requires_grad_(True)
+        with torch.enable_grad():
+            with GradCAM(model=logits_model, target_layers=target_layers, reshape_transform=reshape_fn) as cam:
+                grayscale_cam = cam(input_tensor=input_tensor, targets=[ClassifierOutputTarget(fake_idx)])[0]
+    finally:
+        for parameter, required in zip(hf_model.parameters(), trainable):parameter.requires_grad_(required)
 
     hm = np.asarray(grayscale_cam, dtype=np.float32)
     hm_min, hm_max = float(hm.min()), float(hm.max())
@@ -171,14 +182,40 @@ def compute_gradcam(
         hm = np.zeros_like(hm, dtype=np.float32)
 
     orig_rgb = image.convert("RGB")
-    hm_resized = cv2.resize(hm, orig_rgb.size, interpolation=cv2.INTER_CUBIC)
+    if wrapper.spec.architecture == "dda":
+        hm_resized = map_center_crop_heatmap(hm, orig_rgb.size, 336)
+    else:
+        hm_resized = cv2.resize(hm, orig_rgb.size, interpolation=cv2.INTER_CUBIC)
     hm_resized = np.clip(hm_resized, 0.0, 1.0).astype(np.float32)
     overlay = render_heatmap_overlay(orig_rgb, hm_resized, opacity=opacity)
+    if wrapper.spec.architecture == "dda":
+        overlay = restrict_center_overlay(orig_rgb, overlay, 336)
 
     return ExplanationResult(
         method="Grad-CAM",
         model_name=wrapper.spec.name,
-        target_class_label=f"{fake_idx}: {mapping.id2label[fake_idx]} (FAKE)",
+        target_class_label=f"{fake_idx}: {mapping.id2label[fake_idx]} (FAKE)" + (" · center 336 px only" if wrapper.spec.architecture == "dda" else ""),
         heatmap=hm_resized,
         overlay=overlay,
     )
+
+
+def map_center_crop_heatmap(heatmap: np.ndarray, size: tuple[int, int], crop: int) -> np.ndarray:
+    """Place crop saliency at its true coordinates, removing CenterCrop's zero padding."""
+    width, height = size
+    resized = cv2.resize(heatmap, (crop, crop), interpolation=cv2.INTER_CUBIC)
+    result = np.zeros((height, width), dtype=np.float32)
+    source_x, source_y = max(0, (crop-width)//2), max(0, (crop-height)//2)
+    target_x, target_y = max(0, round((width-crop)/2)), max(0, round((height-crop)/2))
+    w, h = min(width, crop), min(height, crop)
+    result[target_y:target_y+h, target_x:target_x+w] = resized[source_y:source_y+h, source_x:source_x+w]
+    return result
+
+
+def restrict_center_overlay(original: Image.Image, overlay: Image.Image, crop: int) -> Image.Image:
+    """Leave pixels outside the model's actual center crop untouched."""
+    left, top = max(0, round((original.width-crop)/2)), max(0, round((original.height-crop)/2))
+    box = (left, top, left+min(original.width,crop), top+min(original.height,crop))
+    result = original.copy()
+    result.paste(overlay.crop(box), box)
+    return result

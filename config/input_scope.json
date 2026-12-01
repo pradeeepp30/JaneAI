@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "observed_bounds_only",
+  "artifact_id": "a8d9423a36017339",
+  "artifact_sha256": "eab90ccbcc42de2a77145cb2f39256ce3b328a1db7136da498465f3796b98627",
+  "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+  "fitting_samples": 136,
+  "fitting_image_hashes_sha256": "6afddb58f2a8b6a97fc09b5805875d3dbce257557a961f80a980d30e9b3ab4ad",
+  "minimum_face_side": 154,
+  "maximum_jpeg_quantization_mean": 7.2421875,
+  "jpeg_samples": 136,
+  "limitations": [
+    "Observed minima and maxima are conservative scope bounds, not statistical accuracy guarantees.",
+    "JPEG table strength is encoder-dependent; non-JPEG files can still contain earlier compression artifacts.",
+    "Passing these checks does not establish that an image is in the model's training distribution."
+  ]
+}

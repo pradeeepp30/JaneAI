@@ -1,0 +1,117 @@
+/** Exercise the actual upload UI against a running local API, without mocked predictions.
+ * npm run test:upload -- path/to/image.png
+ */
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import { JSDOM } from 'jsdom';
+
+async function main() {
+  const imagePath=process.argv[2];
+  assert(imagePath,'Pass an image fixture path. Start node scripts/dev.mjs first.');
+  const base=process.env.JANE_APP_URL||'http://127.0.0.1:3000';
+  const dom=new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>',{url:base,pretendToBeVisual:true});
+  for(const key of ['window','document','navigator','HTMLElement','HTMLInputElement','Element','Node','MutationObserver','getComputedStyle']){
+    Object.defineProperty(globalThis,key,{configurable:true,value:(dom.window as unknown as Record<string,unknown>)[key]});
+  }
+  Object.defineProperty(globalThis,'IS_REACT_ACT_ENVIRONMENT',{value:true,configurable:true});
+  dom.window.matchMedia=()=>({matches:true,media:'(prefers-reduced-motion: reduce)',onchange:null,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){},dispatchEvent(){return true;}});
+  globalThis.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
+  globalThis.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
+  const originalFetch=globalThis.fetch;
+  const created:string[]=[];
+  globalThis.fetch=async(input,init)=>{
+    const url=typeof input==='string'?new URL(input,base):input;
+    const response=await originalFetch(url,init);
+    if(init?.method==='POST'&&String(url).endsWith('/api/jobs')&&response.ok){created.push((await response.clone().json()).id);}
+    return response;
+  };
+  const {act,createElement,StrictMode}=await import('react');
+  const {createRoot}=await import('react-dom/client');
+  const {default:Workspace}=await import('../src/app/page');
+  const root=createRoot(dom.window.document.getElementById('root')!);
+  const waitFor=async(predicate:()=>boolean,label:string)=>{
+    const deadline=Date.now()+120000;
+    while(Date.now()<deadline){
+      if(predicate())return;
+      await act(async()=>{await new Promise(resolve=>setTimeout(resolve,250));});
+    }
+    throw new Error(`Timed out: ${label}. UI: ${dom.window.document.body.textContent?.slice(-4000)}`);
+  };
+  try{
+    await act(async()=>{root.render(createElement(StrictMode,null,createElement(Workspace)));});
+    await waitFor(()=>!!dom.window.document.body.textContent?.includes('Connected /'),'backend connection');
+    assert(dom.window.document.querySelector<HTMLInputElement>('input[type="checkbox"]')?.checked,'Automatic upload analysis should be enabled');
+    const input=dom.window.document.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const image=new File([await readFile(imagePath)],basename(imagePath),{type:'image/png'});
+    Object.defineProperty(input,'files',{configurable:true,value:[image]});
+    await act(async()=>{input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+    await waitFor(()=>!!dom.window.document.querySelector('[data-testid="analysis-result"]'),'real result displayed after upload');
+    assert.equal(created.length,1,'A file selection must submit exactly one job, including in StrictMode');
+    const properties=dom.window.document.querySelector<HTMLDetailsElement>('[data-testid="file-properties"]');
+    assert(properties,'Original file properties must be displayed');
+    assert(properties.textContent?.includes(basename(imagePath)));
+    assert(properties.textContent?.includes('SHA-256'));
+    assert(properties.textContent?.includes('Filenames and metadata are editable'));
+    await act(async()=>properties.querySelector('summary')!.click());
+    assert(properties.open,'File-property details should expand');
+    assert(dom.window.document.body.textContent?.includes('Model scores'));
+    assert(dom.window.document.body.textContent?.includes('Content Credentials'));
+    assert(dom.window.document.body.textContent?.includes('Generator attribution'));
+    assert(dom.window.document.body.textContent?.includes('Hybrid assessment'));
+    const fusion=dom.window.document.querySelector('[data-testid="multistream-evidence"]');
+    assert(fusion?.textContent?.includes('Whole-image synthesis'));
+    assert(fusion?.textContent?.includes('Top patch mean'));
+    assert(fusion?.querySelector('img[alt="TruFor heatmap on the original"]'));
+    assert(dom.window.document.body.textContent?.includes('Digital forensic measurements'));
+    assert(dom.window.document.body.textContent?.includes('SIFT copy-move'));
+    const local=dom.window.document.querySelector('[data-testid="local-edit-evidence"]');
+    assert(local?.textContent?.includes('Local editing check'));
+    assert((local?.textContent?.includes('Review strength')||local?.textContent?.includes('Manipulation score')),'Actual local detector must complete');
+    assert((local?.querySelectorAll('img').length||0)>=2,'Input and actual selected manipulation map must render');
+    const selector=local?.querySelector('select');
+    if(selector){
+      assert(local?.textContent?.includes('Fitted coefficient'));
+      await act(async()=>{selector.value='TruFor';selector.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+      assert(local?.querySelector('img[alt^="TruFor reliability map"]'),'TruFor must retain its genuine reliability map');
+      assert(local?.querySelector('img[alt="TruFor manipulation overlay"]'),'The selected model must expose its overlay');
+    }
+    assert(dom.window.document.body.textContent?.includes('Manual review required'));
+    assert(dom.window.document.body.textContent?.includes('Full image'));
+    assert(dom.window.document.body.textContent?.includes('Whole-image detectors check synthesis'));
+    assert(!dom.window.document.body.textContent?.includes('Investigation agent'));
+    const button=(text:string)=>Array.from(dom.window.document.querySelectorAll('button')).find(element=>element.getAttribute('aria-label')===text||element.textContent?.trim()===text);
+    await act(async()=>button('Settings')!.click());
+    assert(dom.window.document.querySelector('[role="dialog"][aria-label="Analysis settings"]'));
+    assert(dom.window.document.body.textContent?.includes('Fitted ensemble (exploratory)'));
+    await act(async()=>dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
+    await act(async()=>button('History')!.click());
+    assert(dom.window.document.body.textContent?.includes(basename(imagePath)));
+    await act(async()=>button(basename(imagePath))!.click());
+    await act(async()=>button('Explanation')!.click());
+    await act(async()=>button('Generate explanation')!.click());
+    await waitFor(()=>!!dom.window.document.querySelector('img[alt="Grad-CAM heatmap"]'),'real explanation rendered');
+    assert.equal(created.length,1,'Viewing history and explanations must not resubmit the upload');
+    if(selector){
+      await act(async()=>button('Models')!.click());
+      assert(dom.window.document.body.textContent?.includes('FUSED So-Fake'));
+      assert(dom.window.document.body.textContent?.includes('Local editing models'));
+      assert(dom.window.document.body.textContent?.includes('Detector scorecard'));
+      const cohort=Array.from(dom.window.document.querySelectorAll('select')).find(
+        select=>Array.from(select.options).some(option=>option.text.includes('JPEG quality 50')),
+      );
+      assert(cohort,'Scorecard should offer a compression cohort');
+      const compressed=Array.from(cohort.options).find(option=>option.text.includes('JPEG quality 50'))!;
+      await act(async()=>{cohort.value=compressed.value;cohort.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+      assert(cohort.closest('section')?.textContent?.includes('False alarms'));
+      assert(cohort.closest('section')?.textContent?.includes('Community Forensics'));
+    }
+    console.log('PASS: Automatic upload, fitted results, review reasons, settings, keyboard dismissal, history, and real Grad-CAM rendering. One job submitted.');
+  }finally{
+    await act(async()=>root.unmount());
+    for(const id of created)await originalFetch(`${base}/api/jobs/${id}`,{method:'DELETE'});
+    globalThis.fetch=originalFetch;
+    dom.window.close();
+  }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

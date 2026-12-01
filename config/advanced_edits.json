@@ -1,0 +1,232 @@
+{
+  "method": "nonnegative_logistic_local_stack",
+  "features": [
+    "trufor",
+    "sota_top",
+    "fused_opensdi",
+    "fused_sofake"
+  ],
+  "intercept": -0.11708948759801117,
+  "coefficients": {
+    "trufor": 0.0,
+    "sota_top": 0.21634171931410948,
+    "fused_opensdi": 0.06367244834387206,
+    "fused_sofake": 0.14833658191050764
+  },
+  "review_threshold": 0.5,
+  "threshold_policy": "Strictly above max(0.5, per-domain calibration-real 95th higher quantile); test labels never choose the threshold.",
+  "l2": 0.01,
+  "fit_counts": "domain           label\ncocoglide        0        60\n                 1        60\nface             0        68\ngptimage1_audit  1        20\nviral            0        24",
+  "test": {
+    "trufor": {
+      "threshold": 0.8234754800796509,
+      "real_false_alarms": 1,
+      "real": 122,
+      "real_by_domain": {
+        "cocoglide": {
+          "flagged": 1,
+          "total": 60
+        },
+        "face": {
+          "flagged": 0,
+          "total": 45
+        },
+        "viral": {
+          "flagged": 0,
+          "total": 17
+        }
+      },
+      "cocoglide": {
+        "flagged": 12,
+        "total": 60,
+        "auc_against_separate_real_controls": 0.7868852459016393
+      },
+      "gptimage1_audit": {
+        "flagged": 0,
+        "total": 20,
+        "auc_against_separate_real_controls": 0.2389344262295082
+      }
+    },
+    "sota_top": {
+      "threshold": 0.9985744953155518,
+      "real_false_alarms": 1,
+      "real": 122,
+      "real_by_domain": {
+        "cocoglide": {
+          "flagged": 1,
+          "total": 60
+        },
+        "face": {
+          "flagged": 0,
+          "total": 45
+        },
+        "viral": {
+          "flagged": 0,
+          "total": 17
+        }
+      },
+      "cocoglide": {
+        "flagged": 7,
+        "total": 60,
+        "auc_against_separate_real_controls": 0.6800546448087432
+      },
+      "gptimage1_audit": {
+        "flagged": 1,
+        "total": 20,
+        "auc_against_separate_real_controls": 0.6598360655737705
+      }
+    },
+    "fused_opensdi": {
+      "threshold": 0.6722779273986816,
+      "real_false_alarms": 4,
+      "real": 122,
+      "real_by_domain": {
+        "cocoglide": {
+          "flagged": 1,
+          "total": 60
+        },
+        "face": {
+          "flagged": 0,
+          "total": 45
+        },
+        "viral": {
+          "flagged": 3,
+          "total": 17
+        }
+      },
+      "cocoglide": {
+        "flagged": 17,
+        "total": 60,
+        "auc_against_separate_real_controls": 0.7959699453551913
+      },
+      "gptimage1_audit": {
+        "flagged": 0,
+        "total": 20,
+        "auc_against_separate_real_controls": 0.355327868852459
+      }
+    },
+    "fused_sofake": {
+      "threshold": 0.9999829530715942,
+      "real_false_alarms": 3,
+      "real": 122,
+      "real_by_domain": {
+        "cocoglide": {
+          "flagged": 0,
+          "total": 60
+        },
+        "face": {
+          "flagged": 3,
+          "total": 45
+        },
+        "viral": {
+          "flagged": 0,
+          "total": 17
+        }
+      },
+      "cocoglide": {
+        "flagged": 0,
+        "total": 60,
+        "auc_against_separate_real_controls": 0.6960382513661202
+      },
+      "gptimage1_audit": {
+        "flagged": 11,
+        "total": 20,
+        "auc_against_separate_real_controls": 0.887704918032787
+      }
+    },
+    "local_stack": {
+      "threshold": 0.7917664147908194,
+      "real_false_alarms": 4,
+      "real": 122,
+      "real_by_domain": {
+        "cocoglide": {
+          "flagged": 0,
+          "total": 60
+        },
+        "face": {
+          "flagged": 4,
+          "total": 45
+        },
+        "viral": {
+          "flagged": 0,
+          "total": 17
+        }
+      },
+      "cocoglide": {
+        "flagged": 22,
+        "total": 60,
+        "auc_against_separate_real_controls": 0.7707650273224044
+      },
+      "gptimage1_audit": {
+        "flagged": 6,
+        "total": 20,
+        "auc_against_separate_real_controls": 0.855327868852459
+      }
+    },
+    "specialist_union": {
+      "real_false_alarms": 5,
+      "real": 122,
+      "cocoglide": {
+        "flagged": 22,
+        "total": 60
+      },
+      "gptimage1_audit": {
+        "flagged": 11,
+        "total": 20
+      }
+    }
+  },
+  "runtime_fingerprint": "53aefba9ebdc4749a3abc41f4ba22806967d798dfbb0fc4e349013f460544537",
+  "fused_releases": {
+    "opensdi": [
+      "fused_opensdi.pth",
+      "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+    ],
+    "sofake": [
+      "fused_sofake.pth",
+      "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+    ]
+  },
+  "semantic_sha256": "1ddf6dbc7f0753fc4dfec5db5fa474acfd1ac6f67f466d6a976780c30b3a1b23",
+  "fused_metadata": {
+    "id2label": {
+      "0": "pristine",
+      "1": "manipulated"
+    },
+    "mask_positive_index": 1,
+    "label_source": "Official inference.py computes cls_logits.softmax(-1)[0,1] and logits.sigmoid for tampered masks. Config preserves these explicit release semantics.",
+    "source_revision": "e8580ebad33decf0787a96133af4fafee640e024",
+    "weights_revision": "b7dfe0cb2d2f8fc8fd9e6ebea5f7185cfa8e1af7",
+    "semantic_revision": "f25f8c3fd36fa4dc604e47abbd204d815e50a0b9"
+  },
+  "detectivesam_metadata": {
+    "id2label": {
+      "0": "pristine",
+      "1": "manipulated"
+    },
+    "positive_logit_index": 1,
+    "label_source": "DetectiveSAM native runtime: sigmoid(mask_logits) is the predicted forged-region mask; binary ground-truth foreground is the edited region.",
+    "source_revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+    "weights_revision": "a90e147e985ef8f532d3b38d9319e494275201a9",
+    "sam2_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+  },
+  "trufor_profile": "2a0d7ee6b275795c",
+  "precision": "FUSED FP16 conv/linear weights with float32 normalization and CUDA autocast; So-Fake channels-last, OpenSDID contiguous. DetectiveSAM float32 weights with CUDA autocast, TruFor float32. TF32 off.",
+  "manifest_sha256": "345a6d96c522802faa5a81f6d480829779db5d92a82e769be2ca2a6c4f7db1bf",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_allocated_gb": 1.9084906578063965,
+  "limitations": [
+    "Small development study comparing multiple candidates; unknown pretrained training overlap.",
+    "GPT-Image-1 audit outputs are a selected older-model editing probe, not current ChatGPT accuracy.",
+    "Source audit inputs may be synthetic, so only outputs are positive examples; authentic negatives are separate controls.",
+    "Clothes/background/skin changes in the user's actual photos remain unverified; no universal detector claim.",
+    "Specialist OR policy was selected after candidate comparison on this development probe; no new blind test. Union may flag more real images than either branch alone."
+  ],
+  "review_policy": "specialist_union_v1",
+  "stack_review_threshold": 0.7917664147908194,
+  "specialist_cutoffs": {
+    "fused_sofake": 0.9999829530715942
+  },
+  "review_strength_note": "sigmoid(max branch logit(score)-logit(calibration-real cutoff)); a normalized review margin, not an AI probability",
+  "profile_id": "51298b2258ec8ac6"
+}

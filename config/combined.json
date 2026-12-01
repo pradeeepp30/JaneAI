@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "method": "logistic_stack",
+  "dataset": "Public face sources + B-Free viral sources",
+  "models": {
+    "B-Free DINOv2-B/14 (CVPR 2025, research)": {
+      "fingerprint": "5ded3e67e95e1f7b9b00bd7d84446a1ec6ddcd509f0a6f14d95247efaf56d572",
+      "coefficient": 0.42200314844592696,
+      "scope": "image"
+    },
+    "DDA DINOv2-L/14 (NeurIPS 2025)": {
+      "fingerprint": "26204bf0263aa64f3fc884b697667d513a80353e105f4db05c69b595efe794aa",
+      "coefficient": 1.1621411100077197,
+      "scope": "image"
+    },
+    "GenD PE-L/14 (WACV 2026)": {
+      "fingerprint": "b54a6f1e785f0b179fdb21ea11b65d495e5ae693587a097e9cf48f6e30a8f840",
+      "coefficient": 0.46492868238842905,
+      "scope": "face"
+    },
+    "GenD CLIP-L/14 (WACV 2026)": {
+      "fingerprint": "1b926cc6e0e2d581beab88b081123c2efe8d7bf2f48680aeeeceb93066153786",
+      "coefficient": 0.41093982862911493,
+      "scope": "face"
+    }
+  },
+  "intercept": -0.1864197243980767,
+  "has_face_coefficient": -0.5763436808873694,
+  "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+  "protocol": {
+    "manifest_sha256": "8b5ba1af6e347e488c3c70ad346a5093556673a1a1463bdde11f93f7df2bbbc6",
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": "5ded3e67e95e1f7b9b00bd7d84446a1ec6ddcd509f0a6f14d95247efaf56d572",
+      "DDA DINOv2-L/14 (NeurIPS 2025)": "26204bf0263aa64f3fc884b697667d513a80353e105f4db05c69b595efe794aa",
+      "GenD PE-L/14 (WACV 2026)": "b54a6f1e785f0b179fdb21ea11b65d495e5ae693587a097e9cf48f6e30a8f840",
+      "GenD CLIP-L/14 (WACV 2026)": "1b926cc6e0e2d581beab88b081123c2efe8d7bf2f48680aeeeceb93066153786"
+    },
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.2.2+cu121",
+    "precision": "float32; TF32 disabled",
+    "seed": 2028,
+    "bfree_identical_view_reuse": true,
+    "protocol": "Nonnegative logistic stack, fixed L2=.002, source/domain-balanced fitting. Whole-image native transforms, largest model score across all faces. Missing face branches are neutral logit features plus a presence indicator. Test labels never enter fitting.",
+    "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a"
+  },
+  "minimum_image_side": 128,
+  "fit_images": 187,
+  "fit_groups": 88,
+  "limitations": [
+    "Experimental mixed-task stack fitted on a small source-disjoint public sample.",
+    "Existing face and synthetic-probe test sets are reused for development diagnostics, not fresh validation.",
+    "Viral test stories are source-disjoint; only 14 held-out stories with correlated web versions.",
+    "Labels, identity independence and detector training-data overlap are not independently audited.",
+    "No temporal video validation. B-Free has a nonprofit informational/research license."
+  ],
+  "artifact_id": "0223026838783f50",
+  "maximum_jpeg_quantization": 53.53125,
+  "input_scope_note": "Observed fitting-input bounds are scope checks, not correctness guarantees; PNGs may retain invisible prior compression."
+}

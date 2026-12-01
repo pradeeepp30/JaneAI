@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "experimental",
+  "created_at": "2026-11-28T21:16:31.524703+00:00",
+  "artifact_id": "8b14ac51bc0816a5",
+  "dataset": "thenewsupercell/with_id_celeb-df-image-dataset",
+  "dataset_revision": "d787b90650fc5b52f4e068855bda5501a6e2e921",
+  "models": {
+    "GenD CLIP-L/14 (WACV 2026)": {
+      "slope": 1.2833142922687577,
+      "intercept": 0.20003483509296396,
+      "weight": 0.9759242592474241,
+      "fingerprint": "572f2df1d3643aa6ede2db6a167b6aa40a5e4948268e9523f831df36ca34ac98",
+      "source": "yermandy/GenD_CLIP_L_14",
+      "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504"
+    },
+    "Deep-Fake-Detector-v2 (ViT)": {
+      "slope": 0.1698808483046437,
+      "intercept": 0.14899886893204148,
+      "weight": 0.024075740752575986,
+      "fingerprint": "b83a343e4083469e82a133ff7b412ba4504b84aaa213e2a1ce3ef23a800b918a",
+      "source": "prithivMLmods/Deep-Fake-Detector-v2-Model",
+      "revision": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093"
+    }
+  },
+  "held_out": {
+    "name": "Fitted ensemble",
+    "n": 46,
+    "accuracy": 0.9130434782608695,
+    "precision": 0.9130434782608695,
+    "recall": 0.9130434782608695,
+    "f1": 0.9130434782608695,
+    "roc_auc": 0.9640831758034027,
+    "brier": 0.07587619893786081,
+    "log_loss": 0.25248955144311486,
+    "confusion_matrix": [
+      [
+        21,
+        2
+      ],
+      [
+        2,
+        21
+      ]
+    ],
+    "auc_95_group_bootstrap": [
+      0.9149338374291115,
+      1.0
+    ],
+    "automatic_coverage": 0.9565217391304348,
+    "review_count": 2,
+    "accuracy_on_automatic_decisions": 0.9090909090909091
+  },
+  "threshold": 0.5,
+  "uncertain_low": 0.4,
+  "uncertain_high": 0.6,
+  "calibration_groups": 33,
+  "test_groups": 23,
+  "calibration_samples": 66,
+  "test_samples": 46,
+  "limitations": [
+    "Community-provided labels and provenance have not been independently audited.",
+    "Source-prefix grouping is conservative but does not establish identity-level independence.",
+    "Unknown overlap with detector training data; not a certified cross-dataset benchmark.",
+    "Small, balanced face-only sample; does not validate general AI-image or temporal video detection.",
+    "Exploratory weights fitted on a small face-only sample; broader validation is required before a production accuracy claim."
+  ],
+  "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a"
+}

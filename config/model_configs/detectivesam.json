@@ -1,0 +1,8 @@
+{
+  "id2label": {"0": "pristine", "1": "manipulated"},
+  "positive_logit_index": 1,
+  "label_source": "DetectiveSAM native runtime: sigmoid(mask_logits) is the predicted forged-region mask; binary ground-truth foreground is the edited region.",
+  "source_revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+  "weights_revision": "a90e147e985ef8f532d3b38d9319e494275201a9",
+  "sam2_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+}

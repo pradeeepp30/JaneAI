@@ -10,7 +10,7 @@ import torch
 from PIL import Image
 
 from src.models.wrapper import ModelWrapper
-from src.xai.gradcam import ExplanationResult, XAIError, render_heatmap_overlay
+from src.xai.gradcam import ExplanationResult, XAIError, render_heatmap_overlay, map_center_crop_heatmap, restrict_center_overlay
 
 
 def compute_attention_rollout(
@@ -21,7 +21,7 @@ def compute_attention_rollout(
 ) -> ExplanationResult:
     """Compute Abnar & Zuidema (2020) Attention Rollout for ViT/DeiT architectures."""
     arch = wrapper.spec.architecture.strip().lower()
-    if arch not in {"vit", "deit"}:
+    if arch not in {"vit", "deit", "gend_clip", "gend_pe", "community_forensics", "dda"}:
         raise XAIError(
             f"Attention Rollout applies to global-attention ViT/DeiT models, not '{wrapper.spec.architecture}'. "
             "Use Grad-CAM or SHAP for this architecture."
@@ -82,9 +82,10 @@ def compute_attention_rollout(
         mask = np.zeros_like(mask, dtype=np.float32)
 
     orig_rgb = image.convert("RGB")
-    hm_resized = cv2.resize(mask, orig_rgb.size, interpolation=cv2.INTER_CUBIC)
+    hm_resized = map_center_crop_heatmap(mask, orig_rgb.size, 336) if arch == "dda" else cv2.resize(mask, orig_rgb.size, interpolation=cv2.INTER_CUBIC)
     hm_resized = np.clip(hm_resized, 0.0, 1.0).astype(np.float32)
     overlay = render_heatmap_overlay(orig_rgb, hm_resized, opacity=opacity)
+    if arch == "dda":overlay = restrict_center_overlay(orig_rgb, overlay, 336)
 
     fake_idx = wrapper.label_mapping.primary_fake_index
     return ExplanationResult(

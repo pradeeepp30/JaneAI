@@ -1,0 +1,11 @@
+{
+  "model_type": "jane_dda_adapter",
+  "id2label": {
+    "0": "LABEL_0",
+    "1": "LABEL_1"
+  },
+  "checkpoint_source": "Junwei-Xi/Dual-Data-Alignment",
+  "checkpoint_revision": "4390d9023899196b437480bb6a441915ef5d816c",
+  "label_provenance": "Official Training/networks/trainer.py LABELS maps real=0 and fake=1. The tensor-only release has no HF config, so this adapter metadata explicitly records its label IDs.",
+  "label_source_url": "https://github.com/roy-ch/Dual-Data-Alignment/blob/08d6b414a33826403b9096cfdb7758d5eae12dbb/Training/networks/trainer.py"
+}

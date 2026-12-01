@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
+from typing import Callable, Sequence
 
 import numpy as np
 import torch
@@ -54,6 +54,10 @@ class ModelWrapper:
     ) -> None:
         self.spec = spec
         self.device = device or get_device()
+        if self.device.type == "cuda":
+            # Match the float32 policy used for fitting and evaluation.
+            torch.backends.cuda.matmul.allow_tf32 = False
+            torch.backends.cudnn.allow_tf32 = False
         self.base_dir = base_dir or PROJECT_ROOT
         self._model: torch.nn.Module | None = None
         self._processor: AutoImageProcessor | None = None
@@ -94,6 +98,7 @@ class ModelWrapper:
     def load(self) -> None:
         """Download/load processor, config, label mapping, and weights onto ``self.device``."""
         if self.is_loaded:
+            self._model.to(self.device)
             return
 
         source = self._resolve_source()
@@ -104,16 +109,38 @@ class ModelWrapper:
             if self.spec.is_local and not Path(source).is_dir():
                 raise FileNotFoundError(f"Local checkpoint directory does not exist: {source}")
 
-            hf_config = AutoConfig.from_pretrained(source)
+            if self.spec.architecture in {"gend_clip", "gend_pe", "community_forensics", "dda", "bfree"}:
+                from src.models.gend import load_gend_clip
+                from src.models.research import load_research_model
+
+                if self.spec.architecture == "bfree":
+                    from src.models.bfree import load_bfree
+                    model, processor = load_bfree(source)
+                elif self.spec.architecture == "dda":
+                    from src.models.dda import load_dda
+                    model, processor = load_dda(source, revision=self.spec.revision)
+                elif self.spec.architecture == "gend_clip":
+                    model, processor = load_gend_clip(source, revision=self.spec.revision)
+                else:
+                    model, processor = load_research_model(source, self.spec.architecture, revision=self.spec.revision)
+                mapping = resolve_label_mapping(model.config.id2label,
+                    self.spec.fake_labels, self.spec.real_labels)
+                model.to(self.device).eval()
+                self._model, self._processor, self._label_mapping = model, processor, mapping
+                self.load_error = None
+                logger.info("Loaded '%s': %s", self.spec.name, mapping.summary())
+                return
+
+            hf_config = AutoConfig.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
             label_mapping = resolve_label_mapping(
                 id2label=getattr(hf_config, "id2label", {}),
                 fake_labels=self.spec.fake_labels,
                 real_labels=self.spec.real_labels,
             )
 
-            processor = AutoImageProcessor.from_pretrained(source)
+            processor = AutoImageProcessor.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
 
-            load_kwargs: dict[str, object] = {}
+            load_kwargs: dict[str, object] = {"revision": self.spec.revision, "trust_remote_code": False}
             if self.spec.architecture in {"vit", "deit"}:
                 load_kwargs["attn_implementation"] = "eager"
 
@@ -126,7 +153,7 @@ class ModelWrapper:
                         self.spec.name,
                         exc,
                     )
-                    model = AutoModelForImageClassification.from_pretrained(source)
+                    model = AutoModelForImageClassification.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
                 else:
                     raise
 
@@ -161,18 +188,32 @@ class ModelWrapper:
             logits = logits[0]
         return logits
 
+    def offload(self) -> None:
+        """Keep cached weights in host RAM between GPU passes on small GPUs."""
+        if self._model is not None:
+            self._model.zero_grad(set_to_none=True)
+        if self._model is not None and self.device.type == "cuda":
+            self._model.to("cpu")
+            torch.cuda.empty_cache()
+
     def preprocess_tensor(self, image: Image.Image) -> torch.Tensor:
         """Preprocess a single PIL image into a ``(1, C, H, W)`` tensor on ``self.device``."""
         rgb = image.convert("RGB")
+        self.load()
         inputs = self.processor(images=rgb, return_tensors="pt")
         return inputs["pixel_values"].to(self.device)
 
-    def _forward_probs(self, images: Sequence[Image.Image], batch_size: int = 16) -> np.ndarray:
+    def _forward_probs(self, images: Sequence[Image.Image], batch_size: int = 16,
+                       progress_callback: Callable[[int, int], None] | None = None) -> np.ndarray:
         if not images:
             return np.empty((0, len(self.label_mapping.id2label)), dtype=np.float64)
 
         self.load()
         all_probs: list[np.ndarray] = []
+        if self.spec.architecture == "bfree":
+            batch_size = 1  # Variable native image sizes; five internal views per image.
+        if self.device.type == "cuda" and torch.cuda.get_device_properties(self.device).total_memory <= 6 * 1024**3:
+            batch_size = min(batch_size, 2)
         rgb_images = [img.convert("RGB") for img in images]
 
         with torch.no_grad():
@@ -183,15 +224,20 @@ class ModelWrapper:
                 outputs = self.model(**inputs)
                 logits = self._extract_logits(outputs)
                 probs = torch.softmax(logits, dim=-1).detach().cpu().numpy()
+                if not np.isfinite(probs).all():
+                    raise ValueError(f"Non-finite predictions from '{self.spec.name}'")
                 all_probs.append(probs)
+                if progress_callback is not None:
+                    progress_callback(min(start + max(1, batch_size), len(rgb_images)), len(rgb_images))
 
         return np.concatenate(all_probs, axis=0)
 
-    def predict_proba(self, images: Sequence[Image.Image], batch_size: int = 16) -> np.ndarray:
+    def predict_proba(self, images: Sequence[Image.Image], batch_size: int = 16,
+                      progress_callback: Callable[[int, int], None] | None = None) -> np.ndarray:
         """Predict probability of the fake class ``p_fake in [0, 1]`` for each image."""
         if not images:
             return np.empty((0,), dtype=np.float64)
-        probs = self._forward_probs(images, batch_size=batch_size)
+        probs = self._forward_probs(images, batch_size=batch_size, progress_callback=progress_callback)
         return extract_p_fake(probs, self.label_mapping)
 
     def predict_detailed(

@@ -84,6 +84,7 @@ def load_cached_model_wrapper(
     real_labels: tuple[str, ...],
     is_local: bool,
     replacements: tuple[str, ...],
+    revision: str | None = None,
 ) -> tuple[ModelWrapper | None, str | None, tuple[str, ...]]:
     """Load and cache a single ModelWrapper; return (wrapper, error_msg, replacements)."""
     spec = ModelSpec(
@@ -96,6 +97,7 @@ def load_cached_model_wrapper(
         real_labels=real_labels,
         is_local=is_local,
         replacements=replacements,
+        revision=revision,
     )
     wrapper = ModelWrapper(spec=spec, device=get_device())
     try:
@@ -123,6 +125,7 @@ def load_selected_models(
             real_labels=spec.real_labels,
             is_local=spec.is_local,
             replacements=spec.replacements,
+            revision=spec.revision,
         )
         if wrapper is not None:
             loaded[spec.name] = wrapper
@@ -518,7 +521,7 @@ def _render_calibration_panel(wrappers: dict[str, ModelWrapper]) -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Ensemble ViT Deepfake Detector",
+        page_title="JANE AI",
         page_icon="🛡️",
         layout="wide",
     )

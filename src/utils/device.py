@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import logging
+import os
 import platform
 from typing import Any
 
@@ -21,6 +22,7 @@ def get_device(preferred: str | None = None) -> torch.device:
     Returns:
         Selected :class:`torch.device`.
     """
+    preferred = preferred or os.environ.get("JANE_DEVICE")
     if preferred:
         pref = preferred.strip().lower()
         if pref == "cuda" and torch.cuda.is_available():

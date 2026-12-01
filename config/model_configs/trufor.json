@@ -1,0 +1,7 @@
+{
+  "architecture": "trufor",
+  "id2label": {"0": "pristine", "1": "manipulated"},
+  "positive_logit_index": 1,
+  "source_revision": "ae54475df6f41a491d7615100feb19263dec13f7",
+  "label_source": "Official test_docker/src/test.py: softmax(pred, dim=1)[0,1]; sigmoid(det). Separate manipulation score, not an AI provenance classifier."
+}

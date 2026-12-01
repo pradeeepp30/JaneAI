@@ -1,0 +1,6 @@
+{
+  "architecture_id": "vit_base_patch14_reg4_dinov2.lvd142m",
+  "id2label": {"0": "LABEL_0", "1": "LABEL_1"},
+  "license": "Nonprofit informational/research use only; see upstream LICENSE.txt",
+  "label_provenance": "Official code/main_bfree.py and code/utils/dmetrics.py; positive score=generated, 0=real."
+}

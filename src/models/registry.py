@@ -36,6 +36,9 @@ class ModelSpec:
     auto_enabled: bool = False
     is_local: bool = False
     replacements: tuple[str, ...] = field(default_factory=tuple)
+    revision: str | None = None
+    description: str = ""
+    paper_url: str = ""
 
 
 @dataclass(frozen=True)
@@ -140,6 +143,9 @@ def load_app_config(
                 auto_enabled=auto_enabled,
                 is_local=is_local,
                 replacements=tuple(str(x) for x in entry.get("replacements", [])),
+                revision=entry.get("revision"),
+                description=str(entry.get("description", "")),
+                paper_url=str(entry.get("paper_url", "")),
             )
         )
 

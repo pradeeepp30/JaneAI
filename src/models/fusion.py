@@ -25,6 +25,8 @@ def soft_vote(probs_by_model: Mapping[str, float]) -> float:
     if not probs_by_model:
         raise ValueError("Cannot fuse empty per-model probabilities.")
     values = [float(v) for v in probs_by_model.values()]
+    if not all(np.isfinite(value) and 0 <= value <= 1 for value in values):
+        raise ValueError("Probabilities must be finite values in [0, 1]")
     return float(np.clip(np.mean(values), 0.0, 1.0))
 
 
@@ -40,7 +42,9 @@ def weighted_vote(
     denom = 0.0
     for model_name, prob in probs_by_model.items():
         w = float(weights.get(model_name, 1.0))
-        if w < 0:
+        if not np.isfinite(prob) or not 0 <= prob <= 1:
+            raise ValueError("Probabilities must be finite values in [0, 1]")
+        if not np.isfinite(w) or w < 0:
             raise ValueError(f"Negative weight {w} for model '{model_name}'.")
         num += w * float(prob)
         denom += w
@@ -109,6 +113,8 @@ def classify_verdict(
     uncertain_high: float = 0.60,
 ) -> str:
     """Map fused ``p_fake`` into 'Likely Fake', 'Likely Real', or 'Uncertain'."""
+    if not all(np.isfinite(value) and 0 <= value <= 1 for value in (p_fake, threshold, uncertain_low, uncertain_high)):
+        raise ValueError("Scores, threshold, and review band must be finite values in [0, 1]")
     if uncertain_low > uncertain_high:
         raise ValueError(f"Invalid uncertain band: [{uncertain_low}, {uncertain_high}].")
     if uncertain_low <= p_fake <= uncertain_high:
@@ -124,10 +130,18 @@ def fuse_predictions(
     threshold: float = 0.50,
     uncertain_low: float = 0.40,
     uncertain_high: float = 0.60,
+    calibration_path: Path | str | None = None,
+    calibration_artifact: dict | None = None,
 ) -> VerdictResult:
     """Fuse per-model ``p_fake`` scores, compute disagreement, and classify verdict."""
     norm_method = method.strip().lower()
-    if norm_method == "soft_vote":
+    degraded = False
+    if norm_method == "calibrated_vote":
+        from src.models.calibration import DEFAULT_ARTIFACT, apply_calibration, read_artifact
+        artifact = calibration_artifact or read_artifact(calibration_path or DEFAULT_ARTIFACT)
+        fused, details = apply_calibration(probs_by_model, artifact)
+        degraded = bool(details["missing_models"])
+    elif norm_method == "soft_vote":
         fused = soft_vote(probs_by_model)
     elif norm_method == "weighted_vote":
         fused = weighted_vote(probs_by_model, weights or {})
@@ -145,6 +159,8 @@ def fuse_predictions(
         uncertain_low=uncertain_low,
         uncertain_high=uncertain_high,
     )
+    if degraded:
+        verdict = "Uncertain"
     return VerdictResult(
         p_fake=fused,
         verdict=verdict,

@@ -9,9 +9,9 @@ __pycache__/
 .ruff_cache/
 
 # Project data, checkpoints, and outputs (local only, never commit)
-checkpoints/
-results/
-data/
+/checkpoints/
+/results/
+/data/
 *.pkl
 *.pt
 *.pth
@@ -25,3 +25,10 @@ runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Next.js local build and dependencies
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+frontend/.env*.local

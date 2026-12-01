@@ -1,0 +1,280 @@
+[
+  {
+    "name": "Generated images · Firefly / Midjourney",
+    "protocol": "Test split, forced binary decision at 0.5.",
+    "rows": [
+      {
+        "model": "combined",
+        "positives": 57,
+        "negatives": 57,
+        "missed": 2,
+        "false_alarms": 2,
+        "cutoff": 0.5
+      },
+      {
+        "model": "B-Free DINOv2-B/14 (CVPR 2025, research)",
+        "positives": 57,
+        "negatives": 57,
+        "missed": 3,
+        "false_alarms": 9,
+        "cutoff": 0.5
+      },
+      {
+        "model": "DDA DINOv2-L/14 (NeurIPS 2025)",
+        "positives": 57,
+        "negatives": 57,
+        "missed": 6,
+        "false_alarms": 2,
+        "cutoff": 0.5
+      },
+      {
+        "model": "GenD PE-L/14 (WACV 2026)",
+        "positives": 20,
+        "negatives": 9,
+        "missed": 5,
+        "false_alarms": 7,
+        "cutoff": 0.5
+      },
+      {
+        "model": "GenD CLIP-L/14 (WACV 2026)",
+        "positives": 20,
+        "negatives": 9,
+        "missed": 9,
+        "false_alarms": 5,
+        "cutoff": 0.5
+      }
+    ]
+  },
+  {
+    "name": "Partial edits · GLIDE",
+    "protocol": "Development probe. False alarms use 122 shared genuine controls. Each detector uses its fitted review rule.",
+    "rows": [
+      {
+        "model": "TruFor",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 48,
+        "false_alarms": 1,
+        "cutoff": 0.8234754800796509
+      },
+      {
+        "model": "DetectiveSAM",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 53,
+        "false_alarms": 1,
+        "cutoff": 0.9985744953155518
+      },
+      {
+        "model": "FUSED OpenSDID",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 43,
+        "false_alarms": 4,
+        "cutoff": 0.6722779273986816
+      },
+      {
+        "model": "FUSED So-Fake",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 60,
+        "false_alarms": 3,
+        "cutoff": 0.9999829530715942
+      },
+      {
+        "model": "Local stack",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 38,
+        "false_alarms": 4,
+        "cutoff": 0.7917664147908194
+      },
+      {
+        "model": "Specialist + local stack",
+        "positives": 60,
+        "negatives": 122,
+        "missed": 38,
+        "false_alarms": 5,
+        "cutoff": null
+      }
+    ]
+  },
+  {
+    "name": "Partial edits · GPT-Image-1",
+    "protocol": "Development probe. False alarms use 122 shared genuine controls. Each detector uses its fitted review rule.",
+    "rows": [
+      {
+        "model": "TruFor",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 20,
+        "false_alarms": 1,
+        "cutoff": 0.8234754800796509
+      },
+      {
+        "model": "DetectiveSAM",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 19,
+        "false_alarms": 1,
+        "cutoff": 0.9985744953155518
+      },
+      {
+        "model": "FUSED OpenSDID",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 20,
+        "false_alarms": 4,
+        "cutoff": 0.6722779273986816
+      },
+      {
+        "model": "FUSED So-Fake",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 9,
+        "false_alarms": 3,
+        "cutoff": 0.9999829530715942
+      },
+      {
+        "model": "Local stack",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 14,
+        "false_alarms": 4,
+        "cutoff": 0.7917664147908194
+      },
+      {
+        "model": "Specialist + local stack",
+        "positives": 20,
+        "negatives": 122,
+        "missed": 9,
+        "false_alarms": 5,
+        "cutoff": null
+      }
+    ]
+  },
+  {
+    "name": "Face edits · JPEG quality 50",
+    "protocol": "Test split, forced binary decision at 0.5.",
+    "rows": [
+      {
+        "model": "GenD PE-L/14 (WACV 2026)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 10,
+        "false_alarms": 4,
+        "cutoff": 0.5
+      },
+      {
+        "model": "Community Forensics ViT-S/16 (CVPR 2025)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 45,
+        "false_alarms": 0,
+        "cutoff": 0.5
+      },
+      {
+        "model": "GenD CLIP-L/14 (WACV 2026)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 9,
+        "false_alarms": 9,
+        "cutoff": 0.5
+      },
+      {
+        "model": "Deep-Fake-Detector-v2 (ViT)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 34,
+        "false_alarms": 10,
+        "cutoff": 0.5
+      },
+      {
+        "model": "equal_mean",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 15,
+        "false_alarms": 1,
+        "cutoff": 0.5
+      },
+      {
+        "model": "previous_ensemble",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 8,
+        "false_alarms": 9,
+        "cutoff": 0.5
+      },
+      {
+        "model": "robust_ensemble",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 10,
+        "false_alarms": 4,
+        "cutoff": 0.5
+      }
+    ]
+  },
+  {
+    "name": "Face edits · 128 px + JPEG quality 50",
+    "protocol": "Test split, forced binary decision at 0.5.",
+    "rows": [
+      {
+        "model": "GenD PE-L/14 (WACV 2026)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 12,
+        "false_alarms": 8,
+        "cutoff": 0.5
+      },
+      {
+        "model": "Community Forensics ViT-S/16 (CVPR 2025)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 45,
+        "false_alarms": 0,
+        "cutoff": 0.5
+      },
+      {
+        "model": "GenD CLIP-L/14 (WACV 2026)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 12,
+        "false_alarms": 12,
+        "cutoff": 0.5
+      },
+      {
+        "model": "Deep-Fake-Detector-v2 (ViT)",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 31,
+        "false_alarms": 13,
+        "cutoff": 0.5
+      },
+      {
+        "model": "equal_mean",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 20,
+        "false_alarms": 2,
+        "cutoff": 0.5
+      },
+      {
+        "model": "previous_ensemble",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 11,
+        "false_alarms": 12,
+        "cutoff": 0.5
+      },
+      {
+        "model": "robust_ensemble",
+        "positives": 45,
+        "negatives": 45,
+        "missed": 12,
+        "false_alarms": 5,
+        "cutoff": 0.5
+      }
+    ]
+  }
+]

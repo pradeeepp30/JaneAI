@@ -1,0 +1,8 @@
+{
+  "id2label": {"0": "pristine", "1": "manipulated"},
+  "mask_positive_index": 1,
+  "label_source": "Official inference.py computes cls_logits.softmax(-1)[0,1] and logits.sigmoid for tampered masks. Config preserves these explicit release semantics.",
+  "source_revision": "e8580ebad33decf0787a96133af4fafee640e024",
+  "weights_revision": "b7dfe0cb2d2f8fc8fd9e6ebea5f7185cfa8e1af7",
+  "semantic_revision": "f25f8c3fd36fa4dc604e47abbd204d815e50a0b9"
+}

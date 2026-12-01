@@ -3,10 +3,71 @@
 # against the fake_labels / real_labels lists below (case-insensitive).
 
 models:
+  - name: "B-Free DINOv2-B/14 (CVPR 2025, research)"
+    source: "checkpoints/bfree/BFREE_dino2reg4"
+    architecture: "bfree"
+    enabled: true
+    weight: 1.0
+    description: "Five native-resolution views. Nonprofit research license; optional benchmark candidate."
+    paper_url: "https://github.com/grip-unina/B-Free"
+    fake_labels: ["LABEL_1", "fake"]
+    real_labels: ["LABEL_0", "real"]
+
+  - name: "DDA DINOv2-L/14 (NeurIPS 2025)"
+    source: "Junwei-Xi/Dual-Data-Alignment"
+    revision: "4390d9023899196b437480bb6a441915ef5d816c"
+    architecture: "dda"
+    enabled: true
+    weight: 1.0
+    description: "Official whole-image synthesis detector. Uses native 336 px crops without resizing; evaluated separately from face manipulation."
+    paper_url: "https://github.com/roy-ch/Dual-Data-Alignment"
+    fake_labels: ["LABEL_1", "fake"]
+    real_labels: ["LABEL_0", "real"]
+
+  - name: "GenD PE-L/14 (WACV 2026)"
+    source: "yermandy/GenD_PE_L"
+    revision: "4fd5a38cf071af2640d314110826ed5cd25cab88"
+    architecture: "gend_pe"
+    enabled: true
+    weight: 1.0
+    description: "Official Perception Encoder variant; research candidate. Runs at 224 px using the author's transform."
+    paper_url: "https://github.com/yermandy/GenD"
+    fake_labels: ["LABEL_1", "fake"]
+    real_labels: ["LABEL_0", "real"]
+
+  - name: "Community Forensics ViT-S/16 (CVPR 2025)"
+    source: "OwensLab/commfor-model-384"
+    revision: "6076002bf0d9dd37537f965ee2f06f826c333b61"
+    architecture: "community_forensics"
+    enabled: false
+    weight: 1.0
+    description: "Official 384 px general synthetic-image detector trained with thousands of generators; its face-swap performance must be measured separately."
+    paper_url: "https://github.com/JeongsooP/Community-Forensics"
+    # Author's binary logit uses real=0/fake=1. Missing id2label uses HF defaults.
+    fake_labels: ["LABEL_1", "fake"]
+    real_labels: ["LABEL_0", "real"]
+
+  - name: "GenD CLIP-L/14 (WACV 2026)"
+    source: "yermandy/GenD_CLIP_L_14"
+    revision: "891ce014a0308386c4d7d25b3dcf436a22db5504"
+    architecture: "gend_clip"
+    enabled: true
+    weight: 1.0
+    description: "Research face-deepfake detector with cross-dataset evaluation (WACV 2026). 304M parameters; first download about 1.22 GB. Video use here is frame-based."
+    paper_url: "https://github.com/yermandy/GenD"
+    # The published config omits id2label, so transformers supplies LABEL_0/1.
+    # Semantics verified in the author's src/dataset/dataset.py: real=0, fake=1.
+    # https://github.com/yermandy/GenD/blob/main/src/dataset/dataset.py
+    fake_labels: ["LABEL_1", "fake"]
+    real_labels: ["LABEL_0", "real"]
+    replacements:
+      - "prithivMLmods/Deep-Fake-Detector-v2-Model"
+
   - name: "Deep-Fake-Detector-v2 (ViT)"
     source: "prithivMLmods/Deep-Fake-Detector-v2-Model"
+    revision: "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093"
     architecture: "vit"
-    enabled: true
+    enabled: false
     weight: 1.0
     fake_labels:
       - "Deepfake"
@@ -23,7 +84,7 @@ models:
   - name: "Deepfake-ViT (ashish-001)"
     source: "ashish-001/deepfake-detection-using-ViT"
     architecture: "vit"
-    enabled: true
+    enabled: false
     weight: 1.0
     # Model config omits id2label (defaults to LABEL_0/LABEL_1); model card specifies 0=Fake, 1=Real
     fake_labels:
@@ -105,6 +166,11 @@ models:
       - "Real"
       - "Realism"
       - "LABEL_0"
+
+# Separate manipulation detector, never a member of the synthesis/face stack.
+local_edits:
+  fake_labels: ["manipulated"]
+  real_labels: ["pristine"]
 
 fusion:
   default_method: "weighted_vote"   # soft_vote | weighted_vote | stacking

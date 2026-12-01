@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "status": "experimental",
+  "created_at": "2026-11-29T09:40:05.536913+00:00",
+  "dataset": "thenewsupercell/with_id_celeb-df-image-dataset",
+  "dataset_revision": "d787b90650fc5b52f4e068855bda5501a6e2e921",
+  "models": {
+    "GenD PE-L/14 (WACV 2026)": {
+      "slope": 0.5990571700044371,
+      "intercept": -0.2587473410906015,
+      "weight": 0.5206433518929985,
+      "fingerprint": "589a83554d63f63f6602049896aef3d83ff9619c1da18a21cdf887ee838a48a3"
+    },
+    "Community Forensics ViT-S/16 (CVPR 2025)": {
+      "slope": 0.11889895747479697,
+      "intercept": 0.9677292408182147,
+      "weight": 0.0,
+      "fingerprint": "0d4f92839b2a0e9762c34ea564045b48a00ded24436b39c1b7770faa5905ff06"
+    },
+    "GenD CLIP-L/14 (WACV 2026)": {
+      "slope": 1.0322224082001725,
+      "intercept": -0.3872074201932952,
+      "weight": 0.47935664810700146,
+      "fingerprint": "572f2df1d3643aa6ede2db6a167b6aa40a5e4948268e9523f831df36ca34ac98"
+    },
+    "Deep-Fake-Detector-v2 (ViT)": {
+      "slope": 0.3949360179827729,
+      "intercept": 0.35133931581327177,
+      "weight": 0.0,
+      "fingerprint": "b83a343e4083469e82a133ff7b412ba4504b84aaa213e2a1ce3ef23a800b918a"
+    }
+  },
+  "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+  "calibration_samples": 136,
+  "test_samples": 90,
+  "calibration_groups": 68,
+  "test_groups": 45,
+  "fitting_observations": 544,
+  "fitting_variants": [
+    "original",
+    "jpeg_quality_50",
+    "resize_128",
+    "resize_128_jpeg_50"
+  ],
+  "review_policy_version": "face-review-v2",
+  "protocol": {
+    "manifest_sha256": "4c663927ab303ab46b10cbed0901e75820f0432bbf50dc16738d6b55231c76d5",
+    "models": {
+      "GenD PE-L/14 (WACV 2026)": "589a83554d63f63f6602049896aef3d83ff9619c1da18a21cdf887ee838a48a3",
+      "Community Forensics ViT-S/16 (CVPR 2025)": "0d4f92839b2a0e9762c34ea564045b48a00ded24436b39c1b7770faa5905ff06",
+      "GenD CLIP-L/14 (WACV 2026)": "572f2df1d3643aa6ede2db6a167b6aa40a5e4948268e9523f831df36ca34ac98",
+      "Deep-Fake-Detector-v2 (ViT)": "b83a343e4083469e82a133ff7b412ba4504b84aaa213e2a1ce3ef23a800b918a"
+    },
+    "variants": [
+      "original",
+      "jpeg_quality_50",
+      "resize_128",
+      "resize_128_jpeg_50"
+    ],
+    "objective": "equal-condition mean logloss + 0.5 worst-condition logloss + 0.01 L2 equal-weight prior",
+    "threshold": 0.5,
+    "review_band": [
+      0.4,
+      0.6
+    ],
+    "seed": 2027,
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "precision": "float32; no autocast; TF32 disabled",
+    "batch_size": 2,
+    "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+    "prior_artifact_id": "8b14ac51bc0816a5"
+  },
+  "limitations": [
+    "Community labels and source names are not independently audited.",
+    "Not the official Celeb-DF protocol; source-prefix groups do not ensure identity independence.",
+    "Pretrained detector training-data overlap is unknown.",
+    "Face-only sample and four fixed corruptions cannot establish universal robustness.",
+    "Still experimental. Test results cannot establish universal or production robustness."
+  ],
+  "artifact_id": "a8d9423a36017339",
+  "held_out": {
+    "n": 90,
+    "accuracy": 0.9222222222222223,
+    "precision": 0.975,
+    "recall": 0.8666666666666667,
+    "f1": 0.9176470588235294,
+    "roc_auc": 0.9787654320987654,
+    "brier": 0.05709641788644969,
+    "log_loss": 0.20141316114073307,
+    "confusion_matrix": [
+      [
+        44,
+        1
+      ],
+      [
+        6,
+        39
+      ]
+    ],
+    "auc_95_group_bootstrap": [
+      0.9417283950617283,
+      1.0
+    ]
+  },
+  "held_out_conditions": {
+    "original": {
+      "n": 90,
+      "accuracy": 0.9222222222222223,
+      "precision": 0.975,
+      "recall": 0.8666666666666667,
+      "f1": 0.9176470588235294,
+      "roc_auc": 0.9787654320987654,
+      "brier": 0.05709641788644969,
+      "log_loss": 0.20141316114073307,
+      "confusion_matrix": [
+        [
+          44,
+          1
+        ],
+        [
+          6,
+          39
+        ]
+      ],
+      "auc_95_group_bootstrap": [
+        0.9417283950617283,
+        1.0
+      ]
+    },
+    "jpeg_quality_50": {
+      "n": 90,
+      "accuracy": 0.8444444444444444,
+      "precision": 0.8974358974358975,
+      "recall": 0.7777777777777778,
+      "f1": 0.8333333333333334,
+      "roc_auc": 0.9348148148148148,
+      "brier": 0.10123341437342533,
+      "log_loss": 0.31664574047693517,
+      "confusion_matrix": [
+        [
+          41,
+          4
+        ],
+        [
+          10,
+          35
+        ]
+      ],
+      "auc_95_group_bootstrap": [
+        0.8962469135802469,
+        0.9699012345679012
+      ]
+    },
+    "resize_128": {
+      "n": 90,
+      "accuracy": 0.8888888888888888,
+      "precision": 0.972972972972973,
+      "recall": 0.8,
+      "f1": 0.8780487804878049,
+      "roc_auc": 0.9417283950617285,
+      "brier": 0.09182312393359858,
+      "log_loss": 0.302570753553271,
+      "confusion_matrix": [
+        [
+          44,
+          1
+        ],
+        [
+          9,
+          36
+        ]
+      ],
+      "auc_95_group_bootstrap": [
+        0.8844197530864197,
+        0.9854444444444445
+      ]
+    },
+    "resize_128_jpeg_50": {
+      "n": 90,
+      "accuracy": 0.8111111111111111,
+      "precision": 0.868421052631579,
+      "recall": 0.7333333333333333,
+      "f1": 0.7951807228915663,
+      "roc_auc": 0.8508641975308641,
+      "brier": 0.1461139228825406,
+      "log_loss": 0.44271265226814605,
+      "confusion_matrix": [
+        [
+          40,
+          5
+        ],
+        [
+          12,
+          33
+        ]
+      ],
+      "auc_95_group_bootstrap": [
+        0.7807407407407406,
+        0.9214814814814815
+      ]
+    }
+  }
+}

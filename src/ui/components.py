@@ -22,7 +22,7 @@ def render_header() -> None:
     st.markdown(
         """
         <div class="dfd-header">
-            <h1>Ensemble ViT Deepfake Detector</h1>
+            <h1>JANE AI</h1>
             <p>Local multi-model Vision Transformer inference with face detection, video frame sampling, and Explainable AI.</p>
         </div>
         """,

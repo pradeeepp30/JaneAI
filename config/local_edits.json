@@ -1,0 +1,59 @@
+{
+  "model": "TruFor",
+  "source_revision": "ae54475df6f41a491d7615100feb19263dec13f7",
+  "label_mapping": "0: 'pristine' -> REAL | 1: 'manipulated' -> FAKE",
+  "weights_sha256": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+  "max_side": 1024,
+  "review_threshold": 0.8234754800796509,
+  "threshold_policy": "strictly above max(0.5, per-domain calibration-real 95th percentile, higher quantile)",
+  "fit_real_counts": {
+    "cocoglide": 60,
+    "face": 68,
+    "viral": 24
+  },
+  "fit_domain_thresholds": {
+    "cocoglide": 0.670843780040741,
+    "face": 0.34120914340019226,
+    "viral": 0.8234754800796509
+  },
+  "seed": 2029,
+  "test": {
+    "cocoglide": {
+      "images": 120,
+      "real_images": 60,
+      "edited_images": 60,
+      "false_alarms": 1,
+      "flagged_edits": 12,
+      "auc": 0.8133333333333334,
+      "mean_pixel_auc": 0.8966920922662107
+    },
+    "face": {
+      "images": 45,
+      "real_images": 45,
+      "edited_images": 0,
+      "false_alarms": 0,
+      "flagged_edits": 0,
+      "auc": null,
+      "mean_pixel_auc": null
+    },
+    "viral": {
+      "images": 17,
+      "real_images": 17,
+      "edited_images": 0,
+      "false_alarms": 0,
+      "flagged_edits": 0,
+      "auc": null,
+      "mean_pixel_auc": null
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_allocated_gb": 1.5896081924438477,
+  "limitations": [
+    "Small public inpainting probe; unknown pretrained training overlap.",
+    "Face/viral genuine controls reuse existing development test sources; web versions are correlated.",
+    "No dedicated clothes/background replacement or pimple-removal validation.",
+    "Manipulation evidence does not identify an AI tool; subtle retouch may be missed.",
+    "Raw detector score is not calibrated probability. Resizing can erase forensic traces."
+  ],
+  "profile_id": "2a0d7ee6b275795c"
+}
