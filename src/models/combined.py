@@ -20,7 +20,11 @@ FACE_ARCHITECTURES = {"gend_pe", "gend_clip"}
 
 @lru_cache(maxsize=16)
 def _file_hash(path: str, modified: int, size: int) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    with Path(path).open('rb') as stream:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024**2), b""):
+            digest.update(chunk)
+        return digest.hexdigest()
 
 
 def combined_fingerprint(spec) -> str:
@@ -38,7 +42,7 @@ def combined_fingerprint(spec) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
-def read_combined(path: Path = DEFAULT_COMBINED) -> dict:
+def read_combined(path: Path = DEFAULT_COMBINED, *, allow_missing: bool = False) -> dict:
     artifact = json.loads(path.read_text(encoding="utf8"))
     if artifact.get("schema_version") != 1 or artifact.get("method") != "logistic_stack":
         raise ValueError("Unsupported combined calibration artifact")
@@ -47,7 +51,15 @@ def read_combined(path: Path = DEFAULT_COMBINED) -> dict:
     if artifact["preprocessing_fingerprint"] != preprocessing_fingerprint(cfg.face_detection):
         raise ValueError("Combined detector preprocessing changed")
     for name, entry in artifact["models"].items():
-        if name not in specs or combined_fingerprint(specs[name]) != entry["fingerprint"]:
+        try:
+            fingerprint = combined_fingerprint(specs[name]) if name in specs else None
+        except FileNotFoundError:
+            if not allow_missing:
+                raise
+            fingerprint = None
+        if allow_missing and fingerprint != entry["fingerprint"]:
+            artifact.setdefault("unavailable_models", []).append(name)
+        elif fingerprint != entry["fingerprint"]:
             raise ValueError(f"Combined detector definition changed: {name}")
         if not isinstance(entry["coefficient"], (int, float)) or not math.isfinite(entry["coefficient"]) or entry["coefficient"] < 0:
             raise ValueError("Combined coefficients must be finite and nonnegative")

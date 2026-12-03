@@ -21,17 +21,12 @@ from src.models.fusion import classify_verdict
 from src.models.input_scope import jpeg_quantization_mean
 from src.models.registry import load_app_config
 from src.models.wrapper import ModelWrapper
+from src.models.execution import execute, finish_records
+from src.utils.privacy import safe_error
+from src.models.assessment import dimensions
 if TYPE_CHECKING:
     from src.api.server import Options
 logger = logging.getLogger(__name__)
-
-
-def gpu_exhausted(error: BaseException) -> bool:
-    while error is not None:
-        if isinstance(error, torch.cuda.OutOfMemoryError):
-            return True
-        error = error.__cause__
-    return False
 
 
 def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Options) -> None:
@@ -40,9 +35,10 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
     started = time.monotonic()
     try:
         job["status"] = "running"
+        job["phase"] = "validating"
         torch.backends.cuda.matmul.allow_tf32 = False
         torch.backends.cudnn.allow_tf32 = False
-        artifact = read_combined()
+        artifact = read_combined(allow_missing=True)
         cfg = load_app_config()
         face_artifact, _ = current_calibration()
         event(job, "Decoding input for whole-image and face checks", .03)
@@ -59,8 +55,6 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
 
             event(job, f"Inspected original {file_properties['format']} file properties and editable metadata", .04)
             with Image.open(io.BytesIO(content)) as image:
-                if image.width * image.height > 25_000_000:
-                    raise ValueError("Image exceeds the 25 megapixel limit")
                 quantization = jpeg_quantization_mean(image)
                 frames = [ImageOps.exif_transpose(image).convert("RGB")]
                 local_input = frames[0].copy()
@@ -90,6 +84,9 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
                 errors.append({"model": spec.name, "error": "This detector is not part of the fitted image/face stack; refit the stack to include it.", "replacements": []})
         for index, spec in enumerate(specs):
             check_cancel(job)
+            if spec.name in artifact.get("unavailable_models", []):
+                errors.append({"model": spec.name, "error": "Missing or incompatible fitted checkpoint.", "replacements": []})
+                continue
             whole = spec.architecture in WHOLE_ARCHITECTURES
             if quick and not whole:
                 continue
@@ -106,38 +103,21 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
                     check_cancel(job)
                     event(job, f"{spec.name}: analyzed {done}/{total} regions", .22 + .6*(index+done/total)/max(1,len(specs)))
                 started_model = time.monotonic()
-                if wrapper.device.type == "cuda":
-                    torch.cuda.reset_peak_memory_stats(wrapper.device)
-                fallback = False
-                try:
-                    wrapper.load()
-                    values = wrapper.predict_proba(targets, batch_size=2, progress_callback=progress).tolist()
-                except (RuntimeError, torch.cuda.OutOfMemoryError) as exc:
-                    if wrapper.device.type != "cuda" or not gpu_exhausted(exc):
-                        raise
-                    fallback = True
-                if fallback:
-                    wrapper.offload()
-                    torch.cuda.empty_cache()
-                    check_cancel(job)
-                    event(job, f"{spec.name}: CUDA memory exhausted, retrying on CPU", job["progress"], "warning")
-                    wrapper.device = torch.device("cpu")
-                    wrapper.load()
-                    values = wrapper.predict_proba(targets, batch_size=1, progress_callback=progress).tolist()
+                values = execute(wrapper, targets, job, progress, check_cancel, wrappers)
                 active[spec.name] = wrapper
-                telemetry[spec.name] = {"device": str(wrapper.device), "seconds": time.monotonic() - started_model,
-                    "peak_bytes": torch.cuda.max_memory_allocated(wrapper.device) if wrapper.device.type == "cuda" else None,
-                    "fallback": fallback}
+                entry = job["detector_runs"][spec.name]
+                telemetry[spec.name] = {"device": entry["device"], "seconds": time.monotonic() - started_model,
+                    "peak_bytes": entry.get("peak_allocated_bytes"), "fallback": entry["fallback"]}
                 (global_scores if whole else face_scores)[spec.name] = values
             except InterruptedError:
                 raise
             except Exception as exc:
-                errors.append({"model": spec.name, "error": str(exc), "replacements": list(spec.replacements)})
+                errors.append({"model": spec.name, "error": safe_error(exc), "replacements": list(spec.replacements)})
                 event(job, f"{spec.name}: {exc}", job["progress"], "warning")
-            finally:
-                if wrapper is not None:wrapper.offload()
+
         if not global_scores and not face_scores:
             raise ValueError("No selected combined-ensemble detector returned predictions")
+        job["phase"] = "aggregating_results"
         evidence, crops, frame_results, frame_details = [], [], [], []
         frame_predictions = []
         for i, frame in enumerate(frames):
@@ -177,11 +157,14 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         reasons = []
         if options.uncertain_low <= score <= options.uncertain_high:reasons.append("The combined score is inside the configured review band.")
         if missing or errors:reasons.append("One or more required detectors failed or were disabled; partial evidence requires review.")
+        quality_reason_start = len(reasons)
         if any(min(frame.size) < artifact["minimum_image_side"] for frame in frames):reasons.append("An input image is too small for the evaluated whole-image crop protocol.")
         if quantization is not None and artifact.get("maximum_jpeg_quantization") is not None and quantization > artifact["maximum_jpeg_quantization"] + 1e-6:
             reasons.append("JPEG compression is stronger than in the mixed-task fitting inputs; this quality requires review.")
         if any(np.asarray(frame.resize((64,64)), dtype=float).std(axis=(0,1)).max() < 2 for frame in frames):
             reasons.append("The image is almost uniform; there is insufficient visual detail for a reliable assessment.")
+        # Record image quality independently from later facial/local review decisions.
+        image_quality_issue = len(reasons) > quality_reason_start
         if any(min(face.crop.size) < 64 for face in faces):reasons.append("An analyzed face is smaller than 64 pixels; face evidence is unreliable.")
         if suffix in VIDEOS:reasons.append("The mixed-task ensemble has no labeled video-level validation; video summaries require review.")
         if quick:reasons.append("Quick Scan provides preliminary whole-image evidence only.")
@@ -197,7 +180,7 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
             "p_fake": score, "verdict": "Uncertain" if reasons else classify_verdict(score, options.threshold, options.uncertain_low, options.uncertain_high),
             "calibration": calibration, "review_reasons": reasons, "review_policy_version": "combined-review-v1",
             "file_properties": file_properties,
-            "input_scope": {"whole_image_checks": True, "detected_faces": len(faces), "jpeg_quantization_mean": quantization,
+            "input_scope": {"whole_image_checks": True, "missing_tasks": sorted({artifact["models"][name]["scope"] for name in missing}), "quality_issue": image_quality_issue, "detected_faces": len(faces), "jpeg_quantization_mean": quantization,
                 "minimum_image_side": artifact["minimum_image_side"]},
             "disagreement": float(np.std(list(model_scores.values()))), "models": model_scores,
             "labels": {name: active[name].label_mapping.summary() for name in model_scores},
@@ -224,6 +207,10 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
                 local_input, result["local_edits"], result["verdict"], result=result
             )
 
+        finish_records(job, result, cfg.models)
+        result["assessment"] = dimensions(result)
+        if "evidence" in job:
+            result["evidence"] = job["evidence"]
         result["elapsed"] = time.monotonic()-started
         check_cancel(job)
         with lock:
@@ -233,6 +220,6 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         job["status"] = "cancelled"
         event(job, "Analysis cancelled", job["progress"])
     except Exception as exc:
-        logger.exception("Combined image/face analysis failed")
-        job["status"], job["error"] = "failed", str(exc)
-        event(job, str(exc), job["progress"], "error")
+        logger.error("Combined image/face analysis failed: %s", safe_error(exc))
+        job["status"], job["error"] = "failed", safe_error(exc)
+        event(job, safe_error(exc), job["progress"], "error")

@@ -1,5 +1,9 @@
 """Collect and explain independent streams without mutating the legacy verdict."""
 import logging
+import time
+
+from src.models.execution import detector_record
+from src.utils.privacy import safe_error
 
 import cv2
 
@@ -28,7 +32,7 @@ def global_stream(result: dict) -> dict:
 def collect_assessment(job, result, image, preview, measurements, jpeg_content):
     from src.api.local_edits import _detector
     from src.api.server import check_cancel, event
-    from src.models.catnet import run_catnet
+    from src.models.catnet import FILES, TILE, STRIDE, run_catnet
 
     check_cancel(job)
     streams = {"global": global_stream(result),
@@ -65,19 +69,28 @@ def collect_assessment(job, result, image, preview, measurements, jpeg_content):
             detector.offload()
 
     check_cancel(job)
+    cat = detector_record("catnet", "CAT-Net v2", "CAT-Net v2", "sha256:"+FILES["model.safetensors"], "localization")
+    job.setdefault("detector_runs", {})[cat["name"]] = cat
     if jpeg_content is None:
+        cat["status"] = "not_applicable"
         streams["catnet"] = unavailable("CAT-Net v2 requires original JPEG coefficients.", "unsupported")
     else:
         event(job, "Tracing native JPEG artifacts with CAT-Net v2", .979)
         try:
+            job["phase"] = cat["status"] = "running_inference"
+            cat.update(device=str(get_device()), preprocessing={"tile":TILE,"stride":STRIDE,"original_jpeg":True})
+            start = time.perf_counter()
             measured, signature = run_catnet(jpeg_content, str(get_device()), lambda: check_cancel(job))
+            cat.update(status="completed", inference_seconds=time.perf_counter()-start,
+                       localization_map_ref="/multistream_assessment/localizations/catnet/heatmap")
             add_map("catnet", measured, signature,
                     "CAT-Net analyzes quantized JPEG coefficients and aligned RGB pixels.")
         except InterruptedError:
             raise
         except (OSError, ValueError, RuntimeError, KeyError, ImportError, cv2.error) as exc:
-            logger.warning("CAT-Net stream unavailable: %s", exc)
-            streams["catnet"] = unavailable(str(exc))
+            cat.update(status="failed", error=safe_error(exc), localization_map_ref=None)
+            logger.warning("CAT-Net stream unavailable: %s", safe_error(exc))
+            streams["catnet"] = unavailable(safe_error(exc))
 
     if "trufor" in maps and "catnet" in maps:
         signature = ":".join(streams[name]["signature"] for name in ("trufor", "catnet"))

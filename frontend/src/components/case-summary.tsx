@@ -118,10 +118,11 @@ export function CaseSummary({result}:{result:Result}) {
   </section>
   <details><summary>Assessment breakdown</summary>
   <dl className="run-summary assessment-dimensions">
-   <div><dt>Image origin</dt><dd>{origin}</dd></div><div><dt>Image integrity</dt><dd>{integrity}</dd></div>
-   <div><dt>Facial integrity</dt><dd>{facialStatus}</dd></div><div><dt>Provenance</dt><dd>{provenance}</dd></div>
+   <div><dt>Image origin</dt><dd>{result.assessment?.origin??origin}</dd></div><div><dt>Image integrity</dt><dd>{result.assessment?.integrity??integrity}</dd></div>
+   <div><dt>Facial integrity</dt><dd>{result.assessment?.facial_integrity??facialStatus}</dd></div><div><dt>Provenance</dt><dd>{result.assessment?.provenance??provenance}</dd></div>
    <div><dt>Editing method</dt><dd>{fusion?.editing_method==='Undetermined'||!fusion?.editing_method?'Unknown':fusion.editing_method}</dd></div>
   </dl>
+  {result.assessment?.reasons.map(reason=><p key={reason}>{reason}</p>)}
   </details>
  </>;
 }

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import io
-import warnings
 
 import cv2
 import numpy as np
@@ -12,22 +11,7 @@ from PIL import Image, ImageOps
 
 from src.data.forensics import png_url
 
-FORMATS = {"JPEG", "PNG", "WEBP", "BMP"}
-MAX_PIXELS = 25_000_000
-
-
-def validate_image(data: bytes) -> str:
-    """Check the actual format and decoded size independently of the filename."""
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", Image.DecompressionBombWarning)
-        with Image.open(io.BytesIO(data)) as image:
-            if image.format not in FORMATS:
-                raise ValueError("Unsupported image format.")
-            if image.width * image.height > MAX_PIXELS:
-                raise ValueError("Image exceeds the 25 megapixel limit.")
-            kind = image.format
-            image.verify()
-    return kind
+from src.data.ingestion import validate_image
 
 
 def open_image(data: bytes) -> Image.Image:

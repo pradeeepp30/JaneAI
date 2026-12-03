@@ -807,3 +807,21 @@ pytest -v
 - **No temporal modeling**: Videos are analysed frame-by-frame; temporal inconsistencies, lip-sync, and audio tracks are not modelled.
 - **Probabilistic output, not proof**: A high `P(Fake)` score or an explanation heatmap shows model focus and statistical likelihood, **not** forensic proof of manipulation.
 - **High-stakes use**: Do not rely on this tool alone for legal, journalistic, or high-stakes verification decisions.
+
+## Core infrastructure configuration
+
+The local API exposes evidence identity, independent forensic assessments and per-detector execution records. See [the implementation and measurement report](PHASE_1_REPORT.md). Set these environment variables before launching the existing local server.
+
+| Variable | Default | Unit or behavior |
+|---|---:|---|
+| JANE_MAX_IMAGE_BYTES | 104857600 | Encoded image bytes |
+| JANE_MAX_PIXELS / JANE_MAX_IMAGE_SIDE | 25000000 / 32768 | Decoded pixel count and maximum side |
+| JANE_MAX_JOBS | 8 | Retained job limit |
+| JANE_RETENTION_SECONDS | 1800 | Completed-job lifetime |
+| JANE_JOB_TIMEOUT_SECONDS | 900 | Cooperative deadline including queue wait, zero disables |
+| JANE_MODEL_CACHE_MIB | 4096 | Host classification weight cache, zero evicts after execution |
+| JANE_GPU_BUDGET_MIB | 0 | Optional PyTorch process allocator cap, zero uses normal CUDA behavior |
+| JANE_DEVICE | auto | CPU or CUDA selection |
+| HF_HUB_OFFLINE | unset | Set to 1 to require the local checkpoint cache |
+
+Manage enabled detectors in config/models.yaml. Review config/checkpoint_manifest.json when changing a Hub revision, including secondary processor files. Download selected models through the existing manager. A completed download verifies file contents. Architecture compatibility is checked on model load. Keep HF_TOKEN in the backend environment if needed. Start one API worker on loopback.

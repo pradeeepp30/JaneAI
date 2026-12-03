@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,12 +14,6 @@ logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "models.yaml"
-_WEIGHT_FILENAMES = (
-    "model.safetensors",
-    "pytorch_model.bin",
-    "model.safetensors.index.json",
-    "pytorch_model.bin.index.json",
-)
 
 
 @dataclass(frozen=True)
@@ -79,13 +74,26 @@ class AppConfig:
     face_detection: FaceDetectionConfig
 
 
+def local_weights(path: Path) -> list[Path]:
+    """Require a usable single tensor file or all shards referenced by a local index."""
+    if not (path / "config.json").is_file():
+        return []
+    single = path / "model.safetensors"
+    if single.is_file() and single.stat().st_size:
+        return [single]
+    try:
+        index = json.loads((path / "model.safetensors.index.json").read_text(encoding="utf8"))
+        shards = set(index["weight_map"].values())
+        if not all(isinstance(n, str) and Path(n).name == n and n.endswith(".safetensors") and
+                   (path / n).is_file() and (path / n).stat().st_size for n in shards):
+            return []
+        return [path / name for name in sorted(shards)]
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        return []
+
+
 def is_valid_local_checkpoint(path: Path) -> bool:
-    """Return True if ``path`` is a directory containing a HF config and model weights."""
-    if not path.is_dir():
-        return False
-    has_config = (path / "config.json").is_file()
-    has_weights = any((path / fname).is_file() for fname in _WEIGHT_FILENAMES)
-    return has_config and has_weights
+    return bool(local_weights(path))
 
 
 def resolve_project_path(raw_path: str, base_dir: Path | None = None) -> Path:

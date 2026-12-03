@@ -40,3 +40,9 @@ Label resolution is in `src/utils/labels.py` and `src/models/wrapper.py`. Named 
 ## Deployment eligibility
 
 The local [third-party notices](THIRD_PARTY_NOTICES.md) record B-Free/TruFor informational and nonprofit terms, DDA Apache-2.0 adapter terms, separate GenD / Community Forensics notices, DetectiveSAM MIT code with separate weight terms, FUSED's missing root license at the reviewed revision, no root license for the pinned MVSS-Net source, and CAT-Net Apache-2.0 code / CC BY 4.0 weight terms. Treat model source, checkpoint, backbone, training and benchmark datasets as separate rights checks. Confirm terms for each intended use before distributing or serving a commercial build.
+
+## Core infrastructure update
+
+The tables above describe the Phase 0 audit. The current classifier catalog uses config/checkpoint_manifest.json. Both previously unpinned classifiers now carry the exact installed revision in config/models.yaml. DDA cache checks include its official PTH file and GenD CLIP checks its secondary processor configuration. A cache-presence check inspects required files and sizes. Download preparation and cold model loading check their content digests. Local personal slots require safetensors, including complete shard indexes for sharded weights.
+
+See [the Phase 1 report](PHASE_1_REPORT.md) for current installation and test results.

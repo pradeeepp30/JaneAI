@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Sequence
@@ -15,6 +16,8 @@ from transformers import AutoConfig, AutoImageProcessor, AutoModelForImageClassi
 from src.models.registry import PROJECT_ROOT, ModelSpec, resolve_project_path
 from src.utils.device import get_device
 from src.utils.labels import LabelMapping, LabelMappingError, extract_p_fake, resolve_label_mapping
+
+from src.utils.privacy import safe_error
 
 logger = logging.getLogger(__name__)
 
@@ -62,6 +65,10 @@ class ModelWrapper:
         self._model: torch.nn.Module | None = None
         self._processor: AutoImageProcessor | None = None
         self._label_mapping: LabelMapping | None = None
+        self.checkpoint_revision = spec.revision
+        self.last_used = 0.
+        self.resident_weight_bytes = 0
+        self.parameter_count: int | None = None
         self.load_error: str | None = None
 
     @property
@@ -97,6 +104,7 @@ class ModelWrapper:
 
     def load(self) -> None:
         """Download/load processor, config, label mapping, and weights onto ``self.device``."""
+        self.last_used = time.monotonic()
         if self.is_loaded:
             self._model.to(self.device)
             return
@@ -106,6 +114,14 @@ class ModelWrapper:
         logger.info("Loading model '%s' (%s) on %s", self.spec.name, source, self.device)
 
         try:
+            if self.spec.is_local:
+                from src.models.checkpoints import local_revision
+                self.checkpoint_revision = local_revision(self.spec, Path(source))
+            else:
+                from src.models.checkpoints import prepare
+                snapshot = prepare(self.spec)
+                if self.spec.architecture != "dda":
+                    source = str(snapshot)
             if self.spec.is_local and not Path(source).is_dir():
                 raise FileNotFoundError(f"Local checkpoint directory does not exist: {source}")
 
@@ -125,6 +141,7 @@ class ModelWrapper:
                     model, processor = load_research_model(source, self.spec.architecture, revision=self.spec.revision)
                 mapping = resolve_label_mapping(model.config.id2label,
                     self.spec.fake_labels, self.spec.real_labels)
+                self._measure(model)
                 model.to(self.device).eval()
                 self._model, self._processor, self._label_mapping = model, processor, mapping
                 self.load_error = None
@@ -132,6 +149,8 @@ class ModelWrapper:
                 return
 
             hf_config = AutoConfig.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
+            if hf_config.model_type != self.spec.architecture:
+                raise ValueError(f"Configured architecture {self.spec.architecture} disagrees with {hf_config.model_type}")
             label_mapping = resolve_label_mapping(
                 id2label=getattr(hf_config, "id2label", {}),
                 fake_labels=self.spec.fake_labels,
@@ -140,7 +159,7 @@ class ModelWrapper:
 
             processor = AutoImageProcessor.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
 
-            load_kwargs: dict[str, object] = {"revision": self.spec.revision, "trust_remote_code": False}
+            load_kwargs: dict[str, object] = {"revision": self.spec.revision, "trust_remote_code": False, "use_safetensors": True}
             if self.spec.architecture in {"vit", "deit"}:
                 load_kwargs["attn_implementation"] = "eager"
 
@@ -153,12 +172,13 @@ class ModelWrapper:
                         self.spec.name,
                         exc,
                     )
-                    model = AutoModelForImageClassification.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False)
+                    model = AutoModelForImageClassification.from_pretrained(source, revision=self.spec.revision, trust_remote_code=False, use_safetensors=True)
                 else:
                     raise
 
             model.to(self.device)
             model.eval()
+            self._measure(model)
 
             self._model = model
             self._processor = processor
@@ -167,14 +187,14 @@ class ModelWrapper:
             logger.info("Loaded '%s': %s", self.spec.name, label_mapping.summary())
 
         except LabelMappingError as exc:
-            msg = f"Label mapping error for '{self.spec.name}' ({source}): {exc}"
+            msg = f"Label mapping error for '{self.spec.name}' ({source}): {safe_error(exc)}"
             self.load_error = msg
             logger.error(msg)
             raise ModelLoadError(msg, replacements=replacements) from exc
         except (OSError, ValueError, RuntimeError, FileNotFoundError) as exc:
             sug = ", ".join(replacements)
             msg = (
-                f"Failed to load '{self.spec.name}' from '{source}': {exc}. "
+                f"Failed to load '{self.spec.name}' from '{source}': {safe_error(exc)}. "
                 f"Suggested Hugging Face replacements: {sug}"
             )
             self.load_error = msg
@@ -187,6 +207,17 @@ class ModelWrapper:
         if isinstance(logits, (tuple, list)):
             logits = logits[0]
         return logits
+
+    def _measure(self, model):
+        self.parameter_count = sum(p.numel() for p in model.parameters())
+        self.resident_weight_bytes = sum(v.numel() * v.element_size()
+                                         for v in (*model.parameters(), *model.buffers()))
+
+    def evict(self):
+        """Keep lightweight label metadata so completed results remain explainable."""
+        self.offload()
+        self._model = None
+        self.resident_weight_bytes = 0
 
     def offload(self) -> None:
         """Keep cached weights in host RAM between GPU passes on small GPUs."""
@@ -214,11 +245,12 @@ class ModelWrapper:
             batch_size = 1  # Variable native image sizes; five internal views per image.
         if self.device.type == "cuda" and torch.cuda.get_device_properties(self.device).total_memory <= 6 * 1024**3:
             batch_size = min(batch_size, 2)
-        rgb_images = [img.convert("RGB") for img in images]
+        rgb_images = images
 
-        with torch.no_grad():
+        with torch.inference_mode():
             for start in range(0, len(rgb_images), max(1, batch_size)):
                 batch = rgb_images[start : start + max(1, batch_size)]
+                batch = [img if img.mode == "RGB" else img.convert("RGB") for img in batch]
                 inputs = self.processor(images=batch, return_tensors="pt")
                 inputs = {k: v.to(self.device) for k, v in inputs.items()}
                 outputs = self.model(**inputs)

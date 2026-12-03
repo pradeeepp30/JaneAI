@@ -17,6 +17,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 from pydantic import BaseModel, Field, StringConstraints
 from starlette.requests import Request
 
+from src.data.ingestion import IngestionError, validate_image
 from src.api import cases
 from src.data.investigation import compare, inspect_region, open_image
 from src.models.registry import PROJECT_ROOT, load_app_config
@@ -37,6 +38,10 @@ async def read_image(file):
         await file.close()
     if not data or len(data) > MAX_IMAGE:
         raise HTTPException(413, "Choose an image under 24 MB.")
+    try:
+        await asyncio.to_thread(validate_image, data, file.filename, file.content_type)
+    except IngestionError as exc:
+        raise HTTPException(exc.status, {"code": exc.code, "message": str(exc)}) from exc
     return data
 
 
@@ -161,50 +166,16 @@ def benchmarks():
 
 
 def download_model(spec):
-    from huggingface_hub import snapshot_download
-    from huggingface_hub.utils import LocalEntryNotFoundError
-    from tqdm.auto import tqdm
+    from src.models.checkpoints import inventory, prepare
 
-    class DownloadProgress(tqdm):
-        def update(self, n=1):
-            refreshed = super().update(n)
-            if self.total:
-                with download_lock:
-                    downloads[spec.name].update(files_done=self.n, files_total=self.total)
-            return refreshed
+    def progress(done, total):
+        with download_lock:
+            downloads[spec.name].update(files_done=done, files_total=total)
 
     try:
-        def cache_state(folder):
-            snapshot = Path(folder)
-            if not (snapshot / "config.json").is_file():
-                return []
-            single = snapshot / "model.safetensors"
-            if single.is_file():
-                return [single]
-            index = snapshot / "model.safetensors.index.json"
-            if not index.is_file():
-                return []
-            paths = set(json.loads(index.read_text(encoding="utf-8"))["weight_map"].values())
-            return [snapshot / name for name in paths] if paths and all(
-                Path(name).name == name and name.endswith(".safetensors") and (snapshot / name).is_file()
-                for name in paths) else []
-
-        weights = []
-        try:
-            folder = snapshot_download(spec.source, revision=spec.revision, local_files_only=True)
-            weights = cache_state(folder)
-        except LocalEntryNotFoundError:
-            pass
-        if not weights and os.environ.get("HF_HUB_OFFLINE") != "1":
-            # Only catalogued, pinned revisions are eligible. The inference process loads reviewed code.
-            folder = snapshot_download(spec.source, revision=spec.revision,
-                              allow_patterns=["*.safetensors", "*.json", "*.txt", "*.model"],
-                              max_workers=2, tqdm_class=DownloadProgress, etag_timeout=8)
-            weights = cache_state(folder)
-        if not weights:
-            raise ValueError("No verified tensor weight files found at the pinned revision.")
+        prepare(spec, update=progress, repair=True)
         outcome = {"status": "completed", "revision": spec.revision,
-                   "weight_bytes": sum(path.stat().st_size for path in weights)}
+                   "weight_bytes": inventory(spec)["weight_bytes"]}
     except Exception as exc:
         outcome = {"status": "failed", "error": type(exc).__name__}
     with download_lock:
@@ -235,7 +206,7 @@ def queue_download(body: ModelRequest):
 
 def stress_inference(content, spec):
     """Evaluate a selected whole-image detector on bounded, derived copies."""
-    from src.api.server import wrappers
+    from src.api.server import wrappers, trim_cache
     from src.models.wrapper import ModelWrapper
     from src.utils.device import get_device
 
@@ -264,6 +235,8 @@ def stress_inference(content, spec):
         wrappers[spec.name] = detector
     data = []
     try:
+        from src.models.checkpoints import inventory
+        trim_cache(wrappers, keep=detector, reserve=0 if detector.is_loaded else inventory(spec)['weight_bytes'] or 0)
         detector.load()
         for name, image in versions:
             start = time.monotonic()
@@ -271,6 +244,7 @@ def stress_inference(content, spec):
             data.append({"variant": name, "score": score, "seconds": time.monotonic()-start})
     finally:
         detector.offload()
+        trim_cache(wrappers)
     return {"model": spec.name, "device": str(detector.device),
             "rows": [{**row, "delta": row["score"]-data[0]["score"]} for row in data],
             "reference_size": [width, height],
@@ -290,6 +264,9 @@ async def stress(file: UploadFile = File(...), model: str = Form(...)):
         raise HTTPException(429, "A robustness analysis is already waiting or running.")
     try:
         pending = pool.submit(checked, stress_inference, source, spec)
+    except HTTPException:
+        stress_slot.release()
+        raise
     except RuntimeError as exc:
         stress_slot.release()
         raise HTTPException(503, "The selected detector could not complete the stress run.") from exc
