@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { JSDOM } from 'jsdom';
+import type { Job } from '../src/lib/api';
 
 async function main() {
   const imagePath=process.argv[2];
@@ -29,6 +30,7 @@ async function main() {
   const {act,createElement,StrictMode}=await import('react');
   const {createRoot}=await import('react-dom/client');
   const {default:Workspace}=await import('../src/app/page');
+  const {displayVerdict}=await import('../src/components/case-summary');
   const root=createRoot(dom.window.document.getElementById('root')!);
   const waitFor=async(predicate:()=>boolean,label:string)=>{
     const deadline=Date.now()+120000;
@@ -48,6 +50,13 @@ async function main() {
     await act(async()=>{input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
     await waitFor(()=>!!dom.window.document.querySelector('[data-testid="analysis-result"]'),'real result displayed after upload');
     assert.equal(created.length,1,'A file selection must submit exactly one job, including in StrictMode');
+    const response=await originalFetch(`${base}/api/jobs/${created[0]}`);
+    assert(response.ok);
+    const {result}=await response.json() as Job;
+    assert(result);
+    const unresolved={...result,verdict:'Likely Fake',faces:[],hybrid_assessment:undefined,multistream_assessment:undefined};
+    assert.equal(displayVerdict(unresolved),'Inconclusive.','The combined flag does not identify the manipulation type');
+    assert.equal(displayVerdict({...unresolved,faces:[{...result.faces[0],full_image:false,verdict:'Likely Fake'}]}),'Likely edited / manipulated.');
     const properties=dom.window.document.querySelector<HTMLDetailsElement>('[data-testid="file-properties"]');
     assert(properties,'Original file properties must be displayed');
     assert(properties.textContent?.includes(basename(imagePath)));

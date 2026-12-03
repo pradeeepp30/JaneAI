@@ -22,7 +22,17 @@ export default function Workspace(){
   const [models,setModels]=useState<Model[]>([]),[settings,setSettings]=useState<Settings>(defaults),[jobs,setJobs]=useState<Job[]>([]);
   const [selected,setSelected]=useState<string|null>(null),[files,setFiles]=useState<File[]>([]),[view,setView]=useState('Workspace'),[tab,setTab]=useState('Overview');
   const [online,setOnline]=useState(false),[device,setDevice]=useState('Connecting'),[stacking,setStacking]=useState(false),[calibrated,setCalibrated]=useState(false),[drag,setDrag]=useState(false),[sending,setSending]=useState(false);
-  const [error,setError]=useState(''),[command,setCommand]=useState(false),[query,setQuery]=useState(''),[showSettings,setShowSettings]=useState(false);
+  const [error,setError]=useState(''),[query,setQuery]=useState('');
+  const [modal,setModal]=useState<'commands'|'settings'|null>(null);
+  const commandDialog=useRef<HTMLDivElement>(null),settingsDialog=useRef<HTMLElement>(null);
+  const modalOpener=useRef<HTMLElement|null>(null);
+  const hasModal=modal!==null;
+  const openModal=(kind:'commands'|'settings')=>{
+    if(!hasModal)modalOpener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    if(kind==='commands')setQuery('');
+    setModal(kind);
+  };
+  const closeModal=()=>setModal(null);
   const [autoAnalyze,setAutoAnalyze]=useState(true);
   const [theme,setTheme]=useState<'light'|'dark'>('light');
   useEffect(()=>{
@@ -86,8 +96,44 @@ export default function Workspace(){
   },[pendingIds]);
   useEffect(()=>{setFace(0);setOverlay(null);setExplainModel(result?explanationModels(result,0)[0]||'':'');},[selected,result?.filename]);
   useEffect(()=>{if(result&&!explanationModels(result,face).includes(explainModel)){setExplainModel(explanationModels(result,face)[0]||'');setOverlay(null);}},[face,result,explainModel]);
-  useEffect(()=>{const listener=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();setCommand(v=>!v);}if(e.key==='Escape'){setCommand(false);setShowSettings(false);}};window.addEventListener('keydown',listener);return()=>window.removeEventListener('keydown',listener);},[]);
-  useEffect(()=>{if(!command&&!showSettings)return;const previous=document.activeElement as HTMLElement|null;const dialog=document.querySelector<HTMLElement>('[role="dialog"]');const focusable=()=>Array.from(dialog?.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex="0"]')||[]);focusable()[0]?.focus();const trap=(event:KeyboardEvent)=>{if(event.key!=='Tab')return;const elements=focusable(),first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}};document.addEventListener('keydown',trap);const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',trap);document.body.style.overflow=oldOverflow;previous?.focus();};},[command,showSettings]);
+  useEffect(()=>{
+    const listener=(event:KeyboardEvent)=>{
+      if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
+        event.preventDefault();
+        if(modal==='commands')closeModal();else openModal('commands');
+      }
+      if(event.key==='Escape'&&modal)closeModal();
+    };
+    window.addEventListener('keydown',listener);
+    return()=>window.removeEventListener('keydown',listener);
+  },[modal]);
+  useEffect(()=>{
+    if(!hasModal)return;
+    const overflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    return()=>{
+      document.body.style.overflow=overflow;
+      if(modalOpener.current?.isConnected)modalOpener.current.focus();
+    };
+  },[hasModal]);
+  useEffect(()=>{
+    const dialog=modal==='commands'?commandDialog.current:modal==='settings'?settingsDialog.current:null;
+    if(!dialog)return;
+    const focusable=()=>Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), [tabindex="0"]'
+    ));
+    focusable()[0]?.focus();
+    const trap=(event:KeyboardEvent)=>{
+      if(event.key!=='Tab')return;
+      const items=focusable();
+      const edge=event.shiftKey?items[0]:items.at(-1);
+      if(document.activeElement!==edge&&dialog.contains(document.activeElement))return;
+      event.preventDefault();
+      (event.shiftKey?items.at(-1):items[0])?.focus();
+    };
+    document.addEventListener('keydown',trap);
+    return()=>document.removeEventListener('keydown',trap);
+  },[modal]);
   useEffect(()=>{const url=previewFile?URL.createObjectURL(previewFile):null;setPreview(url);return()=>{if(url)URL.revokeObjectURL(url);};},[previewFile]);
   useEffect(()=>{
     if(activeMedia&&!jobs.some(item=>item.id===activeMedia.id&&active(item)))setActiveMedia(null);
@@ -124,11 +170,11 @@ export default function Workspace(){
       return {...previous,scan_mode:mode,fusion:combined?'combined_vote':previous.fusion,native_tiles:mode==='forensic',models:names.length?names:previous.models};
     });
   };
-  const navigate=(target:string)=>{if(target==='Settings')setShowSettings(true);else setView(target);};
+  const navigate=(target:string)=>{if(target==='Settings')openModal('settings');else setView(target);};
   const section=navigation.find(([key])=>key===view)?.[1]??'Methods';
-  const commands=[...navigation.map(([key,label])=>({label,detail:'Workspace',action:()=>navigate(key)})),{label:'New analysis',detail:'Upload images or video',action:()=>fileInput.current?.click()},{label:'Inspect models',detail:'Models and label mappings',action:()=>setView('Models')},{label:'Analysis settings',detail:'Fusion, thresholds, sampling',action:()=>setShowSettings(true)},{label:'Export JSON report',detail:'Current investigation',action:()=>exportReport()},{label:'View history',detail:'Session results',action:()=>setView('History')}].filter(c=>c.label.toLowerCase().includes(query.toLowerCase()));
+  const commands=[...navigation.map(([key,label])=>({label,detail:'Workspace',action:()=>navigate(key)})),{label:'New analysis',detail:'Upload images or video',action:()=>fileInput.current?.click()},{label:'Inspect models',detail:'Models and label mappings',action:()=>setView('Models')},{label:'Analysis settings',detail:'Fusion, thresholds, sampling',action:()=>openModal('settings')},{label:'Export JSON report',detail:'Current investigation',action:()=>exportReport()},{label:'View history',detail:'Session results',action:()=>setView('History')}].filter(c=>c.label.toLowerCase().includes(query.toLowerCase()));
   return <MotionConfig reducedMotion="user"><div className="app-shell">
-    <div className="main-shell">
+    <div className="main-shell" inert={hasModal}>
     <header className="topbar"><div className="masthead">
       <a className="brand" href="/" onClick={event=>{event.preventDefault();navigate('Workspace');}}>JANE AI</a>
       <span className="masthead-tag">Image forensics</span>
@@ -188,7 +234,7 @@ export default function Workspace(){
       <button onClick={()=>setView('History')}>History</button>
       <button onClick={()=>setView('Models')}>Models</button>
       <button onClick={()=>setView('About')}>Method</button>
-      <button onClick={()=>setCommand(true)}>Commands <kbd>Ctrl K</kbd></button>
+      <button onClick={()=>openModal('commands')}>Commands <kbd>Ctrl K</kbd></button>
      </nav><span className="connection">{online?`Connected / ${device.toUpperCase()}`:'Backend offline'}</span></div>
      <details className="footer-tools"><summary>Investigation tools</summary>
       <nav aria-label="Investigation tools">{navigation.filter(([id])=>!['Workspace','History','Models','Settings'].includes(id)).map(([id,label])=><button className="quiet" key={id} aria-current={view===id?'page':undefined} onClick={()=>navigate(id)}>{label}</button>)}</nav>
@@ -196,13 +242,13 @@ export default function Workspace(){
      <p className="retention">Local processing. Results expire after {retention} minutes unless attached to a case.</p>
     </footer></div>
 
-    <AnimatePresence>{showSettings&&<div className="modal-backdrop" onClick={()=>setShowSettings(false)}><motion.aside className="settings-drawer" initial={{x:30,opacity:0}} animate={{x:0,opacity:1}} exit={{x:30,opacity:0}} transition={{duration:.15}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Analysis settings"><div className="drawer-heading"><h2>Analysis settings</h2><button className="icon-button" aria-label="Close settings" onClick={()=>setShowSettings(false)}><X size={19}/></button></div><p className="muted">Changes apply to the next run. Compute device and offline model access are configured on the local server.</p><p className="footnote">Selected detectors: {settings.models.join(', ')||'None'}.</p><p className="footnote">Still images also receive an independent local editing check. Strong manipulation evidence requires review; the synthesis/face score stays separate.</p><label>Scan mode<select value={settings.scan_mode??'deep'} onChange={event=>chooseMode(event.target.value as NonNullable<Settings['scan_mode']>)}>
+    <AnimatePresence>{modal==='settings'&&<div className="modal-backdrop" onClick={()=>closeModal()}><motion.aside ref={settingsDialog} className="settings-drawer" initial={{x:30,opacity:0}} animate={{x:0,opacity:1}} exit={{x:30,opacity:0}} transition={{duration:.15}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Analysis settings"><div className="drawer-heading"><h2>Analysis settings</h2><button className="icon-button" aria-label="Close settings" onClick={()=>closeModal()}><X size={19}/></button></div><p className="muted">Changes apply to the next run. Compute device and offline model access are configured on the local server.</p><p className="footnote">Selected detectors: {settings.models.join(', ')||'None'}.</p><p className="footnote">Still images also receive an independent local editing check. Strong manipulation evidence requires review; the synthesis/face score stays separate.</p><label>Scan mode<select value={settings.scan_mode??'deep'} onChange={event=>chooseMode(event.target.value as NonNullable<Settings['scan_mode']>)}>
        <option value="quick" disabled={!combined||!models.some(model=>model.architecture==='bfree'&&model.available)}>Quick Scan</option><option value="deep">Deep Scan</option><option value="forensic">Forensic Investigation</option>
       </select></label><h3>Detectors</h3>{models.map(model=><label className="model-check" key={model.name}><input type="checkbox" disabled={!model.available} checked={settings.models.includes(model.name)} onChange={()=>setSettings(previous=>({...previous,models:previous.models.includes(model.name)?previous.models.filter(name=>name!==model.name):[...previous.models,model.name]}))}/><span>{model.name}<small>{model.available?model.architecture.replaceAll('_',' '):'Checkpoint not installed'}</small></span></label>)}<label>Fusion<select value={settings.fusion} onChange={event=>setSettings(previous=>({...previous,fusion:event.target.value}))}>{combined&&<option value="combined_vote">Whole image + faces (experimental)</option>}{calibrated&&<option value="calibrated_vote">Fitted ensemble (exploratory)</option>}<option value="weighted_vote">Configured weighted mean</option><option value="soft_vote">Equal-weight mean</option>{stacking&&<option value="stacking">Stacking</option>}</select></label>{[{key:'threshold',label:'Decision threshold',min:0,max:1,step:.01},{key:'uncertain_low',label:'Review band minimum',min:0,max:settings.uncertain_high,step:.01},{key:'uncertain_high',label:'Review band maximum',min:settings.uncertain_low,max:1,step:.01},{key:'frames',label:'Sampled video frames',min:4,max:48,step:2}].map(control=><label className="range-label" key={control.key}>{control.label}<span>{settings[control.key as keyof Settings]}</span><input type="range" min={control.min} max={control.max} step={control.step} value={settings[control.key as 'frames']} onChange={event=>setSettings(previous=>({...previous,[control.key]:+event.target.value}))}/></label>)}<label>Video aggregation<select value={settings.aggregation} onChange={event=>setSettings(previous=>({...previous,aggregation:event.target.value}))}><option value="mean">Frame mean</option><option value="topk_mean">Top 25% frame mean</option></select></label>{settings.fusion!=='combined_vote'&&<label className="model-check"><input type="checkbox" checked={settings.full_image} onChange={event=>setSettings(previous=>({...previous,full_image:event.target.checked}))}/><span>Full-image fallback<small>Return scores when no face is found; the decision will require review.</small></span></label>}{settings.fusion==='combined_vote'&&<p className="footnote">The whole image is checked for synthesis, even when no face is detected. Detected faces receive separate manipulation checks.</p>}<h3>Additional image evidence</h3>
        <label className="model-check"><input type="checkbox" checked={!!settings.mvssnet} onChange={event=>setSettings(previous=>({...previous,mvssnet:event.target.checked}))}/><span>MVSS-Net<small>Requires the optional official checkpoint. Adds a traditional manipulation map.</small></span></label>
        <label className="model-check"><input type="checkbox" checked={!!settings.native_tiles} onChange={event=>setSettings(previous=>({...previous,native_tiles:event.target.checked}))}/><span>Native-scale TruFor tiles<small>Runs overlapping crops and can add processing time.</small></span></label>
        <h3>Uploads</h3><label className="model-check"><input type="checkbox" checked={autoAnalyze} onChange={event=>setAutoAnalyze(event.target.checked)}/>Analyze automatically on upload</label>
-       <button className="primary full-width" onClick={()=>setShowSettings(false)}>Done</button></motion.aside></div>}</AnimatePresence>
-    <AnimatePresence>{command&&<div className="modal-backdrop command-backdrop" onClick={()=>setCommand(false)}><motion.div className="command-modal" initial={{opacity:0,y:-5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.12}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Commands"><div className="command-search"><Search size={18}/><input aria-label="Search commands" autoFocus value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search commands"/><button className="quiet" onClick={()=>setCommand(false)}>Esc</button></div>{commands.map(command=><button className="command-option" key={command.label} onClick={()=>{command.action();setCommand(false);setQuery('');}}><span>{command.label}<small>{command.detail}</small></span></button>)}{!commands.length&&<p className="muted">No matching commands.</p>}</motion.div></div>}</AnimatePresence>
+       <button className="primary full-width" onClick={()=>closeModal()}>Done</button></motion.aside></div>}</AnimatePresence>
+    <AnimatePresence>{modal==='commands'&&<div className="modal-backdrop command-backdrop" onClick={()=>closeModal()}><motion.div ref={commandDialog} className="command-modal" initial={{opacity:0,y:-5}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.12}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Commands"><div className="command-search"><Search size={18}/><input aria-label="Search commands" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search commands"/><button className="quiet" onClick={()=>closeModal()}>Esc</button></div>{commands.map(command=><button className="command-option" key={command.label} onClick={()=>{closeModal();command.action();setQuery('');}}><span>{command.label}<small>{command.detail}</small></span></button>)}{!commands.length&&<p className="muted">No matching commands.</p>}</motion.div></div>}</AnimatePresence>
   </div></MotionConfig>;
 }

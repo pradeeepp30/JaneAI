@@ -4,11 +4,22 @@ const percent = (score:number) => `${(score*100).toFixed(1)}%`;
 type Signal = {name:string; status:'Ran'|'Not applicable'|'Not run'|'Failed'; score?:number; value?:string; note?:string};
 
 export function displayVerdict(result:Result) {
- const category=result.multistream_assessment?.classification ?? result.hybrid_assessment?.classification;
- if(result.verdict==='Likely Fake'&&category==='Fully AI-generated') return 'Likely AI-generated.';
- if(result.verdict==='Likely Fake') return 'Likely edited / manipulated.';
- if(result.verdict==='Likely Real') return 'No manipulation indicators found.';
+ const category=assessmentCategory(result);
+ if(result.verdict==='Likely Fake'){
+  if(category==='Fully AI-generated') return 'Likely AI-generated.';
+  if(hasEditFinding(category)||(!category&&result.faces.some(face=>!face.full_image&&face.verdict==='Likely Fake'))) return 'Likely edited / manipulated.';
+ }
+ if(result.verdict==='Likely Real'&&!result.local_edits?.review_required&&(!category||category==='Likely authentic')) return 'No manipulation indicators found.';
  return 'Inconclusive.';
+}
+
+function assessmentCategory(result:Result) {
+ const classifications=[result.multistream_assessment?.classification,result.hybrid_assessment?.classification];
+ return classifications.find(value=>value&&value!=='Inconclusive');
+}
+
+function hasEditFinding(category?:string) {
+ return category==='Locally manipulated'||category==='Mixed manipulation'||category==='AI-edited'||category==='Traditionally manipulated';
 }
 
 function explanation(result:Result, verdict:string) {
@@ -16,6 +27,7 @@ function explanation(result:Result, verdict:string) {
  if(verdict==='Likely edited / manipulated.') return 'The analysis detected signals consistent with manipulation.';
  if(verdict==='No manipulation indicators found.') return 'The checks that ran found no strong manipulation signal.';
  if(result.local_edits?.review_required) return 'Local checks found possible edits. This case needs review.';
+ if(result.verdict==='Likely Fake') return 'A detector flagged the image. The results do not establish whether it was generated or edited.';
  return result.review_reasons?.[0] ?? 'The available signals do not support a clear finding.';
 }
 
@@ -69,10 +81,11 @@ export function CaseSummary({result}:{result:Result}) {
  const signals=signalList(result);
  const skipped=signals.filter(item=>item.status!=='Ran');
  const fusion=result.multistream_assessment;
- const origin=fusion?.classification==='Fully AI-generated'?'Likely generated':
-   fusion?.classification==='Likely authentic'?'Consistent with a photograph':'Uncertain';
- const integrity=['Locally manipulated','Mixed manipulation'].includes(fusion?.classification??'')||result.local_edits?.review_required
-   ?'Suspected manipulation':result.verdict==='Likely Real'?'No detected manipulation':'Inconclusive';
+ const category=assessmentCategory(result);
+ const origin=category==='Fully AI-generated'?'Likely generated':
+   category==='Likely authentic'?'Consistent with a photograph':'Uncertain';
+ const integrity=hasEditFinding(category)||result.local_edits?.review_required
+   ?'Suspected manipulation':verdict==='No manipulation indicators found.'?'No detected manipulation':'Inconclusive';
  const facial=result.faces.filter(face=>!face.full_image);
  const facialStatus=!facial.length?'Not applicable':facial.some(face=>face.verdict==='Likely Fake')?'Suspected face manipulation':
    facial.some(face=>face.verdict==='Uncertain')?'Inconclusive':'No detected face manipulation';
@@ -90,15 +103,17 @@ export function CaseSummary({result}:{result:Result}) {
   </div>
   <section className="evidence-ledger" aria-label="Evidence list">
    <div className="section-heading"><h3>Evidence</h3><span>Based on {signals.length-skipped.length} of {signals.length} checks</span></div>
-   <div className="evidence-row evidence-head" aria-hidden="true"><span>Signal</span><span>Score</span><span>Status</span></div>
-   <ul>
-    {signals.map(item=><li className="evidence-row" key={item.name}>
-     <span>{item.name}</span><span className="evidence-value">
+   <div role="table" aria-label="Detector and forensic evidence">
+   <div className="evidence-row evidence-head" role="row"><span role="columnheader">Signal</span><span role="columnheader">Score</span><span role="columnheader">Status</span></div>
+   <ul role="rowgroup">
+    {signals.map(item=><li className="evidence-row" key={item.name} role="row">
+     <span role="rowheader">{item.name}</span><span className="evidence-value" role="cell">
       {item.score!=null&&<span className="measurement-track" aria-hidden="true"><span style={{width:percent(item.score)}}/></span>}
       <span className="mono">{item.score!=null?percent(item.score):item.value??'—'}</span>
-     </span><span className="evidence-status">{item.status}</span>
+     </span><span className="evidence-status" role="cell">{item.status}</span>
     </li>)}
    </ul>
+   </div>
    {!!skipped.length&&<details><summary>Skipped or incomplete checks</summary><ul className="skipped-list">{skipped.map(item=><li key={item.name}><strong>{item.name}.</strong> {item.note??item.status}</li>)}</ul></details>}
   </section>
   <details><summary>Assessment breakdown</summary>
