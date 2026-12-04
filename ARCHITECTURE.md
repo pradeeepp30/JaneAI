@@ -61,3 +61,21 @@ flowchart LR
 | Existing API types and report builders | Add fields compatibly and version report schema. Share the same metrics and evidence meaning across UI, API and exports. Keep Streamlit compatibility explicit. |
 
 Implementation details and source status are indexed in [Model registry](MODEL_REGISTRY.md). The [audit](PROJECT_AUDIT.md) records functional and release limits.
+
+## Phase 2 evidence path
+
+Both still-image workers inspect the validated original through src/api/provenance.py. Pillow supplies metadata from the source image and an EXIF-oriented raster shared by fingerprints and inference. The native C2PA SDK receives the same original bytes. At finalization the API assembles typed timeline events and attaches them to both the job result and its evidence projection. The legacy verdict and the independent assessment and detector fields remain available. Video keeps the existing frame-analysis path. The Next.js proxy uses its existing local-only checks for the new evidence route.
+
+## Spatial evidence and artifact API
+
+The serialized worker routes both learned localizers through the existing Deep Scan evidence collector. The worker reuses TruFor output already produced by the fitted stack. An explicit localizer list bypasses that fitted stack and leaves its integrity assessment inconclusive. Quick Scan bypasses this branch. Continuous response arrays belong to the retained job. Completion publishes map links. Deletion and expiry remove access. Cancellation discards incomplete raster downloads.
+
+POST /jobs accepts optional image settings localizers (null preserves the fitted stack, an empty list skips both independent localizers), localization_threshold (strictly between 0 and 1), tile_side (64 through 512) and tile_overlap (nonnegative and smaller than tile_side). The tile controls apply to experimental TruFor native tiles. GET /models exposes localization_registry. Completed results contain multistream_assessment.localizations and, when both maps cover the same oriented image, spatial_agreement. The PNG rasters use constant scales. GET /jobs/{id}/maps/{detector}/{kind} returns a NumPy file with pickle disabled. Allowed detectors are trufor and catnet. Kinds are anomaly, reliability and tiled_anomaly, subject to actual model output. Missing arrays return 404. The Next.js proxy allows these enumerated segments only.
+
+POST /forensics/lens accepts optional radius, quality and residual_filter. POST /forensics/compare returns oriented source sizes, analysis sizes, a comparison-to-reference preview matrix and valid overlap on success. A failed alignment has no numeric SSIM or difference map.
+
+## Persistent investigation boundary
+
+src/api/cases.py continues to own case event serialization and verifies the local chain. case_schema.py migrates the SQLite event inventory in place. evidence_vault.py stores specifically retained original and derived bytes as SHA-256-addressed files with SQLite references. case_batches.py owns persisted queue state and dispatches into the same single analysis worker. The investigations API remains loopback-only and the Next.js proxy forwards fixed case route patterns and allowlisted query fields.
+
+Case endpoints cover metadata PATCH, confirmed deletion, evidence upload and retrieval, storage verification, scoped similarity and comparison, annotations, run history, artifact downloads, batch submit/cancel/retry, and portable export/import/verification. The standard job endpoints and evidence retention continue to serve temporary runs. PHASE_4_REPORT.md describes the data model and security boundary.

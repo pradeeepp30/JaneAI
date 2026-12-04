@@ -1,8 +1,7 @@
-﻿
+
 """Local image validation, fingerprints, aligned comparison and region inspection."""
 from __future__ import annotations
 
-import hashlib
 import io
 
 import cv2
@@ -12,25 +11,13 @@ from PIL import Image, ImageOps
 from src.data.forensics import png_url
 
 from src.data.ingestion import validate_image
+from src.data.fingerprints import compare_fingerprints, fingerprints
 
 
 def open_image(data: bytes) -> Image.Image:
     validate_image(data)
     with Image.open(io.BytesIO(data)) as image:
         return ImageOps.exif_transpose(image).convert("RGB")
-
-
-def perceptual_hash(image: Image.Image) -> str:
-    image = image.copy()
-    image.thumbnail((256, 256), Image.Resampling.LANCZOS)
-    gray = np.asarray(image.convert("L").resize((32, 32), Image.Resampling.LANCZOS), dtype=np.float32)
-    coefficients = cv2.dct(gray)[:8, :8].ravel()[1:]
-    bits = coefficients > np.median(coefficients)
-    return f"{int(''.join(str(int(bit)) for bit in bits), 2):016x}"
-
-
-def fingerprints(data: bytes, image: Image.Image) -> dict:
-    return {"sha256": hashlib.sha256(data).hexdigest(), "phash": perceptual_hash(image)}
 
 
 def gray_map(values: np.ndarray) -> str:
@@ -40,7 +27,7 @@ def gray_map(values: np.ndarray) -> str:
 def align(reference: np.ndarray, candidate: np.ndarray) -> tuple[np.ndarray | None, np.ndarray | None, dict]:
     """Estimate a similarity transform with ORB and verify its spatial support."""
     if reference.shape == candidate.shape and np.array_equal(reference, candidate):
-        return candidate, np.ones(reference.shape[:2], bool), {"status": "identical"}
+        return candidate, np.ones(reference.shape[:2], bool), {"status": "identical", "method":"identity", "matrix":[[1,0,0],[0,1,0]], "overlap":1.0}
     orb = cv2.ORB_create(1800)
     first, a = orb.detectAndCompute(cv2.cvtColor(reference, cv2.COLOR_RGB2GRAY), None)
     second, b = orb.detectAndCompute(cv2.cvtColor(candidate, cv2.COLOR_RGB2GRAY), None)
@@ -55,16 +42,29 @@ def align(reference: np.ndarray, candidate: np.ndarray) -> tuple[np.ndarray | No
     matrix, inliers = cv2.estimateAffinePartial2D(source, dest, method=cv2.RANSAC, ransacReprojThreshold=3)
     count = int(inliers.sum()) if inliers is not None else 0
     h, w = reference.shape[:2]
+    method = "ORB / RANSAC similarity"
+    # Require extra, spatially distributed support before adding perspective degrees of freedom.
+    if len(matches) >= 24 and count < .85 * len(matches):
+        projective, support = cv2.findHomography(source, dest, cv2.RANSAC, 3)
+        if projective is not None and support is not None and support.sum() >= max(20, count * 1.2):
+            ch, cw = candidate.shape[:2]
+            corners = np.float32([[0,0],[cw,0],[cw,ch],[0,ch]])[:,None,:]
+            projected = cv2.perspectiveTransform(corners,projective)
+            if (np.isfinite(projected).all() and cv2.isContourConvex(projected)
+                    and .1*w*h <= cv2.contourArea(projected, oriented=True) <= 8*w*h):
+                matrix, inliers, count = projective, support, int(support.sum())
+                method = "ORB / RANSAC homography"
     if matrix is None or count < 12 or count / len(matches) < .45:
         return None, None, {"status": "unreliable", "inliers": count, "reason": "The images did not support a stable similarity transform."}
     area = cv2.contourArea(cv2.convexHull(dest[inliers.ravel().astype(bool)]))
     if area < .04 * h * w:
         return None, None, {"status": "unreliable", "inliers": count, "reason": "Matching features cover too little of the reference."}
-    mask = cv2.warpAffine(np.ones(candidate.shape[:2], np.uint8), matrix, (w, h), flags=cv2.INTER_NEAREST).astype(bool)
+    warp = cv2.warpPerspective if matrix.shape == (3,3) else cv2.warpAffine
+    mask = warp(np.ones(candidate.shape[:2], np.float32), matrix, (w,h)) >= .999
     if mask.mean() < .15:
         return None, None, {"status": "unreliable", "inliers": count, "reason": "Too little overlapping image area."}
-    return cv2.warpAffine(candidate, matrix, (w, h)), mask, {
-        "status": "aligned", "inliers": count, "matches": len(matches), "overlap": float(mask.mean()),
+    return warp(candidate, matrix, (w, h)), mask, {
+        "status": "aligned", "method":method, "matrix":matrix.tolist(), "inliers": count, "matches": len(matches), "overlap": float(mask.mean()),
     }
 
 
@@ -78,16 +78,17 @@ def ssim(first: np.ndarray, second: np.ndarray, valid: np.ndarray) -> float | No
     return float(np.clip(values[interior].mean(), -1, 1)) if interior.any() else None
 
 
-def compare(first_bytes: bytes, second_bytes: bytes) -> dict:
+def compare(first_bytes: bytes, second_bytes: bytes, threshold: int = 8) -> dict:
     images = [open_image(first_bytes), open_image(second_bytes)]
     hashes = [fingerprints(data, image) for data, image in zip((first_bytes, second_bytes), images)]
-    distance = (int(hashes[0]["phash"], 16) ^ int(hashes[1]["phash"], 16)).bit_count()
+    similarity = compare_fingerprints(*hashes, threshold)
+    dimensions = [list(image.size) for image in images]
     for image in images:
         image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
     a, b = map(np.asarray, images)
     adjusted, overlap, alignment = align(a, b)
-    result = {"reference": png_url(images[0]), "candidate": png_url(images[1]), "fingerprints": hashes,
-              "exact_duplicate": hashes[0]["sha256"] == hashes[1]["sha256"], "phash_distance": distance,
+    result = {"original_display_sizes":dimensions,"alignment_input_sizes":[list(im.size) for im in images], "reference": png_url(images[0]), "candidate": png_url(images[1]), "fingerprints": hashes,
+              "exact_duplicate": hashes[0]["sha256"] == hashes[1]["sha256"], "phash_distance": similarity['distances']['phash'], "fingerprint_similarity": similarity,
               "alignment": alignment, "limitations": "Differences may arise from compression, lighting, capture position or edits. pHash distance is a similarity clue."}
     if adjusted is None:
         return result
@@ -102,30 +103,39 @@ def compare(first_bytes: bytes, second_bytes: bytes) -> dict:
     return result
 
 
-def inspect_region(data: bytes, x: int, y: int) -> dict:
+def inspect_region(data: bytes, x: int, y: int, radius: int = 48, quality: int = 90, residual_filter: str = "median") -> dict:
     image = open_image(data)
     if not (0 <= x < image.width and 0 <= y < image.height):
         raise ValueError("Lens position lies outside the oriented image.")
-    box = (max(0, x-48), max(0, y-48), min(image.width, x+49), min(image.height, y+49))
+    if not 4 <= radius <= 128 or not 1 <= quality <= 100 or residual_filter not in {"median","gaussian"}:
+        raise ValueError("Invalid lens settings.")
+    box = (max(0, x-radius), max(0, y-radius), min(image.width, x+radius+1), min(image.height, y+radius+1))
     crop = image.crop(box)
     rgb = np.array(crop)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-    residual = cv2.absdiff(gray, cv2.medianBlur(gray, 3))
+    lowpass = cv2.medianBlur(gray, 3) if residual_filter == "median" else cv2.GaussianBlur(gray, (3,3), 0)
+    residual = cv2.absdiff(gray, lowpass)
     spectrum = np.log1p(np.abs(np.fft.fftshift(np.fft.fft2(gray.astype(float)-gray.mean()))))
     maps = {"RGB": png_url(crop), "High-pass residual": gray_map(residual.astype(float)*4),
             "Edges": gray_map(cv2.Canny(gray, 40, 100)),
             "Frequency spectrum": gray_map(spectrum * (255/spectrum.max()) if spectrum.max() else spectrum),
             **{channel: gray_map(rgb[:, :, index]) for index, channel in enumerate(("Red","Green","Blue"))}}
+    ycc = np.asarray(crop.convert("YCbCr"))
+    for index, name in enumerate(("Luminance","Blue chroma","Red chroma")):
+        maps[name] = gray_map(ycc[:,:,index])
+    maps["Local contrast"] = gray_map(cv2.dilate(gray, None)-cv2.erode(gray, None))
+    jpeg_tables = None
     if data.startswith(b"\xff\xd8\xff"):
         # Recompress the full encoded raster so the original block grid is preserved.
         with Image.open(io.BytesIO(data)) as original:
+            jpeg_tables = original.quantization
             raster = original.convert("RGB")
             jpeg = io.BytesIO()
-            raster.save(jpeg, "JPEG", quality=90)
+            raster.save(jpeg, "JPEG", quality=quality)
             with Image.open(jpeg) as recompressed:
                 recompressed.getexif()[274] = original.getexif().get(274, 1)
                 oriented = ImageOps.exif_transpose(recompressed).convert("RGB").crop(box)
-        maps["JPEG ELA · quality 90"] = gray_map(cv2.absdiff(rgb, np.asarray(oriented)).mean(axis=2)*4)
+        maps[f"JPEG ELA · quality {quality}"] = gray_map(cv2.absdiff(rgb, np.asarray(oriented)).mean(axis=2)*4)
         channel = gray.astype(float)
         horizontal = np.zeros(gray.shape)
         vertical = np.zeros(gray.shape)
@@ -139,7 +149,8 @@ def inspect_region(data: bytes, x: int, y: int) -> dict:
             block_x = (np.arange(box[0], box[2]) % 8 == 0)[None, :]
             block_y = (np.arange(box[1], box[3]) % 8 == 0)[:, None]
             maps["JPEG block boundary jumps"] = gray_map(np.maximum(horizontal*block_x, vertical*block_y)*2)
-    return {"pixel": rgb[y-box[1], x-box[0]].tolist(), "box": list(box), "size": list(image.size),
+    return {"statistics":{"mean_absolute_residual":float(residual.mean()), "luminance_std":float(gray.std())},
+            "residual_filter":residual_filter, "jpeg_quantization_tables":jpeg_tables, "pixel": rgb[y-box[1], x-box[0]].tolist(), "box": list(box), "size": list(image.size),
             "maps": maps, "fingerprints": fingerprints(data, image),
             "limitations": "Residuals, edges, frequency energy and recompression error are supporting diagnostics."}
 

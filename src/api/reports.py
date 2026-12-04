@@ -1,4 +1,4 @@
-﻿
+
 """Generate an evidence report from existing measured results and case events."""
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from PIL import Image
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import inch
-from reportlab.platypus import Image as PdfImage, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Image as PdfImage, KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
 from src.data.investigation import validate_image
 
@@ -24,6 +24,8 @@ def build_report(case: dict) -> bytes:
     output = io.BytesIO()
     styles = getSampleStyleSheet()
     styles["Heading1"].textColor = colors.HexColor("#145a52")
+    styles["BodyText"].spaceBefore = 3
+    styles["BodyText"].leading = 11
     story = []
 
     def line(value, style="BodyText"):
@@ -39,20 +41,35 @@ def build_report(case: dict) -> bytes:
             validate_image(raw)
             image = PdfImage(io.BytesIO(raw))
             image._restrictSize(5.1 * inch, 2.9 * inch)
-            line(label, "Heading3")
-            story.extend([image, Spacer(1, 6)])
+            caption = Paragraph(escape(label),styles["Heading3"])
+            story.append(KeepTogether([caption,image,Spacer(1,6)]))
         except (OSError, ValueError, Image.DecompressionBombError, Image.DecompressionBombWarning):
             return
 
     line("JANE AI", "Title")
     line("Image authenticity and digital forensics report", "Heading2")
     line(f"Investigation ID {case['case_id']}")
+    metadata = case.get("metadata",{})
+    if metadata:
+        line(metadata["title"],"Heading1")
+        line(f"Workflow status {metadata['status']} | Priority {metadata['priority']}")
+        if metadata.get("investigator"):
+            line(f"Local investigator {metadata['investigator']}")
+        if metadata.get("description"):
+            line(metadata["description"])
+    if "integrity" in case:
+        line(f"Vault checks verified {len(case['integrity']['assets'])} stored references against recorded digests.")
     line(f"Exported {stamp(datetime.now(timezone.utc).timestamp())}")
     line("Model and forensic indicators are probabilistic. The report records local evidence and does not certify chain of custody.")
+    for evidence in case.get("retained_evidence",[]):
+        line(f"Retained evidence | {evidence['filename']}", "Heading2")
+        line(f"Evidence {evidence['id']} | SHA-256 {evidence['sha256']}")
+        line(f"Original format {evidence['format']} | {evidence['size_bytes']} bytes | encoded {evidence['encoded_size']}")
+        line(f"Saved analysis runs {len(evidence['runs'])}")
     for event in case["events"]:
         payload, kind = event["payload"], event["kind"]
         timestamp = stamp(event["timestamp"])
-        if kind == "created":
+        if kind == "created" and not metadata:
             line(payload["title"], "Heading1")
         elif kind == "note":
             line(f"Investigator note · {timestamp}", "Heading2")
@@ -80,13 +97,22 @@ def build_report(case: dict) -> bytes:
             region = next((face for face in result["faces"] if face.get("full_image")), None)
             local = result.get("local_edits") or {}
             preview(local.get("original") or (region or {}).get("image"), "Analyzed preview")
+            if payload.get("run_id"):
+                line(f"Saved analysis run {payload['run_id']}")
+            assessments = result.get("assessment") or {}
+            for key in ("origin","integrity","facial_integrity","provenance"):
+                if key in assessments:
+                    line(f"{key.replace('_',' ').capitalize()} | {assessments[key]}")
             line("Individual detectors", "Heading2")
-            for name, score in result["models"].items():
-                info = result.get("model_metadata", {}).get(name, {})
-                timing = result.get("detector_telemetry", {}).get(name, {})
-                calibrated = (result.get("calibration") or {}).get("calibrated_probabilities", {}).get(name)
-                line(f"{name} | raw {score:.6f} | calibrated {calibrated if calibrated is not None else 'unavailable'}"
-                     f" | revision {info.get('revision') or 'local/unreported'} | {timing.get('device', 'device unreported')}")
+            detector_rows = result.get("detector_results") or []
+            if detector_rows:
+                for detector in detector_rows:
+                    line(f"{detector['name']} | {detector['status']} | {detector.get('device') or 'device unreported'}"
+                         f" | raw {detector.get('raw_score')} | calibrated {detector.get('calibrated_probability')}"
+                         f" | latency {detector.get('inference_seconds')} s | checkpoint {detector.get('checkpoint_revision')}")
+            else:
+                for name, score in result["models"].items():
+                    line(f"{name} | raw {score:.6f}")
             for detector in local.get("detectors", []):
                 line(f"{detector['name']} | local response {detector['score']:.6f}")
             fusion = result.get("multistream_assessment") or {}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { CaseSummary } from '@/components/case-summary';
 import { ForensicEvidence } from '@/components/forensic-evidence';
 import { ContentCredentials } from '@/components/content-credentials';
+import { ProvenanceTimeline } from '@/components/provenance-timeline';
 import { FileProperties } from '@/components/file-properties';
 import { LocalEditEvidence } from '@/components/local-edit-evidence';
 import { SpecimenStage } from '@/components/specimen-stage';
@@ -19,6 +20,17 @@ type Props = {
 const percent = (value:number) => (value*100).toFixed(1)+'%';
 
 function ModelScores({result}:{result:Result}) {
+ const runs=result.detector_results;
+ if(runs?.length) return <details><summary>Model scores</summary>
+  <p className="footnote">Scores apply to their listed task. Raw responses do not represent calibrated probabilities.</p>
+  {!!result.calibration?.missing_models.length&&<p>Missing required models: {result.calibration.missing_models.join(', ')}</p>}
+  {Array.from(new Set(runs.map(row=>row.specialization))).map(task=><section key={task}>
+   <h3>{task}</h3><div className="table-scroll"><table><thead><tr><th>Detector</th><th>Prediction</th><th>Raw score</th><th>Calibrated</th><th>Execution</th></tr></thead>
+   <tbody>{runs.filter(row=>row.specialization===task).map(row=><tr key={row.name}><td>{row.name}<small className="model-meta mono">{row.architecture} {row.checkpoint_revision}</small></td>
+    <td>{row.predicted_class??'Unavailable'}</td><td>{row.raw_score?.toFixed(4)??'Unavailable'}</td><td>{row.calibrated_probability==null?'Unavailable':percent(row.calibrated_probability)}</td>
+    <td>{row.status.replaceAll('_',' ')} {row.device} {row.inference_seconds!=null&&`${row.inference_seconds.toFixed(2)} s`}{row.error&&<small className="model-meta">{row.error}</small>}</td></tr>)}</tbody></table></div>
+  </section>)}
+ </details>;
  const stack = result.calibration?.method==='logistic_stack';
  return <details>
   <summary>Model scores</summary>
@@ -145,6 +157,7 @@ export function ResultsPanel(p:Props) {
       <details><summary>Metadata</summary>
        <FileProperties properties={result.file_properties}/>
        <ContentCredentials credentials={result.file_properties?.credentials}/>
+       <ProvenanceTimeline evidence={result.forensic_evidence}/>
        {result.file_properties?.source_attribution&&<div className="notice-text"><strong>Generator attribution</strong><p>{result.file_properties.source_attribution.family&&<>Possible match: {result.file_properties.source_attribution.family}. </>}{result.file_properties.source_attribution.message}</p></div>}
       </details>
       <ForensicEvidence result={result}/>

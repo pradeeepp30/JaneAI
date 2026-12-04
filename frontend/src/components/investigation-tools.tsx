@@ -1,15 +1,17 @@
 
 'use client';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { api, download, type Job, type Model } from '@/lib/api';
+import { CaseVault, type CaseMetadata, type CaseAnnotation } from './case-vault';
+import { RasterLens } from './raster-lens';
+import { api, download, type Job, type Model, type Settings } from '@/lib/api';
 
 const IMAGE_TYPES='.jpg,.jpeg,.png,.webp,.bmp';
 const percent=(n:number)=>`${(n*100).toFixed(2)}%`;
 type Fingerprints={sha256:string;phash:string};
-type Comparison={reference:string;candidate:string;aligned?:string;difference?:string;ssim?:number;phash_distance:number;exact_duplicate:boolean;fingerprints:Fingerprints[];regions?:number[][];region_threshold?:number;map_size?:number[];alignment:{status:string;reason?:string;inliers?:number;overlap?:number};limitations:string};
-type Lens={pixel:number[];box:number[];size:number[];maps:Record<string,string>;fingerprints:Fingerprints;limitations:string};
+type Comparison={reference:string;candidate:string;aligned?:string;difference?:string;ssim?:number;phash_distance:number;exact_duplicate:boolean;fingerprints:Fingerprints[];regions?:number[][];region_threshold?:number;map_size?:number[];alignment:{method?:string;matrix?:number[][];status:string;reason?:string;inliers?:number;overlap?:number};limitations:string};
+type Lens={statistics?:{mean_absolute_residual:number;luminance_std:number};jpeg_quantization_tables?:Record<string,number[]>;pixel:number[];box:number[];size:number[];maps:Record<string,string>;fingerprints:Fingerprints;limitations:string};
 type CaseEvent={kind:string;seq:number;timestamp:number;digest:string;payload:{title?:string;text?:string;box?:number[];filename?:string;result?:NonNullable<Job['result']>}};
-type Archive={case_id:string;events:CaseEvent[]};
+type Archive={case_id:string;metadata?:CaseMetadata;events:CaseEvent[]};
 type CaseRow={case_id:string;created:number;title:string};
 type BenchmarkRow={cohort:string;model:string;positives:number;negatives:number;missed:number;false_alarms:number;precision:number|null;recall:number|null;f1:number|null;auroc:number|null;mask_iou:number|null;auprc?:number;pixel_f1?:number;median_seconds:number|null};
 type Stress={model:string;device:string;rows:{variant:string;score:number;delta:number;seconds:number}[];limitations:string};
@@ -72,12 +74,14 @@ export function ComparisonView(){
   </div><Failure message={error}/>
   {result&&<>
    <dl className="run-summary metric-summary"><div><dt>Alignment</dt><dd>{result.alignment.status}</dd></div><div><dt>SSIM in overlap</dt><dd>{result.ssim?.toFixed(4)??'Unavailable'}</dd></div><div><dt>pHash distance</dt><dd>{result.phash_distance} bits</dd></div><div><dt>File identity</dt><dd>{result.exact_duplicate?'Exact SHA-256 match':'Different SHA-256 hashes'}</dd></div></dl>
+   {result.difference&&<RasterLens original={result.reference} layer={result.difference} label="Aligned RGB difference"/>}
+   {result.alignment.method&&<details><summary>Alignment geometry</summary><p>{result.alignment.method}. Valid overlap {((result.alignment.overlap??0)*100).toFixed(1)}%. Matrix maps comparison preview pixels into the reference preview.</p><code>{JSON.stringify(result.alignment.matrix)}</code></details>}
    {result.alignment.reason&&<p className="notice-text">{result.alignment.reason} Pixel differences require reliable alignment.</p>}
    <div className="tool-controls">
     {['Side by side','Split','Difference'].map(view=><button className="secondary" aria-pressed={mode===view} key={view} disabled={view!=='Side by side'&&!result.aligned} onClick={()=>setMode(view)}>{view}</button>)}
    </div>
    {mode==='Split'&&result.aligned?<><div className="tool-split"><img src={result.reference} alt="Reference"/><img src={result.aligned} alt="Aligned comparison image" style={{clipPath:`inset(0 0 0 ${split}%)`}}/></div><label className="range-label">Comparison reveal <input type="range" min={0} max={100} value={split} onChange={event=>setSplit(+event.target.value)}/></label></>:
-    mode==='Difference'&&result.difference?<><div className="tool-split"><img src={result.difference} alt="Aligned pixel difference map"/>{result.map_size&&result.regions?.map(([x,y,w,h],i)=><span className="change-box" key={i} style={{left:`${x/result.map_size![0]*100}%`,top:`${y/result.map_size![1]*100}%`,width:`${w/result.map_size![0]*100}%`,height:`${h/result.map_size![1]*100}%`}}/>)}</div><p className="footnote">{result.regions?.length} displayed regions above the {result.region_threshold} luma-level display threshold.</p></>:
+    mode==='Difference'&&result.difference?<><div className="tool-split"><img src={result.difference} alt="Aligned pixel difference map"/>{result.map_size&&result.regions?.map(([x,y,w,h],i)=><span className="change-box" key={i} style={{left:`${x/result.map_size![0]*100}%`,top:`${y/result.map_size![1]*100}%`,width:`${w/result.map_size![0]*100}%`,height:`${h/result.map_size![1]*100}%`}}/>)}</div><p className="footnote">{result.regions?.length} displayed regions above the {result.region_threshold} mean absolute RGB difference threshold.</p></>:
     <div className="image-pair"><figure><img src={result.reference} alt="Reference"/><figcaption>Reference</figcaption></figure><figure><img src={result.aligned??result.candidate} alt="Comparison image"/><figcaption>{result.aligned?'Aligned comparison':'Original comparison'}</figcaption></figure></div>}
    <p className="footnote">{result.limitations}</p>
   </>}
@@ -87,17 +91,21 @@ export function ComparisonView(){
 export function InspectorView({evidence}:{evidence?:Job['result']}){
  const [file,setFile]=useState<File|null>(null), url=useLocalImage(file);
  const [position,setPosition]=useState([0,0]),[result,setResult]=useState<Lens|null>(null),[mode,setMode]=useState('RGB'),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const [radius,setRadius]=useState(48),[quality,setQuality]=useState(90),[filter,setFilter]=useState('median'),[magnification,setMagnification]=useState(2);
  const matched = !!result && result.fingerprints.sha256===evidence?.file_properties?.sha256;
  async function inspect(x=position[0],y=position[1]){
   if(!file||busy)return;
   setBusy(true);setError('');setPosition([x,y]);
-  const body=new FormData();body.set('file',file);body.set('x',String(x));body.set('y',String(y));
+  const body=new FormData();body.set('file',file);body.set('x',String(x));body.set('y',String(y));body.set('radius',String(radius));body.set('quality',String(quality));body.set('residual_filter',filter);
   try{setResult(await api<Lens>('/forensics/lens',{method:'POST',body}));setMode('RGB');}
   catch(exc){setError(textError(exc));}finally{setBusy(false);}
  }
  return <div className="tool-surface"><p>Select an image and click a pixel, or enter oriented pixel coordinates.</p>
   <div className="tool-controls"><label>Specimen<input disabled={busy} type="file" accept={IMAGE_TYPES} onChange={event=>{setFile(event.target.files?.[0]??null);setPosition([0,0]);setResult(null);}}/></label>
   {position.map((value,i)=><label key={i}>{i?'Y':'X'}<input type="number" min="0" step="1" value={value} onChange={event=>setPosition(previous=>previous.map((item,index)=>index===i?+event.target.value:item))}/></label>)}
+  <label>Region radius (px)<input type="number" min={4} max={128} value={radius} onChange={e=>setRadius(+e.target.value)}/></label>
+  <label>ELA JPEG quality<input type="number" min={1} max={100} value={quality} onChange={e=>setQuality(+e.target.value)}/></label>
+  <label>Residual filter<select value={filter} onChange={e=>setFilter(e.target.value)}><option>median</option><option>gaussian</option></select></label>
   <button className="primary" disabled={!file||busy} onClick={()=>void inspect()}>{busy?'Reading pixels…':'Inspect region'}</button></div>
   <Failure message={error}/>
   <div className="image-pair">{url&&<img className="lens-source" src={url} alt="Source specimen for pixel selection" onClick={event=>{
@@ -106,28 +114,39 @@ export function InspectorView({evidence}:{evidence?:Job['result']}){
                  Math.min(image.naturalHeight-1,Math.floor((event.clientY-rectangle.top)*image.naturalHeight/rectangle.height)));
   }}/>}
   {result&&<div><label>Lens view<select value={mode} onChange={event=>setMode(event.target.value)}>{Object.keys(result.maps).map(name=><option key={name}>{name}</option>)}</select></label>
-   <img className="lens-pixels" src={result.maps[mode]} alt={mode+' magnified region'}/><p className="mono">RGB {result.pixel.join(' / ')} · Crop {result.box.join(', ')}</p>
+   <label>Magnification<input type="range" min="1" max="6" value={magnification} onChange={e=>setMagnification(+e.target.value)}/>{magnification}x</label>
+   {result.statistics&&<p>Mean absolute residual {result.statistics.mean_absolute_residual.toFixed(2)} levels. Luminance standard deviation {result.statistics.luminance_std.toFixed(2)} levels.</p>}
+   {result.jpeg_quantization_tables&&<details><summary>Source JPEG quantization tables</summary>{Object.entries(result.jpeg_quantization_tables).map(([id,table])=><p key={id}>Table {id}: {table.join(', ')}</p>)}</details>}
+   <img className="lens-pixels" style={{width:(result.box[2]-result.box[0])*magnification,maxWidth:'100%',height:'auto'}} src={result.maps[mode]} alt={mode+' magnified region'}/><p className="mono">RGB {result.pixel.join(' / ')} · Crop {result.box.join(', ')}</p>
    <p className="footnote">{result.limitations}</p></div>}</div>
   {matched&&result&&<details><summary>Analyzed model responses at this region</summary><div className="local-edit-maps">
-   {Object.entries(evidence?.multistream_assessment?.localizations??{}).map(([name,map])=><RegionalResponse key={name} src={map.heatmap} box={result.box} size={result.size} label={name+' model response'}/>)}
+   {Object.entries(evidence?.multistream_assessment?.localizations??{}).map(([name,map])=><RegionalResponse key={name} src={map.raw_map??map.heatmap} box={result.box} size={result.size} label={name+' model response'}/>)}
+   {Object.entries(evidence?.multistream_assessment?.localizations??{}).map(([name,map])=>map.reliability&&<RegionalResponse key={name+'-reliability'} src={map.reliability} box={result.box} size={result.size} label={name+' reliability'}/>)}
    {evidence?.local_edits?.reliability_map&&<RegionalResponse src={evidence.local_edits.reliability_map} box={result.box} size={result.size} label="Model reliability"/>}
   </div></details>}
  </div>;
 }
 
-export function CasesView({jobs}:{jobs:Job[]}){
+export function CasesView({jobs,settings,models}:{jobs:Job[];settings:Settings;models:Model[]}){
  const [cases,setCases]=useState<CaseRow[]>([]),[current,setCurrent]=useState<Archive|null>(null);
  const [title,setTitle]=useState(''),[note,setNote]=useState(''),[job,setJob]=useState(''),[region,setRegion]=useState(''),[asset,setAsset]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [chosen,setChosen]=useState<string[]>([]),[comparison,setComparison]=useState<Comparison|null>(null);
- const load=()=>api<CaseRow[]>('/cases').then(setCases).catch(exc=>setError(textError(exc)));
- useEffect(()=>{void load();},[]);
+ const [query,setQuery]=useState(''),[status,setStatus]=useState(''),[sort,setSort]=useState('modified');
+ const [verifiedPackage,setVerifiedPackage]=useState('');
+ const [attachmentRevision,setAttachmentRevision]=useState(0);
+ const load=()=>api<CaseRow[]>('/cases?'+new URLSearchParams({q:query,sort,...(status?{status}:{})})).then(setCases).catch(exc=>setError(textError(exc)));
+ useEffect(()=>{void load();},[query,status,sort]);
  async function perform(action:()=>Promise<Archive>, refresh=false){
   setError('');setBusy(true);
   try{setCurrent(await action());if(refresh)await load();}
   catch(exc){setError(textError(exc));}finally{setBusy(false);}
  }
  const send=(path:string,body:unknown)=>api<Archive>(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
- const save=(value:unknown)=>current&&perform(()=>send('/cases/'+current.case_id,value));
+ const save=(value:unknown)=>current&&perform(async()=>{
+  const response=await send('/cases/'+current.case_id,value);
+  if(value&&typeof value==='object'&&'job_id' in value)setAttachmentRevision(n=>n+1);
+  return response;
+ });
  const analyses=current?.events.filter(item=>item.kind==='analysis')??[];
  useEffect(()=>{setChosen([]);setComparison(null);},[current?.case_id]);
  async function compareAttached(){
@@ -156,9 +175,20 @@ export function CasesView({jobs}:{jobs:Job[]}){
    <label>Case title<input value={title} onChange={event=>setTitle(event.target.value)} required maxLength={160}/></label><button className="primary" disabled={busy||!title.trim()}>Create case</button>
    <label>Reopen exported case<input disabled={busy} type="file" accept=".json" onChange={event=>{const file=event.target.files?.[0];if(file)void perform(async()=>api<Archive>('/cases/import',{method:'POST',headers:{'Content-Type':'application/json'},body:await file.text()}),true);event.target.value='';}}/></label>
   </form>
+  <div className="tool-controls">
+   <label>Search investigations<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+   <label>Workflow filter<select value={status} onChange={e=>setStatus(e.target.value)}><option value="">All states</option>
+    {['open','under_review','completed','archived'].map(item=><option key={item} value={item}>{item.replaceAll('_',' ')}</option>)}</select></label>
+   <label>Sort<select value={sort} onChange={e=>setSort(e.target.value)}><option value="modified">Last modified</option><option value="created">Created</option></select></label>
+   <label>Verify a portable package<input type="file" accept=".json" onChange={e=>{
+    const file=e.target.files?.[0];e.target.value='';setVerifiedPackage('');
+    if(file)void file.text().then(body=>api<{assets:number}>('/cases/packages/verify',{method:'POST',headers:{'Content-Type':'application/json'},body}))
+     .then(result=>setVerifiedPackage(result.assets+' assets verified')).catch(exc=>setError(textError(exc)));
+   }}/></label>{verifiedPackage&&<p role="status">{verifiedPackage}</p>}
+  </div>
   <label>Open saved case<select value={current?.case_id??''} disabled={busy} onChange={event=>{setAsset('');const id=event.target.value;if(id)void perform(()=>api<Archive>('/cases/'+id));else setCurrent(null);}}><option value="">Select a case</option>{cases.map(item=><option value={item.case_id} key={item.case_id}>{item.title}</option>)}</select></label>
   {current&&<>
-   <h2>{current.events[0].payload.title}</h2><p className="mono">{current.case_id}</p>
+   <h2>{current.metadata?.title??current.events[0].payload.title}</h2><p className="mono">{current.case_id}</p>
    <div className="tool-controls"><label>Completed analysis<select value={job} onChange={event=>setJob(event.target.value)}><option value="">Select a run</option>{jobs.filter(item=>item.status==='completed').map(item=><option key={item.id} value={item.id}>{item.filename}</option>)}</select></label><button className="secondary" disabled={busy||!job} onClick={()=>void save({job_id:job})}>Attach analysis</button></div>
    <label>Investigator notes<textarea value={note} maxLength={4000} onChange={event=>setNote(event.target.value)}/></label>
    <div className="tool-controls">
@@ -166,7 +196,7 @@ export function CasesView({jobs}:{jobs:Job[]}){
     {!!analyses.length&&<><label>Attached image<select value={asset} onChange={event=>setAsset(event.target.value)}><option value="">Select evidence for a region tag</option>{analyses.map(item=><option key={item.digest} value={item.digest}>{item.payload.filename}</option>)}</select></label>
     <label>Region (left, top, right, bottom)<input value={region} onChange={event=>setRegion(event.target.value)}/></label><button className="secondary" disabled={busy||!asset||!note.trim()||!/^\d+,\s*\d+,\s*\d+,\s*\d+$/.test(region)} onClick={()=>void save({note,evidence_digest:asset,region:region.split(',').map(Number)})}>Tag region</button></>}
    </div>
-   <div className="button-row"><button className="secondary" onClick={()=>download('JANE AI '+current.case_id+'.json',JSON.stringify(current,null,2))}>Export case JSON</button><a className="secondary" href={'/api/cases/'+current.case_id+'/pdf'} download>Download case PDF</a></div>
+   <div className="button-row"><button className="secondary" onClick={()=>download('JANE AI '+current.case_id+'.json',JSON.stringify(current,null,2))}>Export event history JSON</button><a className="secondary" href={'/api/cases/'+current.case_id+'/pdf'} download>Download case PDF</a></div>
    {!!duplicates.length&&<details><summary>Fingerprint matches</summary><ul>{duplicates.map(item=><li key={item.key}>{item.label} · {item.description}</li>)}</ul><p className="footnote">The visual screening radius is eight bits. Similar fingerprints can occur across different images.</p></details>}
    {analyses.length>1&&<details><summary>Compare attached previews</summary><p className="footnote">This compares recorded previews. Use Image Comparison to analyze original files.</p>
     {[0,1].map(index=><label key={index}>{index===0?'Reference preview':'Comparison preview'}<select value={chosen[index]??''} onChange={event=>setChosen(previous=>Object.assign([...previous],{[index]:event.target.value}))}>
@@ -176,6 +206,9 @@ export function CasesView({jobs}:{jobs:Job[]}){
     {comparison&&<><p className="footnote">Alignment {comparison.alignment.status} · SSIM {comparison.ssim?.toFixed(4)??'unavailable'} · pHash distance {comparison.phash_distance} bits.</p>
     <div className="image-pair"><img src={comparison.reference} alt="Reference case preview"/><img src={comparison.difference??comparison.aligned??comparison.candidate} alt={comparison.difference?'Case preview difference map':'Comparison case preview'}/></div></>}
    </details>}
+   <CaseVault key={current.case_id+':'+attachmentRevision} caseId={current.case_id} metadata={current.metadata} settings={settings} models={models} annotations={current.events.filter(item=>['note','region'].includes(item.kind)) as CaseAnnotation[]}
+    onChanged={()=>{void api<Archive>('/cases/'+current.case_id).then(setCurrent).catch(exc=>setError(textError(exc)));void load();}}
+    onDeleted={()=>{setCurrent(null);void load();}}/>
    <h3>Evidence timeline</h3>
    <ol className="audit-sequence">{current.events.map(item=><li key={item.digest}>
     <strong>{item.kind.replaceAll('_',' ')}</strong> <time>{new Date(item.timestamp*1000).toLocaleString()}</time>

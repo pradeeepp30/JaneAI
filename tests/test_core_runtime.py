@@ -98,6 +98,15 @@ def test_real_upload_duplicate_cancel_and_partial():
                 assert by_name[whole.name]["raw_score"] == job["result"]["models"][whole.name]
                 assert by_name[whole.name]["inference_seconds"] > 0
                 assert by_name[outside.name]["status"] == "failed"
+                forensic = client.get(base+"/jobs/"+first["id"]+"/evidence")
+                assert forensic.status_code == 200 and forensic.json() == job["result"]["forensic_evidence"]
+                record = forensic.json()
+                assert record["fingerprints"]["sha256"] == first["evidence"]["sha256"]
+                assert record["credentials"]["status"] == "not_present"
+                assert job["result"]["assessment"]["metadata"] == "Insufficient information"
+                assert record["evidence_id"] == first["evidence"]["id"]
+                assert {"ingestion","evidence_hashing","detector_execution","analysis_completion"} <= {
+                    t["type"] for t in record["timeline"]}
             finally:
                 gate.set()
                 for key in ids:

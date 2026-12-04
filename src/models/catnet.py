@@ -113,7 +113,7 @@ def read_jpeg(content: bytes) -> tuple[np.ndarray, np.ndarray, np.ndarray, int |
 
 
 @torch.inference_mode()
-def run_catnet(content: bytes, device: str, check_cancel) -> tuple[dict, str]:
+def run_catnet(content: bytes, device: str, check_cancel, *, full_frame: bool = False) -> tuple[dict, str]:
     if any(not (ROOT / name).is_file() for name in FILES):
         raise ValueError("CAT-Net v2 is unavailable. Install its checkpoint with scripts/install_catnet.py.")
     rgb, coefficients, qt, orientation, size = read_jpeg(content)
@@ -121,16 +121,23 @@ def run_catnet(content: bytes, device: str, check_cancel) -> tuple[dict, str]:
     model = load_catnet(stamps)
     check_cancel()
     height, width = coefficients.shape
+    if full_frame and height * width > 1024 * 1024:
+        raise ValueError("Experimental full-frame CAT-Net is bounded to one megapixel.")
+    tile_height, tile_width = (height,width) if full_frame else (TILE,TILE)
+    starts_y, starts_x = ([0],[0]) if full_frame else (tile_starts(height),tile_starts(width))
+    windows = []
     accum, weights = np.zeros(coefficients.shape, np.float32), np.zeros(coefficients.shape, np.float32)
     try:
         model.to(device)
         table = torch.from_numpy(qt)[None, None].to(device)
-        for y in tile_starts(height):
-            for x in tile_starts(width):
+        for y in starts_y:
+            for x in starts_x:
                 check_cancel()
-                region = np.s_[y:y+TILE, x:x+TILE]
+                region = np.s_[y:y+tile_height, x:x+tile_width]
                 tensor = input_tensor(rgb[region], coefficients[region]).to(device)
                 logits = model(tensor, table)
+                windows.append({"origin":[x,y], "input_size":list(reversed(tensor.shape[-2:])),
+                                "logit_size":list(reversed(logits.shape[-2:]))})
                 heat = F.interpolate(logits, size=coefficients[region].shape, mode="bilinear",
                                      align_corners=False).softmax(dim=1)[0, 1].cpu().numpy()
                 taper = np.maximum(0.05, np.outer(np.hanning(heat.shape[0]), np.hanning(heat.shape[1])))
@@ -143,4 +150,10 @@ def run_catnet(content: bytes, device: str, check_cancel) -> tuple[dict, str]:
     signal = Image.fromarray(np.clip((accum / weights)[:size[1], :size[0]], 0, 1))
     if orientation in ORIENTATIONS:
         signal = signal.transpose(ORIENTATIONS[orientation])
-    return {"anomaly": np.asarray(signal)}, f"catnet-v2-jpeg-native-512x384-f32-v1:{FILES['model.safetensors']}:{device}"
+    blocks = coefficients[:((size[1]+7)//8)*8, :((size[0]+7)//8)*8]
+    count = blocks.size//64
+    nonzero_ac = np.count_nonzero(blocks)-np.count_nonzero(blocks[::8,::8])
+    compression = {"luminance_blocks":count, "quantization_table":qt.astype(int).tolist(),
+                   "nonzero_quantized_ac_fraction":float(nonzero_ac/(63*count))}
+    protocol = "full-frame" if full_frame else "512x384"
+    return {"anomaly": np.asarray(signal),"windows":windows,"jpeg_coefficients":compression}, f"catnet-v2-jpeg-native-{protocol}-f32-v1:{FILES['model.safetensors']}:{device}"

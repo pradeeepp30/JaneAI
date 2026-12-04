@@ -18,14 +18,17 @@ LIMITATION = "Local editing can be missed, especially skin retouching, clothes/b
 
 @lru_cache(maxsize=1)
 def _detector() -> LocalEditDetector:
-    return LocalEditDetector(str(get_device()))
+    from src.models.localization import load_trufor
+    return load_trufor(str(get_device()))
 
 
-def check_local_edits(job: dict, image: Image.Image | None, measurements: dict | None = None) -> dict:
+def check_local_edits(job: dict, image: Image.Image | None, measurements: dict | None = None, selected=None) -> dict:
     """Return explicit unavailable/error states; never manufacture clean evidence."""
     from src.api.server import check_cancel, event
     if image is None:
         return {"status":"not_run", "message":"Local editing detection currently runs on still images only.", "limitations":LIMITATION}
+    if selected is not None:
+        return {"status":"not_run", "message":"Custom localization selection. The fitted local ensemble was skipped.", "limitations":LIMITATION}
     detector = None
     try:
         from src.models.edit_ensemble import PROFILE

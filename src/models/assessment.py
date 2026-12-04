@@ -51,7 +51,10 @@ def dimensions(result: dict) -> dict:
     elif local.get("status") == "completed" and local.get("review_required") is False:
         integrity = "No manipulation detected"
     cred = (result.get("file_properties") or {}).get("credentials") or {}
-    provenance = {"trusted":"Verified", "invalid":"Invalid", "unsupported":"Unsupported"}.get(
+    provenance = {"trusted":"Verified", "invalid":"Invalid", "unsupported":"Unsupported",
+                  "valid":"Inconclusive","unverified":"Inconclusive"}.get(
         cred.get("status"), "Unavailable")
-    return dict(origin=origin, integrity=integrity, facial_integrity=facial, provenance=provenance,
+    streams = (result.get("multistream_assessment") or {}).get("streams", {})
+    spatial = {name:streams[name]["status"] for name in ("trufor","catnet") if name in streams}
+    return dict(localization={"streams":spatial,"status":"Maps available" if "available" in spatial.values() else "Inconclusive"}, origin=origin, integrity=integrity, facial_integrity=facial, provenance=provenance,
                 reasons=list(dict.fromkeys(reasons + quality)), credential_status=cred.get("status"))

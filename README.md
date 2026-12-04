@@ -825,3 +825,23 @@ The local API exposes evidence identity, independent forensic assessments and pe
 | HF_HUB_OFFLINE | unset | Set to 1 to require the local checkpoint cache |
 
 Manage enabled detectors in config/models.yaml. Review config/checkpoint_manifest.json when changing a Hub revision, including secondary processor files. Download selected models through the existing manager. A completed download verifies file contents. Architecture compatibility is checked on model load. Keep HF_TOKEN in the backend environment if needed. Start one API worker on loopback.
+
+## Phase 2 evidence
+
+Still-image jobs include file properties, SHA-256, pHash, dHash, metadata consistency indicators, embedded Content Credentials and an evidence timeline. Quick Scan runs these checks with its existing global classifiers. Open **Metadata** in the case file to filter declarations, copy fingerprints and inspect credential checks and events.
+
+Use `GET /jobs/{id}/evidence` for the structured evidence record while the local job is retained. Precise EXIF GPS is omitted from the normal response and exports. An explicit local `include_gps=true` request can read coordinates from the retained original. `JANE_C2PA_MAX_BYTES` limits native credential verification to 32 MiB by default. Verification is embedded-only and disables remote manifests and OCSP. The comparison endpoint accepts a `threshold` form field in Hamming bits (0–64, default 8).
+
+See [Phase 2 implementation and verification](PHASE_2_REPORT.md) and [Research methodology](FORENSICS_RESEARCH.md).
+
+## Phase 3 localization
+
+Open Settings and choose Deep Scan. The default uses the fitted editing stack. Select TruFor, CAT-Net v2, both, or neither to run an independent investigation. CAT-Net needs the original JPEG. Quick Scan skips localizers. In the specimen viewer choose Localisation to inspect each response, TruFor reliability, thresholded agreement, and region boxes. Multi-stream evidence provides continuous NumPy raster downloads while the job is retained. A local response alone cannot identify the editor.
+
+The Forensic Inspector accepts oriented pixel coordinates, adjustable region radius, JPEG quality and residual filter. The image comparison tool reports alignment geometry and overlap. Research commands, fixture results, release restrictions and remaining validation work are in PHASE_3_REPORT.md.
+
+## Phase 4 investigations
+
+Open Investigation Cases to create a case, save original still images, or attach a completed analysis before its temporary record expires. Evidence remains attached when a case is archived. Restore the case before editing annotations or submitting work. Deep and Forensic Investigation batches use the existing serialized worker. A retained original can be analyzed again with different settings without overwriting its earlier runs.
+
+Use Verify investigation to check the audit chain and asset digests. Export portable package preserves saved originals and artifacts in a bounded JSON file. The case PDF presents recorded findings and limitations. The portable package contains private evidence and must be handled accordingly. See PHASE_4_REPORT.md for retention, quota, backup and recovery details.

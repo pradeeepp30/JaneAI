@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import platform
+from importlib.metadata import version
 import hashlib
 import json
 import sys
@@ -33,7 +35,9 @@ def main():
         rows.append(dict(seconds=time.perf_counter()-start, models=result["models"], score=result["p_fake"],
                          verdict=result["verdict"], telemetry=result["detector_telemetry"],
                          detectors=result["detector_results"], performance=result["performance"]))
-    args.output.write_text(json.dumps(dict(sha256=hashlib.sha256(content).hexdigest(), rows=rows),indent=2))
+    args.output.write_text(json.dumps(dict(sha256=hashlib.sha256(content).hexdigest(), options=opts.model_dump(),
+        environment={'python':platform.python_version(), 'pillow':version('Pillow'), 'c2pa':version('c2pa-python'),
+                     'torch':version('torch')}, rows=rows),indent=2))
 
 
 if __name__ == "__main__":

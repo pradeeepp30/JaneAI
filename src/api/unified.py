@@ -10,15 +10,14 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
-from PIL import Image, ImageOps
+from PIL import Image
 
 from src.data.faces import FaceDetector
-from src.data.properties import inspect_image
+from src.api.provenance import inspect_original
 from src.data.video import extract_sampled_frames_from_bytes
 from src.models.calibration import apply_calibration
 from src.models.combined import FACE_ARCHITECTURES, WHOLE_ARCHITECTURES, apply_combined, read_combined
 from src.models.fusion import classify_verdict
-from src.models.input_scope import jpeg_quantization_mean
 from src.models.registry import load_app_config
 from src.models.wrapper import ModelWrapper
 from src.models.execution import execute, finish_records
@@ -47,17 +46,15 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         local_input = None
         jpeg_content = None
         if suffix in IMAGES:
-            file_properties = inspect_image(content, job["filename"])
-            if file_properties["mime_type"] == "image/jpeg":
-                jpeg_content = content
-            from src.data.credentials import verify_credentials
-            file_properties["credentials"] = verify_credentials(content, file_properties["mime_type"])
-
-            event(job, f"Inspected original {file_properties['format']} file properties and editable metadata", .04)
             with Image.open(io.BytesIO(content)) as image:
-                quantization = jpeg_quantization_mean(image)
-                frames = [ImageOps.exif_transpose(image).convert("RGB")]
-                local_input = frames[0].copy()
+                file_properties, oriented = inspect_original(content, image, job)
+                quantization = file_properties["jpeg_quantization_mean"]
+            frames = [oriented]
+            if options.scan_mode != "quick":
+                local_input = oriented.copy()
+                if file_properties["mime_type"] == "image/jpeg":
+                    jpeg_content = content
+            event(job, "Inspected original metadata, fingerprints and Content Credentials", .04)
             timestamps, frame_indices, duration = [0.], [0], None
         else:
             sampled = extract_sampled_frames_from_bytes(content, suffix=suffix, num_frames=options.frames,
@@ -196,7 +193,7 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
             result["local_edits"] = {"status": "not_run", "message": "Local detection is skipped in Quick Scan.",
                                      "limitations": "Run Deep Scan to collect local manipulation evidence."}
         else:
-            attach_local_evidence(result, check_local_edits(job, local_input, measurements))
+            attach_local_evidence(result, check_local_edits(job, local_input, measurements, options.localizers))
         check_cancel(job)
         if file_properties is not None and not quick:
             from src.api.image_evidence import attach_image_evidence

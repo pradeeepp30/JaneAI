@@ -1,4 +1,4 @@
-"""Local append-only case records. The hash chain is not externally anchored."""
+"""Case lifecycle and deterministic, transactionally chained investigation events."""
 from __future__ import annotations
 
 import hashlib
@@ -10,24 +10,33 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
+from src.api.case_schema import migrate
 from src.models.registry import PROJECT_ROOT
 
 MAX_ARCHIVE = 48 * 1024 * 1024
-EVENT_KINDS = {"created", "analysis", "note", "region"}
+EVENT_KINDS = {
+    "created", "analysis", "note", "region", "updated", "evidence_ingested", "verified",
+    "evidence_removed", "relationship", "analysis_submitted", "detector_completed", "analysis_finished",
+    "batch_created", "batch_cancelled", "report_generated", "exported", "imported", "deletion_requested",
+}
+
+
+def database_path():
+    return Path(os.environ.get("JANE_CASE_DB", str(PROJECT_ROOT / "data/jane-cases.sqlite3")))
 
 
 @contextmanager
 def database():
-    path = Path(os.environ.get("JANE_CASE_DB", str(PROJECT_ROOT / "data/jane-cases.sqlite3")))
+    path = database_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path)
+    connection = sqlite3.connect(path, timeout=20)
     connection.row_factory = sqlite3.Row
     try:
         with connection:
-            connection.execute("""CREATE TABLE IF NOT EXISTS case_events (
-                case_id TEXT NOT NULL, seq INTEGER NOT NULL, kind TEXT NOT NULL, timestamp REAL NOT NULL,
-                payload TEXT NOT NULL, previous TEXT NOT NULL, digest TEXT NOT NULL,
-                PRIMARY KEY (case_id,seq))""")
+            connection.execute("PRAGMA foreign_keys=ON")
+            # Take a write reservation before migration or any read/modify/write operation.
+            connection.execute("BEGIN IMMEDIATE")
+            migrate(connection)
             yield connection
     finally:
         connection.close()
@@ -45,33 +54,22 @@ def unpack(row):
     return {**dict(row), "payload": json.loads(row["payload"])}
 
 
-def insert(connection, case_id, kind, payload):
-    last = connection.execute("SELECT seq,digest FROM case_events WHERE case_id=? ORDER BY seq DESC LIMIT 1",
-                              (case_id,)).fetchone()
-    if last is None and kind != "created":
+def events_for(db, case_id):
+    return [unpack(row) for row in db.execute("SELECT * FROM case_events WHERE case_id=? ORDER BY seq", (case_id,))]
+
+
+def metadata_for(title, **values):
+    return {**dict(title=title, description="", investigator="", status="open", priority="normal", tags=[]), **values}
+
+
+def case_row(db, case_id):
+    row = db.execute("SELECT * FROM investigations WHERE id=?", (case_id,)).fetchone()
+    if row is None:
         raise KeyError("Case not found.")
-    seq, previous = (last["seq"]+1, last["digest"]) if last else (0, "")
-    timestamp = time.time()
-    digest = digest_event(case_id, seq, kind, timestamp, payload, previous)
-    connection.execute("INSERT INTO case_events VALUES (?,?,?,?,?,?,?)",
-                       (case_id, seq, kind, timestamp, encode(payload), previous, digest))
+    return row
 
 
-def create(title):
-    case_id = uuid.uuid4().hex
-    with database() as connection:
-        insert(connection, case_id, "created", {"title": title})
-    return read(case_id)
-
-
-def list_cases():
-    with database() as connection:
-        rows = connection.execute("SELECT * FROM case_events WHERE seq=0 ORDER BY timestamp DESC")
-        return [{"case_id": row["case_id"], "created": row["timestamp"],
-                 "title": json.loads(row["payload"])["title"]} for row in rows]
-
-
-def verify_records(case_id, events):
+def verify_records(case_id, events, head=None, count=None):
     if not events or events[0].get("kind") != "created":
         raise ValueError("Case archive has no creation record.")
     previous = ""
@@ -83,44 +81,140 @@ def verify_records(case_id, events):
                                                    event["payload"], previous)):
             raise ValueError("Case event chain does not verify.")
         previous = event["digest"]
+    if (head is not None and head != previous) or (count is not None and count != len(events)):
+        raise ValueError("Case event chain differs from its stored head or event count.")
+
+
+def verified_case(db, case_id):
+    row = case_row(db, case_id)
+    events = events_for(db, case_id)
+    verify_records(case_id, events, row["head"], row["event_count"])
+    metadata = metadata_for(events[0]["payload"]["title"])
+    metadata.update({key:events[0]["payload"][key] for key in metadata if key in events[0]["payload"]})
+    for event in events:
+        if event["kind"] == "updated":
+            metadata.update(event["payload"]["changes"])
+    if metadata != json.loads(row["metadata"]) or metadata["status"] != row["status"]:
+        raise ValueError("Investigation metadata differs from its audit history.")
+    return row, events
+
+
+def insert(db, case_id, kind, payload):
+    row = case_row(db, case_id)
+    seq, previous = row["event_count"], row["head"]
+    timestamp = time.time()
+    if kind != "created":
+        payload = {**payload, "audit_version": 1, "event_id": uuid.uuid4().hex,
+                   "actor": json.loads(row["metadata"]).get("investigator") or "local"}
+    digest = digest_event(case_id, seq, kind, timestamp, payload, previous)
+    db.execute("INSERT INTO case_events VALUES (?,?,?,?,?,?,?)",
+               (case_id, seq, kind, timestamp, encode(payload), previous, digest))
+    db.execute("UPDATE investigations SET head=?,event_count=?,modified=? WHERE id=?",
+               (digest, seq+1, timestamp, case_id))
+
+
+def create(title, **values):
+    case_id = uuid.uuid4().hex
+    metadata = metadata_for(title, **values)
+    with database() as db:
+        now = time.time()
+        db.execute("INSERT INTO investigations VALUES (?,?,?,?,?,?,?)",
+                   (case_id, encode(metadata), now, now, metadata["status"], "", 0))
+        insert(db, case_id, "created", {**metadata, "event_id":uuid.uuid4().hex,
+                                       "audit_version":1, "actor":metadata["investigator"] or "local"})
+    return read(case_id)
+
+
+def update(case_id, changes):
+    with database() as db:
+        row, _ = verified_case(db, case_id)
+        metadata = {**json.loads(row["metadata"]), **changes}
+        if changes:
+            insert(db, case_id, "updated", {"changes": changes})
+            db.execute("UPDATE investigations SET metadata=?,status=? WHERE id=?",
+                       (encode(metadata), metadata["status"], case_id))
+    return read(case_id)
+
+
+def list_cases(query="", status=None, sort="modified"):
+    order = "created DESC" if sort == "created" else "modified DESC"
+    with database() as db:
+        rows = db.execute(f"SELECT * FROM investigations ORDER BY {order}, id").fetchall()
+    entries = []
+    for row in rows:
+        details = json.loads(row["metadata"])
+        haystack = " ".join((details["title"], details["description"], details["investigator"], *details["tags"]))
+        if (not status or status == row["status"]) and query.casefold() in haystack.casefold():
+            entries.append({"case_id": row["id"], "created": row["created"], "modified": row["modified"], **details})
+    return entries
 
 
 def read(case_id):
-    with database() as connection:
-        events = [unpack(row) for row in connection.execute(
-            "SELECT * FROM case_events WHERE case_id=? ORDER BY seq", (case_id,))]
-    if not events:
-        raise KeyError("Case not found.")
-    verify_records(case_id, events)
-    return {"product": "JANE AI", "schema": 1, "case_id": case_id, "events": events}
+    with database() as db:
+        row, events = verified_case(db, case_id)
+        return {"product": "JANE AI", "schema": 1, "case_id": case_id, "events": events,
+                "metadata": json.loads(row["metadata"]), "created": row["created"], "modified": row["modified"],
+                "audit_head": row["head"], "event_count": row["event_count"]}
 
 
 def append(case_id, kind, payload):
-    with database() as connection:
-        connection.execute("BEGIN IMMEDIATE")
-        size = connection.execute("SELECT COALESCE(SUM(LENGTH(CAST(payload AS BLOB))),0) FROM case_events WHERE case_id=?",
-                                  (case_id,)).fetchone()[0]
+    with database() as db:
+        row, _ = verified_case(db, case_id)
+        if row["status"] == "archived":
+            raise ValueError("Restore the archived investigation before editing it.")
+        size = db.execute("SELECT COALESCE(SUM(LENGTH(CAST(payload AS BLOB))),0) FROM case_events WHERE case_id=?",
+                          (case_id,)).fetchone()[0]
         if size + len(encode(payload).encode()) > MAX_ARCHIVE - 1024*1024:
             raise ValueError("This case reached the archive size limit.")
-        insert(connection, case_id, kind, payload)
+        insert(db, case_id, kind, payload)
     return read(case_id)
 
 
-def reopen(archive):
+def import_history(db, archive):
     case_id, events = archive["case_id"], archive["events"]
     if archive.get("schema") != 1 or archive.get("product") != "JANE AI" or uuid.UUID(case_id).hex != case_id:
         raise ValueError("Unsupported case archive.")
-    verify_records(case_id, events)
-    if not isinstance(events[0]["payload"].get("title"), str) or not events[0]["payload"]["title"].strip():
+    verify_records(case_id, events, archive.get("audit_head"), archive.get("event_count"))
+    first = events[0]["payload"]
+    if not isinstance(first.get("title"), str) or not first["title"].strip():
         raise ValueError("Case title is missing.")
-    with database() as connection:
-        connection.execute("BEGIN IMMEDIATE")
-        saved = [unpack(row) for row in connection.execute(
-            "SELECT * FROM case_events WHERE case_id=? ORDER BY seq", (case_id,))]
-        if saved and saved != events:
-            raise ValueError("A different version of this case is already stored locally.")
-        if not saved:
-            connection.executemany("INSERT INTO case_events VALUES (?,?,?,?,?,?,?)",
-                [(case_id, e["seq"], e["kind"], e["timestamp"], encode(e["payload"]), e["previous"], e["digest"])
-                 for e in events])
+    saved = events_for(db, case_id)
+    if saved and saved != events:
+        raise ValueError("A different version of this case is already stored locally.")
+    if not saved:
+        if db.execute("SELECT 1 FROM case_deletions WHERE id=?", (case_id,)).fetchone():
+            raise ValueError("The case ID has a local deletion record.")
+        details = metadata_for(first["title"])
+        for key in details:
+            if key in first:
+                details[key] = first[key]
+        for event in events:
+            if event["kind"] == "updated":
+                details.update(event["payload"]["changes"])
+        db.execute("INSERT INTO investigations VALUES(?,?,?,?,?,?,?)",
+                   (case_id,encode(details),events[0]["timestamp"],events[-1]["timestamp"],
+                    details["status"],events[-1]["digest"],len(events)))
+        db.executemany("INSERT INTO case_events VALUES (?,?,?,?,?,?,?)",
+            [(case_id,e["seq"],e["kind"],e["timestamp"],encode(e["payload"]),e["previous"],e["digest"]) for e in events])
+    return case_id, not saved
+
+
+def reopen(archive):
+    if any(event.get("kind")=="evidence_ingested" for event in archive.get("events",[])):
+        raise ValueError("This history describes retained evidence. Import the portable package to restore its files.")
+    with database() as db:
+        case_id, _ = import_history(db, archive)
     return read(case_id)
+
+
+def delete(case_id):
+    with database() as db:
+        verified_case(db, case_id)
+        if db.execute("""SELECT 1 FROM batch_items i JOIN batches b ON b.id=i.batch_id
+                         WHERE b.case_id=? AND i.status IN ('queued','running')""",(case_id,)).fetchone():
+            raise ValueError("Cancel or finish active batch work before deleting the case.")
+        insert(db, case_id, "deletion_requested", {})
+        row = case_row(db, case_id)
+        db.execute("INSERT INTO case_deletions VALUES(?,?,?,?)", (case_id,row["head"],row["event_count"],time.time()))
+        db.execute("DELETE FROM case_events WHERE case_id=?", (case_id,))
+        db.execute("DELETE FROM investigations WHERE id=?", (case_id,))

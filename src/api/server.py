@@ -9,6 +9,7 @@ import logging
 import math
 import os
 import re
+import sqlite3
 import threading
 import time
 import uuid
@@ -21,12 +22,12 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from PIL import Image, ImageOps
+from PIL import Image
 from pydantic import BaseModel, Field, model_validator
 
 from src.data.faces import FaceDetector
 from src.data.ingestion import Evidence, IngestionError, MAX_BYTES, safe_name
-from src.data.properties import inspect_image
+from src.api.provenance import ForensicEvidence, complete_evidence, inspect_original
 from src.data.video import extract_sampled_frames_from_bytes
 from src.models.fusion import classify_verdict, fuse_predictions
 from src.models.calibration import DEFAULT_ARTIFACT, apply_calibration, model_fingerprint, preprocessing_fingerprint, read_artifact
@@ -35,7 +36,7 @@ from src.models.wrapper import ModelWrapper
 from src.models.execution import execute, finish_records, record
 from src.models.assessment import dimensions
 from src.models.review import REVIEW_POLICY_VERSION, assess_review_reasons
-from src.models.input_scope import jpeg_quantization_mean, read_input_scope
+from src.models.input_scope import read_input_scope
 from src.utils.device import get_device
 
 logger = logging.getLogger(__name__)
@@ -65,12 +66,18 @@ async def lifespan(application: FastAPI):
                         job["cancelled"] = True
                         jobs.pop(key, None)
                         pending_uploads.pop(key, None)
+    from src.api import case_batches
+    try:
+        await asyncio.to_thread(case_batches.recover)
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        logger.warning("Case recovery unavailable: %s",safe_error(exc))
     configure_gpu()
     task = asyncio.create_task(cleanup())
     try:
         yield
     finally:
         task.cancel()
+        case_batches.shutdown()
         with lock:
             for job in jobs.values():
                 job["cancelled"] = True
@@ -81,6 +88,7 @@ async def lifespan(application: FastAPI):
         pool = BoundedWorker(MAX_JOBS + 2)
 
 
+from src.models.localization import inventory as localization_inventory
 from src.api.ingress import UploadGuard
 
 app = FastAPI(title="JANE AI — Image Analysis API", version="1.0.0", lifespan=lifespan)
@@ -97,11 +105,17 @@ class Options(BaseModel):
     aggregation: Literal["mean", "topk_mean"] = "mean"
     full_image: bool = True
     mvssnet: bool = False
+    tile_side: int = Field(default=512, ge=64, le=512)
+    tile_overlap: int = Field(default=128, ge=0, lt=512)
+    localization_threshold: float = Field(default=0.5, gt=0, lt=1)
+    localizers: list[Literal["trufor", "catnet"]] | None = Field(default=None, max_length=2)
     native_tiles: bool = False
     scan_mode: Literal["quick", "deep", "forensic"] = "deep"
 
     @model_validator(mode="after")
     def validate_band(self):
+        if self.tile_overlap >= self.tile_side:
+            raise ValueError("Overlap must be smaller than the tile.")
         if self.uncertain_low > self.uncertain_high:
             raise ValueError("Uncertain band minimum must be below maximum")
         if self.scan_mode == "quick" and self.fusion != "combined_vote":
@@ -210,7 +224,12 @@ def run_analysis(job: dict, content: bytes, suffix: str, options: Options) -> No
             job.setdefault("failure", {"code": "analysis_failed", "message": job.get("error")})
         phase = completion_phase(job['status'], result, rows)
         gpu_peaks(job)
-        timing = {"peak_allocated_bytes": job.get('_gpu', {}).get('peak_allocated_bytes'),
+        completed_at = time.time()
+        if result:
+            complete_evidence(job, result, completed_at)
+        timing = {"forensics_seconds":job.get('_forensics_seconds'),
+                  "classifier_inference_seconds":sum(row.get('inference_seconds') or 0 for row in rows if row['specialization'] in {'generation','facial'}),
+                  "peak_allocated_bytes": job.get('_gpu', {}).get('peak_allocated_bytes'),
                   "peak_reserved_bytes": job.get('_gpu', {}).get('peak_reserved_bytes'),
                   "total_seconds": time.monotonic()-started, "memory_before": start_memory,
                   "memory_after": memory_snapshot(), "cache_hits": sum(r["cache_hit"] is True for r in rows),
@@ -218,9 +237,10 @@ def run_analysis(job: dict, content: bytes, suffix: str, options: Options) -> No
                   "completed_detectors": sum(r["status"] == "completed" for r in rows),
                   "failed_detectors": sum(r["status"] == "failed" for r in rows)}
         with lock:
-            job.update(finished=time.time(), phase=phase, performance=timing)
+            job.update(finished=completed_at, phase=phase, performance=timing)
             if job["status"] == "cancelled":
                 job.pop("_original", None)
+                job.pop("_localization_arrays", None)
             if result:
                 result["performance"] = timing
                 recent_timings.append(timing["total_seconds"])
@@ -261,16 +281,12 @@ def run_face_analysis(job: dict, content: bytes, suffix: str, options: Options) 
         jpeg_content = None
         if suffix in IMAGES:
             event(job, "Decoding image", 0.23)
-            file_properties = inspect_image(content, job["filename"])
+            with Image.open(io.BytesIO(content)) as source:
+                file_properties, image = inspect_original(content, source, job)
+                quantization = file_properties["jpeg_quantization_mean"]
             if file_properties["mime_type"] == "image/jpeg":
                 jpeg_content = content
-            from src.data.credentials import verify_credentials
-            file_properties["credentials"] = verify_credentials(content, file_properties["mime_type"])
-
-            with Image.open(io.BytesIO(content)) as source:
-                quantization = jpeg_quantization_mean(source)
-                image = ImageOps.exif_transpose(source).convert("RGB")
-                local_input = image.copy()
+            local_input = image.copy()
             frames, timestamps, frame_indices = [image], [0.0], [0]
             duration = None
         else:
@@ -432,7 +448,7 @@ def run_face_analysis(job: dict, content: bytes, suffix: str, options: Options) 
             result["warnings"].append("Whole-image generation scores are separate from the selected face fusion.")
         from src.api.local_edits import check_local_edits, attach_local_evidence
         measurements = {}
-        attach_local_evidence(result, check_local_edits(job, local_input, measurements))
+        attach_local_evidence(result, check_local_edits(job, local_input, measurements, options.localizers))
         check_cancel(job)
         if file_properties is not None:
             from src.api.image_evidence import attach_image_evidence
@@ -514,7 +530,7 @@ def models():
             "weights": {name: values["weight"] for name, values in artifact["models"].items()},
             "held_out": artifact.get("held_out")} if artifact else None,
         "calibration_error": calibration_error, "combined": {"status": "experimental", "artifact_id": combined["artifact_id"]} if combined else None,
-        "combined_error": combined_error, "local_edits": edit_registry(),
+        "localization_registry": localization_inventory(), "combined_error": combined_error, "local_edits": edit_registry(),
         "limits": asdict(cfg.video), "defaults": {
             "fusion": "combined_vote" if combined else "calibrated_vote" if artifact else cfg.fusion.default_method,
             "threshold": cfg.thresholds.decision_threshold,
@@ -525,12 +541,7 @@ def models():
             "full_image": True}}
 
 
-@app.post("/jobs", status_code=202)
-async def create_job(file: UploadFile = File(...), options: str = Form(...)):
-    try:
-        settings = Options.model_validate(json.loads(options))
-    except (ValueError, TypeError) as exc:
-        raise HTTPException(422, "Invalid analysis settings.") from exc
+def validate_analysis_settings(settings: Options):
     cfg = load_app_config()
     registered = {s.name for s in cfg.models}
     available = {s.name for s in cfg.models if not s.is_local or is_valid_local_checkpoint(resolve_project_path(s.source))}
@@ -548,6 +559,16 @@ async def create_job(file: UploadFile = File(...), options: str = Form(...)):
             read_combined(allow_missing=True)
         except (OSError, ValueError, KeyError) as exc:
             raise HTTPException(422, f"Combined ensemble unavailable: {exc}") from exc
+    return cfg
+
+
+@app.post("/jobs", status_code=202)
+async def create_job(file: UploadFile = File(...), options: str = Form(...)):
+    try:
+        settings = Options.model_validate(json.loads(options))
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(422, "Invalid analysis settings.") from exc
+    cfg = validate_analysis_settings(settings)
     with lock:
         if sum(not expired(item, TTL) for item in jobs.values()) >= MAX_JOBS:
             raise HTTPException(429, "Session capacity reached. Clear a previous investigation first.")
@@ -577,6 +598,10 @@ async def create_job(file: UploadFile = File(...), options: str = Form(...)):
             if expired(jobs[key], TTL):
                 jobs.pop(key)
                 pending_uploads.pop(key, None)
+        retained_limit = max(1,int(os.getenv("JANE_TEMP_IMAGE_MIB","256"))) * 1024**2
+        retained = sum(len(saved["_original"].original) for saved in jobs.values() if "_original" in saved)
+        if original and retained + len(original.original) > retained_limit:
+            raise HTTPException(429,"Temporary image retention limit reached. Clear an earlier job.")
         if len(jobs) >= MAX_JOBS:
             raise HTTPException(429, "Session capacity reached. Clear a previous investigation first.")
         job_id = uuid.uuid4().hex
@@ -586,6 +611,7 @@ async def create_job(file: UploadFile = File(...), options: str = Form(...)):
         if original:
             duplicate = any(old.get("evidence", {}).get("sha256") == original.sha256 for old in jobs.values())
             job["_original"] = original
+            job["_ingested_at"] = time.time()
             job["evidence"] = original.summary(duplicate)
         jobs[job_id] = job
         pending_uploads[job_id] = content
@@ -608,6 +634,34 @@ def job_status(job_id: str):
         if snapshot['status'] == 'completed' and 'finished' not in snapshot:
             snapshot.update(status='running', result=None)
         return snapshot
+
+
+@app.get("/jobs/{job_id}/maps/{detector}/{kind}")
+def localization_array(job_id: str, detector: Literal["trufor","catnet"], kind: Literal["anomaly","reliability","tiled_anomaly"]):
+    """Download a retained continuous model response without filesystem lookup."""
+    import numpy as np
+    from fastapi.responses import Response
+    job = get_job(job_id)
+    array = job.get("_localization_arrays", {}).get((detector,kind))
+    if array is None or job.get("status") != "completed" or "finished" not in job:
+        raise HTTPException(404, "This localization raster is unavailable.")
+    buf = io.BytesIO()
+    np.save(buf,array,allow_pickle=False)
+    return Response(buf.getvalue(),media_type="application/octet-stream",
+                    headers={"Cache-Control":"no-store","Content-Disposition":f'attachment; filename="{detector}-{kind}.npy"'})
+
+
+@app.get("/jobs/{job_id}/evidence", response_model=ForensicEvidence)
+def job_evidence(job_id: str, include_gps: bool = False):
+    data = (job_status(job_id).get("result") or {}).get("forensic_evidence")
+    if data is None:
+        raise HTTPException(404, "Completed still-image evidence is unavailable.")
+    if include_gps:
+        from src.data.properties import read_gps
+        original = get_job(job_id).get("_original")
+        if original:
+            return {**data, "gps": read_gps(original.original)}
+    return data
 
 
 @app.post("/jobs/{job_id}/cancel")
@@ -656,8 +710,14 @@ def explain(job_id: str, options: ExplainOptions):
         finally:
             wrapper.offload()
             trim_cache(wrappers)
-        return {"overlay": encode_image(result.overlay),
-            "method": result.method, "target": result.target_class_label}
+        explanation = {"overlay":encode_image(result.overlay),
+                       "method":result.method,"target":result.target_class_label}
+        with lock:
+            history = job.setdefault("_saved_explanations",[])
+            history.append({**explanation,"parameters":options.model_dump(),"created":time.time(),
+                            "coordinate_space":"analyzed face or full-image crop"})
+            del history[:-4]
+        return explanation
     try:
         return pool.submit(compute).result()
     except HTTPException:
@@ -667,3 +727,5 @@ def explain(job_id: str, options: ExplainOptions):
 
 from src.api.investigations import router as investigations_router
 app.include_router(investigations_router)
+from src.api.case_routes import router as case_router
+app.include_router(case_router)

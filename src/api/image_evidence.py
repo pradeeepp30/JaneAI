@@ -43,16 +43,32 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
         finally:
             if detector is not None:
                 detector.offload()
-    if result["options"].get("native_tiles"):
+    if result["options"].get("native_tiles") and (result["options"].get("localizers") is None or "trufor" in result["options"]["localizers"]):
         from src.api.local_edits import _detector
         from src.models.tiled_edits import tiled_map
         detector = None
         try:
             event(job, "Running native-scale TruFor tiles", .977)
             detector = _detector()
-            heat, windows = tiled_map(detector, image, preview.size, lambda: check_cancel(job))
-            optional.append(evidence_map(preview, heat, "TruFor native tiles",
-                                         f"{windows} windows blended at overlaps. The tiled map is for inspection."))
+            import torch
+            tile_side = result["options"].get("tile_side",512)
+            overlap = result["options"].get("tile_overlap",128)
+            # Below the measured 375x500 CUDA footprint, use smaller probe windows.
+            if detector.device.type == "cuda" and torch.cuda.mem_get_info()[0] < 677380096 and tile_side > 256:
+                overlap = round(overlap * 256 / tile_side)
+                tile_side = 256
+                overlap = min(overlap,tile_side-1)
+            heat, windows = tiled_map(detector, image, image.size, lambda: check_cancel(job),
+                                      tile=tile_side, overlap=overlap,
+                                      progress=lambda n,total:event(job,f"TruFor tile {n}/{total}",.977))
+            tile_info = evidence_map(preview, heat, "TruFor native tiles",
+                                     f"{windows} windows blended at overlaps. The tiled map is experimental.",
+                                     tile_side=tile_side, overlap=overlap,
+                                     oriented_size=list(image.size), windows=windows)
+            if job.get("id"):
+                job.setdefault("_localization_arrays", {})["trufor","tiled_anomaly"] = heat
+                tile_info["artifact"] = f"/jobs/{job['id']}/maps/trufor/tiled_anomaly"
+            optional.append(tile_info)
         except InterruptedError:
             raise
         except (cv2.error, OSError, ValueError, RuntimeError, ImportError) as exc:
@@ -73,6 +89,8 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
             "classification": "Inconclusive", "editing_method": "Undetermined",
             "reason": "Multi-stream evidence could not be collected.", "streams": {}, "localizations": {},
         }
+    from src.models.localization import release_idle_models
+    result["forensics"]["evicted_idle_localizers"] = release_idle_models()
     check_cancel(job)
 
 

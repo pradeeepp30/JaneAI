@@ -1,4 +1,4 @@
-﻿
+
 """Additive, local-only JANE AI investigation endpoints."""
 import asyncio
 import csv
@@ -9,7 +9,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
@@ -56,19 +56,27 @@ def checked(operation, *args):
 
 
 @router.post("/forensics/compare")
-async def comparison(reference: UploadFile = File(...), candidate: UploadFile = File(...)):
+async def comparison(reference: UploadFile = File(...), candidate: UploadFile = File(...),
+                     threshold: int = Form(8, ge=0, le=64)):
     first, second = await read_image(reference), await read_image(candidate)
-    return await asyncio.to_thread(checked, compare, first, second)
+    return await asyncio.to_thread(checked, compare, first, second, threshold)
 
 
 @router.post("/forensics/lens")
-async def lens(file: UploadFile = File(...), x: int = Form(...), y: int = Form(...)):
+async def lens(file: UploadFile = File(...), x: int = Form(...), y: int = Form(...),
+               radius: int = Form(48, ge=4, le=128), quality: int = Form(90, ge=1, le=100),
+               residual_filter: str = Form("median", pattern="^(median|gaussian)$")):
     data = await read_image(file)
-    return await asyncio.to_thread(checked, inspect_region, data, x, y)
+    return await asyncio.to_thread(checked, inspect_region, data, x, y, radius, quality, residual_filter)
 
 
 class CaseTitle(BaseModel):
     title: str = Field(min_length=1, max_length=160, pattern=r"\S")
+    description: str = Field(default="",max_length=4000)
+    investigator: str = Field(default="",max_length=160)
+    priority: Literal["low","normal","high","urgent"] = "normal"
+    status: Literal["open","under_review","completed","archived"] = "open"
+    tags: list[Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=64)]] = Field(default_factory=list,max_length=20)
 
 
 class CaseEvent(BaseModel):
@@ -79,13 +87,14 @@ class CaseEvent(BaseModel):
 
 
 @router.get("/cases")
-def case_list():
-    return cases.list_cases()
+def case_list(q: str = '', status: Literal['open','under_review','completed','archived'] | None = None,
+              sort: Literal['modified','created'] = 'modified'):
+    return cases.list_cases(q[:160],status,sort)
 
 
 @router.post("/cases", status_code=201)
 def new_case(body: CaseTitle):
-    return cases.create(body.title.strip())
+    return cases.create(body.title.strip(),**body.model_dump(exclude={'title'}))
 
 
 @router.post("/cases/import")
@@ -95,7 +104,13 @@ async def import_case(request: Request):
         payload.extend(chunk)
         if len(payload) > cases.MAX_ARCHIVE:
             raise HTTPException(413, "Case archive exceeds the 48 MiB import limit.")
-    return await asyncio.to_thread(checked, lambda: cases.reopen(json.loads(payload)))
+    def reopen():
+        from src.api import case_package
+        data = json.loads(payload)
+        if "body" in data:
+            return cases.read(case_package.restore(data))
+        return cases.reopen(data)
+    return await asyncio.to_thread(checked,reopen)
 
 
 @router.get("/cases/{case_id}")
@@ -112,6 +127,12 @@ def case_event(case_id: CaseId, body: CaseEvent):
         if job["status"] != "completed":
             raise HTTPException(409, "Finish analysis before attaching evidence.")
         result = job["result"]
+        if job.get("_original"):
+            from src.api import evidence_vault
+            if "finished" not in job:
+                raise HTTPException(409, "Wait until the worker finalizes this analysis.")
+            checked(evidence_vault.attach_job,case_id,job)
+            return cases.read(case_id)
         return checked(cases.append, case_id, "analysis", {"job_id": job["id"],
                        "filename": job["filename"], "created": job["created"], "result": result, "events": job["events"]})
     if body.region and body.evidence_digest and body.note:
@@ -281,8 +302,13 @@ async def stress(file: UploadFile = File(...), model: str = Form(...)):
 def case_report(case_id: CaseId):
     from src.api.reports import build_report
 
-    case = checked(cases.read, case_id)
-    return Response(checked(build_report, case), media_type="application/pdf",
+    from src.api.case_reporting import report_case
+    case = checked(report_case,case_id)
+    payload = checked(build_report, case)
+    with cases.database() as db:
+        cases.verified_case(db,case_id)
+        cases.insert(db,case_id,'report_generated',{'format':'pdf','asset_count':len(case['integrity']['assets'])})
+    return Response(payload, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="JANE-AI-{case_id}.pdf"'})
 
 

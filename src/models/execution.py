@@ -116,6 +116,7 @@ def execute(wrapper: ClassifierAdapter, targets, job, progress, check_cancel, ca
         entry.update(status="failed", error=safe_error(exc))
         raise
     finally:
+        entry['finished_at'] = time.time()
         wrapper.offload()
         wrapper.device = preferred
         if cache is not None:
