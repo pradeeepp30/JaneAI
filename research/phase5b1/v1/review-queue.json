@@ -1,0 +1,495 @@
+[
+  {
+    "family": "coco:140513",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/140513/source-328543f32d86cedcebdedd56f44daa5468d9e93f8db65c9d53680d97f4f4dffb.png",
+      "sha256": "328543f32d86cedcebdedd56f44daa5468d9e93f8db65c9d53680d97f4f4dffb",
+      "phash": "562645e5a1c9ea36",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/140513/edit-fd6df7c96d1d80fbd3d98f2af700d3685119b2d4efae755f0a9971b8418e0570.png",
+      "sha256": "fd6df7c96d1d80fbd3d98f2af700d3685119b2d4efae755f0a9971b8418e0570",
+      "phash": "5b48c9cb9b9b1232",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "edit some mountains in the background",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/140513/edit_request_mask-593214410f039235c16ccada250c9f6f53805aac68f914019cd8000680b08136.png",
+      "sha256": "593214410f039235c16ccada250c9f6f53805aac68f914019cd8000680b08136",
+      "phash": "432a7cfc81036e7c",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:319096",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/319096/source-5f4f72839520efa8a39ca91630789a36772817d9587ccee13bbc833366f812dd.png",
+      "sha256": "5f4f72839520efa8a39ca91630789a36772817d9587ccee13bbc833366f812dd",
+      "phash": "4ad194b63bc0897b",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/319096/edit-df3fadafed9ea9b7e62e450643a38a5b9ae32187799bfa0ffc6af64e9ebdd643.png",
+      "sha256": "df3fadafed9ea9b7e62e450643a38a5b9ae32187799bfa0ffc6af64e9ebdd643",
+      "phash": "4bb131b733c68469",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "Make the piece of paper hanging on the wall a mirror",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/319096/edit_request_mask-ea6922a2b375edd3440c26ac9a3ef9c97d8fc2516fe4b42335d5ac6dc1975c63.png",
+      "sha256": "ea6922a2b375edd3440c26ac9a3ef9c97d8fc2516fe4b42335d5ac6dc1975c63",
+      "phash": "7bbb37b602c08079",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:393224",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393224/source-ea90b2d7b1bc1914a72001c47da253b35ffc9ee2b15e86aec3b4b47bc941bb67.png",
+      "sha256": "ea90b2d7b1bc1914a72001c47da253b35ffc9ee2b15e86aec3b4b47bc941bb67",
+      "phash": "19e0030f275f3e2e",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393224/edit-e735a805493445cbf3925387e5cbe451c78e990803efc53c1af74409d4844080.png",
+      "sha256": "e735a805493445cbf3925387e5cbe451c78e990803efc53c1af74409d4844080",
+      "phash": "59e0030f27573e2e",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "What if the man was bald",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393224/edit_request_mask-06638e931c6399220ff0b0925732c9b88734b4a4494efcb0ad78795f9ab6ba12.png",
+      "sha256": "06638e931c6399220ff0b0925732c9b88734b4a4494efcb0ad78795f9ab6ba12",
+      "phash": "59e00707075f1eae",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:122896",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/122896/source-204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056.png",
+      "sha256": "204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056",
+      "phash": "015e864b5bfcb416",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/122896/edit-5e92e8b04d0ab3b5a075062c1432422ec001451476e68e37f6f60ffbe23ee475.png",
+      "sha256": "5e92e8b04d0ab3b5a075062c1432422ec001451476e68e37f6f60ffbe23ee475",
+      "phash": "053e96425bedad06",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "Have there be a dolphin jumping out of the water",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/122896/edit_request_mask-14a94767f9ecee1346a43b8295ae68fd1bc7d775b486395d0ca6bd2f87b211c2.png",
+      "sha256": "14a94767f9ecee1346a43b8295ae68fd1bc7d775b486395d0ca6bd2f87b211c2",
+      "phash": "293e7e424b8dbc12",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:415314",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/415314/source-6d5eb0fc8a4bcd28da352883dd66ad94f478818c310d3a5975d35fef7363bc23.png",
+      "sha256": "6d5eb0fc8a4bcd28da352883dd66ad94f478818c310d3a5975d35fef7363bc23",
+      "phash": "4cb719734c9931cc",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/415314/edit-358300bde85f73efdd351be6c5ce1b200613d673761fe2488e2afa785522ccb1.png",
+      "sha256": "358300bde85f73efdd351be6c5ce1b200613d673761fe2488e2afa785522ccb1",
+      "phash": "4cb71873649939cc",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "replace the baseball bat for a laser sword",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/415314/edit_request_mask-8fbc609ee3ef81cf3803de4b87c88d33e18c031c29c6bb8a3c750ee64d4c76ce.png",
+      "sha256": "8fbc609ee3ef81cf3803de4b87c88d33e18c031c29c6bb8a3c750ee64d4c76ce",
+      "phash": "78b3c3670cd821ce",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:75065",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/75065/source-6c4dbaea6b3fb8c9f0b34f7f5b15e618eec96a64b58f843ac260342e5047dbdf.png",
+      "sha256": "6c4dbaea6b3fb8c9f0b34f7f5b15e618eec96a64b58f843ac260342e5047dbdf",
+      "phash": "0dd6d27967269491",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/75065/edit-6d9b8ecaed0514e2ca9743d649e92a0a0da168623c64a8eafe045087141dd58b.png",
+      "sha256": "6d9b8ecaed0514e2ca9743d649e92a0a0da168623c64a8eafe045087141dd58b",
+      "phash": "0dd6d27963269499",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "make the cow smile",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/75065/edit_request_mask-16cd640823262ea1baa9f9b6e11b139980885fe23972582caf4102c4c0d42abf.png",
+      "sha256": "16cd640823262ea1baa9f9b6e11b139980885fe23972582caf4102c4c0d42abf",
+      "phash": "05d6d27967269499",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:483587",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/483587/source-cfaf0c9eebc1be8798f7033d55cd1d256b0b3cf42d24803c2b5ff434cfa39942.png",
+      "sha256": "cfaf0c9eebc1be8798f7033d55cd1d256b0b3cf42d24803c2b5ff434cfa39942",
+      "phash": "33cc223ddc22323f",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/483587/edit-714389ab3529c5ef1197506688253e082f7c64bbde51e4df88945290dbb8ece0.png",
+      "sha256": "714389ab3529c5ef1197506688253e082f7c64bbde51e4df88945290dbb8ece0",
+      "phash": "7fc46b3cc82232c9",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "change the dog for a cat",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/483587/edit_request_mask-9903dfc7fc886e3911aabd8c7b3bfcab7097654b11e631fb3e15a0633ff38cd3.png",
+      "sha256": "9903dfc7fc886e3911aabd8c7b3bfcab7097654b11e631fb3e15a0633ff38cd3",
+      "phash": "26c92c34dbea3236",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:393375",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393375/source-0977b2eca5eb86fe461e94c131a35485183a945301450a38fa2e51974fa9e699.png",
+      "sha256": "0977b2eca5eb86fe461e94c131a35485183a945301450a38fa2e51974fa9e699",
+      "phash": "10235a6873f79c96",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393375/edit-53d42fbedda7e7d073e3e46d8e76c00246fbb8bbdbdc6ecd6623272abf2428a5.png",
+      "sha256": "53d42fbedda7e7d073e3e46d8e76c00246fbb8bbdbdc6ecd6623272abf2428a5",
+      "phash": "40325a4a73f78d96",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "swap the cupcake with a piece of cake",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/393375/edit_request_mask-8560ef0a2fc7034b9d55d0fb315afd38aa213e6d0b539f2b6977d3f435d0a5ab.png",
+      "sha256": "8560ef0a2fc7034b9d55d0fb315afd38aa213e6d0b539f2b6977d3f435d0a5ab",
+      "phash": "3826463873c79d96",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:341070",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/341070/source-4ab9ef304462ba36df6b957167987c28f3b28448e5ac48d3dd64cc0587187fa6.png",
+      "sha256": "4ab9ef304462ba36df6b957167987c28f3b28448e5ac48d3dd64cc0587187fa6",
+      "phash": "13c13e4dcdb03627",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/341070/edit-8d7cdeb313345c3d68adf2acec48a9f64e64a962929eb91c5d5a77ad0b1c5a81.png",
+      "sha256": "8d7cdeb313345c3d68adf2acec48a9f64e64a962929eb91c5d5a77ad0b1c5a81",
+      "phash": "13c13e4dcdb03627",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "Let the faucet be turned on.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/341070/edit_request_mask-73342b55b76d9e7e8e4c3f4e866a2c84ca576f7cf8d9cc81ffb193a50946ac69.png",
+      "sha256": "73342b55b76d9e7e8e4c3f4e866a2c84ca576f7cf8d9cc81ffb193a50946ac69",
+      "phash": "17c13a4dcdb03627",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:237569",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/237569/source-e77de5f6830529736ee86b9b716339c78cfa5ca878e6124cf507c378dc768207.png",
+      "sha256": "e77de5f6830529736ee86b9b716339c78cfa5ca878e6124cf507c378dc768207",
+      "phash": "4c567373724d0d4c",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/237569/edit-eb98dad494e9f09ee23980a996943e3f27ad65caa9e3c16b85160b7926e24d76.png",
+      "sha256": "eb98dad494e9f09ee23980a996943e3f27ad65caa9e3c16b85160b7926e24d76",
+      "phash": "4c567373724d0d4c",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "have the person jump over a tennis ball.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/237569/edit_request_mask-e8204cbe26d3b0e08af720c8e73816680598daf073a6d4a8d6bcb3052882d8fb.png",
+      "sha256": "e8204cbe26d3b0e08af720c8e73816680598daf073a6d4a8d6bcb3052882d8fb",
+      "phash": "734c73335c738c0c",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:253975",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/253975/source-c5a0b42ae53480a1d8d87338eb64136f497f57fe2151be4700ee535d1d4e86a4.png",
+      "sha256": "c5a0b42ae53480a1d8d87338eb64136f497f57fe2151be4700ee535d1d4e86a4",
+      "phash": "1ceb87f28833cf01",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/253975/edit-1da23916eab204da7c88185b6626248263c57664185d1acc603d4cb0234c1e43.png",
+      "sha256": "1da23916eab204da7c88185b6626248263c57664185d1acc603d4cb0234c1e43",
+      "phash": "2ced87f29812d313",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "Add a cruise ship to the ocean.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/253975/edit_request_mask-11ffc0190ff0c201b708b2603caa414039ac805ef069964a4f8b1df36559fcf8.png",
+      "sha256": "11ffc0190ff0c201b708b2603caa414039ac805ef069964a4f8b1df36559fcf8",
+      "phash": "6063639e8c4ecf07",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:557105",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/557105/source-7fb4c0e825daa2a5f4f82d57fd824d38dca3ee8fb2fb88e9b607c7ac6eedf6c9.png",
+      "sha256": "7fb4c0e825daa2a5f4f82d57fd824d38dca3ee8fb2fb88e9b607c7ac6eedf6c9",
+      "phash": "039e377c3926898d",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/557105/edit-8b1cfcb47e2e913edc519cee7dca21ad93f9667ad4dd817274fa3943c6e421ae.png",
+      "sha256": "8b1cfcb47e2e913edc519cee7dca21ad93f9667ad4dd817274fa3943c6e421ae",
+      "phash": "071e35dd1926a9a9",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "remove the yellow flowers",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/557105/edit_request_mask-47c86ac11c77ede55fcb0c3d1aab03a2d75dabb5a183a92b713c835261e07063.png",
+      "sha256": "47c86ac11c77ede55fcb0c3d1aab03a2d75dabb5a183a92b713c835261e07063",
+      "phash": "261e91ce5a26393b",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:77596",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/77596/source-d71767d5787ec3c3235341c4c66086002428ed86cf5c221012e923d88cad435b.png",
+      "sha256": "d71767d5787ec3c3235341c4c66086002428ed86cf5c221012e923d88cad435b",
+      "phash": "49b618ec957a1dc1",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/77596/edit-3d8baad4b4c2eb8d5d52ff7cc4eee827ada6d5042865b5f9668505a7ea6963da.png",
+      "sha256": "3d8baad4b4c2eb8d5d52ff7cc4eee827ada6d5042865b5f9668505a7ea6963da",
+      "phash": "49961ae495f22d65",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "the ocean should have waves.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/77596/edit_request_mask-0b3bbc18d1f24fc5360d1a4f59cc169c170f78613290b47658bbc64b38bdea51.png",
+      "sha256": "0b3bbc18d1f24fc5360d1a4f59cc169c170f78613290b47658bbc64b38bdea51",
+      "phash": "49361ae595fa0a1b",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:7730",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/7730/source-a06d465c033e0ad2ad45697bf38a57a283744aea8e31c5b48b570f403aed2980.png",
+      "sha256": "a06d465c033e0ad2ad45697bf38a57a283744aea8e31c5b48b570f403aed2980",
+      "phash": "47178b71b85c864b",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/7730/edit-c1abd1e9f5ab5673ea2eed5d5783004f3b91ce325ed2b2b442e09b99c2726dbf.png",
+      "sha256": "c1abd1e9f5ab5673ea2eed5d5783004f3b91ce325ed2b2b442e09b99c2726dbf",
+      "phash": "53138b56b84ca65b",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "Change the cat to a rat.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/7730/edit_request_mask-cb741277573108d05a99e277ae2b7274a7ced80c30a98c0959bd25d9a1e10e04.png",
+      "sha256": "cb741277573108d05a99e277ae2b7274a7ced80c30a98c0959bd25d9a1e10e04",
+      "phash": "5b138ac2ba4ca71b",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:369969",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/369969/source-977b281980214dc646f6c807732a29a5adf481b202b53e67d7c8d1443844a85f.png",
+      "sha256": "977b281980214dc646f6c807732a29a5adf481b202b53e67d7c8d1443844a85f",
+      "phash": "494996961869ef2d",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/369969/edit-62b75730eceb7e548738b31bd3e973eecd435522ffbe99f4f7d6549da4839333.png",
+      "sha256": "62b75730eceb7e548738b31bd3e973eecd435522ffbe99f4f7d6549da4839333",
+      "phash": "4c4993961e4be92d",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "replace the truck with a bus",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/369969/edit_request_mask-a4468047641289d214bbd0361180ea6c1acd4971c56ba36928e08bce6a30fad3.png",
+      "sha256": "a4468047641289d214bbd0361180ea6c1acd4971c56ba36928e08bce6a30fad3",
+      "phash": "190de6961b69cc2d",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:399759",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/399759/source-e4fc1659e5d0d935c6db5f92e02afe983c83b18bb028ac9f69262d10efbf6493.png",
+      "sha256": "e4fc1659e5d0d935c6db5f92e02afe983c83b18bb028ac9f69262d10efbf6493",
+      "phash": "2c4ef2ab8ca691d8",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/399759/edit-090a489914dbe1b34c654586d493ae0694ed6267b71c1aa40d601184e46504fd.png",
+      "sha256": "090a489914dbe1b34c654586d493ae0694ed6267b71c1aa40d601184e46504fd",
+      "phash": "2c4ef2afaca490d1",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "let her bite the hot dog",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/399759/edit_request_mask-afa95d0cc42f3f9a1982f069ae0561523153bf12f3fb17ba85ee522483b26671.png",
+      "sha256": "afa95d0cc42f3f9a1982f069ae0561523153bf12f3fb17ba85ee522483b26671",
+      "phash": "3c46d6bb848e91d1",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  },
+  {
+    "family": "coco:57357",
+    "source": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/57357/source-71c917a8a6ad351569795d6b55b1c37a3dc0617926be2ddab6e4375acc79951f.png",
+      "sha256": "71c917a8a6ad351569795d6b55b1c37a3dc0617926be2ddab6e4375acc79951f",
+      "phash": "4d8fb2c0a8b935b4",
+      "width": 500,
+      "height": 500
+    },
+    "edit": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/57357/edit-7c236fa13e41c4fbac5ef34f90e9746ea4a9223a966f5843e084d2b745943645.png",
+      "sha256": "7c236fa13e41c4fbac5ef34f90e9746ea4a9223a966f5843e084d2b745943645",
+      "phash": "4d8fb2e0a8989d9c",
+      "width": 1024,
+      "height": 1024
+    },
+    "instruction": "have a bird stand on the zebras head.",
+    "requested_mask": {
+      "path": "data/phase5b-intake/magicbrush/6c254560879df7851233ea0fd2ae2a62764d0ef2/57357/edit_request_mask-db3179d4162d2b0e54b865d29f343a72137918d61196ee819600687c6daed59b.png",
+      "sha256": "db3179d4162d2b0e54b865d29f343a72137918d61196ee819600687c6daed59b",
+      "phash": "6727b2d088999db4",
+      "width": 1024,
+      "height": 1024
+    },
+    "automatic_region": null,
+    "human_reviewed_mask": null,
+    "verified_reference": null,
+    "status": "awaiting independent masks"
+  }
+]

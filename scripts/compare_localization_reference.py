@@ -1,5 +1,6 @@
 ﻿"""Compare release forward formulas and optional CAT-Net tiling on pinned local fixtures."""
 import hashlib
+import argparse
 import io
 import json
 import sys
@@ -19,6 +20,9 @@ from src.models.localization import load_trufor
 
 @torch.inference_mode()
 def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--output",type=Path,default=Path("results/phase3-reference.json"))
+    output=cli.parse_args().output
     torch.set_num_threads(4)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     path = Path("data/hybrid_probe/Casia-v2.0-70.img")
@@ -62,7 +66,7 @@ def main():
     comparison.update(file=path.name,sha256=hashlib.sha256(data).hexdigest(),
         mean_absolute_difference=float(np.abs(maps[0]-maps[1]).mean()),max_absolute_difference=float(np.abs(maps[0]-maps[1]).max()))
     report["catnet_context"]=comparison
-    Path("results/phase3-reference.json").write_text(json.dumps(report,indent=2))
+    output.write_text(json.dumps(report,indent=2))
 
 if __name__=="__main__":
     main()

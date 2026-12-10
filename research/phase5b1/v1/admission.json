@@ -1,0 +1,9 @@
+{
+  "historical_inputs": 623,
+  "including_fitted": 851,
+  "all_historical_unique": 1635,
+  "known_coco_family_overlap": [],
+  "control_rows": 170,
+  "control_unique": 153,
+  "collisions": []
+}

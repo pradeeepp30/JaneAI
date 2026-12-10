@@ -1,0 +1,457 @@
+{
+  "arms": {
+    "native": {
+      "TruFor": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 5,
+        "benign_flags": 1,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.9065743944636677,
+        "ap": 0.8842152515527129,
+        "paired_families": 17,
+        "edit_score_above_source": 14,
+        "mean_paired_delta": 0.40034398546113686
+      },
+      "FUSED OpenSDID": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 9,
+        "benign_flags": 2,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.8546712802768166,
+        "ap": 0.8382801137058102,
+        "paired_families": 17,
+        "edit_score_above_source": 15,
+        "mean_paired_delta": 0.44427825177148395
+      },
+      "FUSED So-Fake": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 14,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 1.0,
+        "ap": 1.0,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.770985953606963
+      },
+      "DetectiveSAM newer-editor release": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 1,
+        "benign_flags": 1,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.5882352941176471,
+        "ap": 0.600543927095755,
+        "paired_families": 17,
+        "edit_score_above_source": 10,
+        "mean_paired_delta": 0.032932167544084436
+      },
+      "fitted": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 17,
+        "benign_flags": 1,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 1.0,
+        "ap": 1.0,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.5906045637414964
+      },
+      "integrity": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 17,
+        "benign_flags": 1,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": null,
+        "ap": null,
+        "paired_families": 0,
+        "edit_score_above_source": 0,
+        "mean_paired_delta": null
+      },
+      "bytes_only_auc": 1.0,
+      "origin": {
+        "source": {
+          "Photographic": 17
+        },
+        "edit": {
+          "Photographic": 8,
+          "Uncertain": 7,
+          "AI-generated": 2
+        }
+      },
+      "generation_raw": {
+        "bfree": {
+          "source": {
+            "n": 17,
+            "mean": 0.023790556867537574
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.31678531178485664
+          }
+        },
+        "dda": {
+          "source": {
+            "n": 17,
+            "mean": 0.05842313348179705
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.36076419320925723
+          }
+        }
+      },
+      "status": {
+        "completed": 34
+      },
+      "catnet": {
+        "unsupported": 34
+      }
+    },
+    "500_jpeg": {
+      "TruFor": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 11,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.9031141868512111,
+        "ap": 0.9288095461470075,
+        "paired_families": 17,
+        "edit_score_above_source": 16,
+        "mean_paired_delta": 0.47676358152838316
+      },
+      "FUSED OpenSDID": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 12,
+        "benign_flags": 7,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.629757785467128,
+        "ap": 0.6181611064829058,
+        "paired_families": 17,
+        "edit_score_above_source": 11,
+        "mean_paired_delta": 0.23942088982199922
+      },
+      "FUSED So-Fake": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 0,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.9377162629757785,
+        "ap": 0.9584615384615385,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.362213984144653
+      },
+      "DetectiveSAM newer-editor release": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 0,
+        "benign_flags": 1,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.6366782006920415,
+        "ap": 0.566727167534556,
+        "paired_families": 17,
+        "edit_score_above_source": 11,
+        "mean_paired_delta": 0.06397413506227381
+      },
+      "fitted": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 3,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.8304498269896193,
+        "ap": 0.8471761720802642,
+        "paired_families": 17,
+        "edit_score_above_source": 16,
+        "mean_paired_delta": 0.1562405636083258
+      },
+      "integrity": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 3,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": null,
+        "ap": null,
+        "paired_families": 0,
+        "edit_score_above_source": 0,
+        "mean_paired_delta": null
+      },
+      "bytes_only_auc": 0.356401384083045,
+      "origin": {
+        "source": {
+          "Photographic": 16,
+          "Uncertain": 1
+        },
+        "edit": {
+          "Photographic": 10,
+          "Uncertain": 6,
+          "AI-generated": 1
+        }
+      },
+      "generation_raw": {
+        "bfree": {
+          "source": {
+            "n": 17,
+            "mean": 0.028121443610674406
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.35675533728280934
+          }
+        },
+        "dda": {
+          "source": {
+            "n": 17,
+            "mean": 0.09530368803492434
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.1695942805119172
+          }
+        }
+      },
+      "status": {
+        "completed": 34
+      },
+      "catnet": {
+        "available": 34
+      }
+    },
+    "1024_png": {
+      "TruFor": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 5,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.930795847750865,
+        "ap": 0.9219779790213228,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.41569678047124076
+      },
+      "FUSED OpenSDID": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 9,
+        "benign_flags": 2,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.8685121107266436,
+        "ap": 0.887110856271756,
+        "paired_families": 17,
+        "edit_score_above_source": 14,
+        "mean_paired_delta": 0.4830665213919708
+      },
+      "FUSED So-Fake": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 14,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 1.0,
+        "ap": 1.0,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.8272413832190282
+      },
+      "DetectiveSAM newer-editor release": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 1,
+        "benign_flags": 2,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 0.5916955017301038,
+        "ap": 0.590649965048071,
+        "paired_families": 17,
+        "edit_score_above_source": 10,
+        "mean_paired_delta": 0.03393058040562798
+      },
+      "fitted": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 17,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": 1.0,
+        "ap": 1.0,
+        "paired_families": 17,
+        "edit_score_above_source": 17,
+        "mean_paired_delta": 0.5923063287460482
+      },
+      "integrity": {
+        "n": 34,
+        "positive": 17,
+        "negative": 17,
+        "decided": 34,
+        "abstained": 0,
+        "positive_flags": 17,
+        "benign_flags": 0,
+        "positive_decided": 17,
+        "benign_decided": 17,
+        "auroc": null,
+        "ap": null,
+        "paired_families": 0,
+        "edit_score_above_source": 0,
+        "mean_paired_delta": null
+      },
+      "bytes_only_auc": 0.3806228373702422,
+      "origin": {
+        "source": {
+          "Photographic": 17
+        },
+        "edit": {
+          "Photographic": 8,
+          "Uncertain": 7,
+          "AI-generated": 2
+        }
+      },
+      "generation_raw": {
+        "bfree": {
+          "source": {
+            "n": 17,
+            "mean": 0.008749953743011412
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.31678531178485664
+          }
+        },
+        "dda": {
+          "source": {
+            "n": 17,
+            "mean": 0.06424621487591921
+          },
+          "edit": {
+            "n": 17,
+            "mean": 0.36076419320925723
+          }
+        }
+      },
+      "status": {
+        "completed": 34
+      },
+      "catnet": {
+        "unsupported": 34
+      }
+    }
+  },
+  "performance": {
+    "n": 102,
+    "seconds_total": 3008.722304299881,
+    "seconds_median": 21.909745900018606,
+    "seconds_p95": 71.91088836000414,
+    "peak_allocated_bytes": 2243891712,
+    "peak_reserved_bytes": 2361393152,
+    "largest_sampled_rss": 9644011520
+  },
+  "detector_status": {
+    "B-Free DINOv2-B/14 (CVPR 2025, research)": {
+      "completed": 102
+    },
+    "DDA DINOv2-L/14 (NeurIPS 2025)": {
+      "completed": 102
+    },
+    "GenD PE-L/14 (WACV 2026)": {
+      "completed": 28,
+      "not_applicable": 74
+    },
+    "GenD CLIP-L/14 (WACV 2026)": {
+      "completed": 28,
+      "not_applicable": 74
+    },
+    "TruFor": {
+      "completed": 102
+    },
+    "FUSED OpenSDID": {
+      "completed": 102
+    },
+    "FUSED So-Fake": {
+      "completed": 102
+    },
+    "DetectiveSAM newer-editor release": {
+      "completed": 102
+    },
+    "CAT-Net v2": {
+      "not_applicable": 68,
+      "completed": 34
+    }
+  }
+}

@@ -1,5 +1,6 @@
 ﻿"""Sequential development check on two pinned CASIA examples; no fitting."""
 import csv
+import argparse
 import hashlib
 import json
 import sys
@@ -45,7 +46,9 @@ def main():
         rows = list(csv.DictReader(file))
     samples = [next(r for r in rows if r["cohort"]=="CASIA v2" and r["label"]==label) for label in ("0","1")]
     results = []
-    output = Path("results/phase3-localization.json")
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--output",type=Path,default=Path("results/phase3-localization.json"))
+    output=cli.parse_args().output
     for device in (["cuda","cpu"] if torch.cuda.is_available() else ["cpu"]):
         for name in ("trufor","catnet"):
             start = time.perf_counter()

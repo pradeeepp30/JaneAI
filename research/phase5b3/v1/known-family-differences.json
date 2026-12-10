@@ -1,0 +1,446 @@
+{
+  "cand_a_dir15_px16 vs trufor": {
+    "n": 6,
+    "mean_diff": 0.2356941544945089,
+    "ci_low": 0.05878453798656016,
+    "ci_high": 0.4631765363601025
+  },
+  "cand_a_dir15_px16 vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.1674125308055621,
+    "ci_low": 0.024747039359621456,
+    "ci_high": 0.3413833088156614
+  },
+  "cand_a_dir15_px16 vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.014405638114898598,
+    "ci_low": -0.14258020623421025,
+    "ci_high": 0.10565217631183892
+  },
+  "cand_a_dir15_px16 vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": 0.0023186833305544516,
+    "ci_low": -0.17845379191706945,
+    "ci_high": 0.17511462041760373
+  },
+  "cand_a_dir15_px16 vs union": {
+    "n": 6,
+    "mean_diff": 0.10671148654631936,
+    "ci_low": 0.00476383467889793,
+    "ci_high": 0.3056447493642987
+  },
+  "cand_a_dir15_px16 vs intersection": {
+    "n": 6,
+    "mean_diff": 0.3234821424076333,
+    "ci_low": 0.13993438501228692,
+    "ci_high": 0.5255529897301897
+  },
+  "cand_a_dir15_px16 vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.0983249324260435,
+    "ci_low": -0.006822445329578738,
+    "ci_high": 0.2993305844561193
+  },
+  "cand_a_resp60 vs trufor": {
+    "n": 6,
+    "mean_diff": 0.18921146237414652,
+    "ci_low": 0.08194498078926589,
+    "ci_high": 0.2964779439590271
+  },
+  "cand_a_resp60 vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.1209298386851997,
+    "ci_low": -0.0023849125362461385,
+    "ci_high": 0.2877962516328028
+  },
+  "cand_a_resp60 vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.06088833023526097,
+    "ci_low": -0.3091692476735159,
+    "ci_high": 0.19785944881267178
+  },
+  "cand_a_resp60 vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.04416400878980794,
+    "ci_low": -0.14409309127765427,
+    "ci_high": 0.05625442958412514
+  },
+  "cand_a_resp60 vs union": {
+    "n": 6,
+    "mean_diff": 0.06022879442595699,
+    "ci_low": 0.0007833926259106413,
+    "ci_high": 0.1668069253401244
+  },
+  "cand_a_resp60 vs intersection": {
+    "n": 6,
+    "mean_diff": 0.27699945028727097,
+    "ci_low": 0.10963616790854817,
+    "ci_high": 0.49555380952626465
+  },
+  "cand_a_resp60 vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.05184224030568111,
+    "ci_low": -0.011341238125894104,
+    "ci_high": 0.1638040717847853
+  },
+  "cand_a_sym20 vs trufor": {
+    "n": 6,
+    "mean_diff": 0.1384395908313486,
+    "ci_low": 0.05045276125759932,
+    "ci_high": 0.24235014273238772
+  },
+  "cand_a_sym20 vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.0701579671424018,
+    "ci_low": -0.006546163360006048,
+    "ci_high": 0.15283727915176368
+  },
+  "cand_a_sym20 vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.1116602017780589,
+    "ci_low": -0.3237894754057579,
+    "ci_high": 0.07559248123981319
+  },
+  "cand_a_sym20 vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09493588033260586,
+    "ci_low": -0.22834545344832932,
+    "ci_high": 0.027983183337714886
+  },
+  "cand_a_sym20 vs union": {
+    "n": 6,
+    "mean_diff": 0.009456922883159065,
+    "ci_low": 0.003185131512481662,
+    "ci_high": 0.01754837454123326
+  },
+  "cand_a_sym20 vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22622757874447305,
+    "ci_low": 0.10590769911803226,
+    "ci_high": 0.35157043324231
+  },
+  "cand_a_sym20 vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.0010703687628831962,
+    "ci_low": 5.184006436574166e-06,
+    "ci_high": 0.00293499891981195
+  },
+  "cand_a_sym25_px16 vs trufor": {
+    "n": 6,
+    "mean_diff": 0.14002330085503165,
+    "ci_low": 0.05218665282652332,
+    "ci_high": 0.24346728644261015
+  },
+  "cand_a_sym25_px16 vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.07174167716608486,
+    "ci_low": -0.005217477486665543,
+    "ci_high": 0.15338580118125858
+  },
+  "cand_a_sym25_px16 vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.11007649175437584,
+    "ci_low": -0.32317733824144024,
+    "ci_high": 0.07782676866025803
+  },
+  "cand_a_sym25_px16 vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09335217030892279,
+    "ci_low": -0.2245971095731106,
+    "ci_high": 0.02858087530960285
+  },
+  "cand_a_sym25_px16 vs union": {
+    "n": 6,
+    "mean_diff": 0.011040632906842122,
+    "ci_low": 0.004711788177396703,
+    "ci_high": 0.018590827714416298
+  },
+  "cand_a_sym25_px16 vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22781128876815607,
+    "ci_low": 0.10777396437187477,
+    "ci_high": 0.35538843068643794
+  },
+  "cand_a_sym25_px16 vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.002654078786566254,
+    "ci_low": 5.184006436574166e-06,
+    "ci_high": 0.006752996363939855
+  },
+  "cand_b_rel_gate vs trufor": {
+    "n": 6,
+    "mean_diff": 0.13735572898010345,
+    "ci_low": 0.04948341975382132,
+    "ci_high": 0.24136428161084802
+  },
+  "cand_b_rel_gate vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.06907410529115664,
+    "ci_low": -0.006677965985484064,
+    "ci_high": 0.1521262453805964
+  },
+  "cand_b_rel_gate vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.11274406362930406,
+    "ci_low": -0.3238874761354634,
+    "ci_high": 0.07456323919069578
+  },
+  "cand_b_rel_gate vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09601974218385101,
+    "ci_low": -0.23140103754265381,
+    "ci_high": 0.027858541498193203
+  },
+  "cand_b_rel_gate vs union": {
+    "n": 6,
+    "mean_diff": 0.008373061031913908,
+    "ci_low": 0.001313461605878156,
+    "ci_high": 0.01699828519046315
+  },
+  "cand_b_rel_gate vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22514371689322787,
+    "ci_low": 0.10570745924365756,
+    "ci_high": 0.34848501209356625
+  },
+  "cand_b_rel_gate vs supported_components": {
+    "n": 6,
+    "mean_diff": -1.3493088361959948e-05,
+    "ci_low": -0.00014523822249524568,
+    "ci_high": 8.951116325786601e-05
+  },
+  "cand_b_rel_weighted vs trufor": {
+    "n": 6,
+    "mean_diff": 0.1384395908313486,
+    "ci_low": 0.05045276125759932,
+    "ci_high": 0.24235014273238772
+  },
+  "cand_b_rel_weighted vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.0701579671424018,
+    "ci_low": -0.006546163360006048,
+    "ci_high": 0.15283727915176368
+  },
+  "cand_b_rel_weighted vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.1116602017780589,
+    "ci_low": -0.3237894754057579,
+    "ci_high": 0.07559248123981319
+  },
+  "cand_b_rel_weighted vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09493588033260586,
+    "ci_low": -0.22834545344832932,
+    "ci_high": 0.027983183337714886
+  },
+  "cand_b_rel_weighted vs union": {
+    "n": 6,
+    "mean_diff": 0.009456922883159065,
+    "ci_low": 0.003185131512481662,
+    "ci_high": 0.01754837454123326
+  },
+  "cand_b_rel_weighted vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22622757874447305,
+    "ci_low": 0.10590769911803226,
+    "ci_high": 0.35157043324231
+  },
+  "cand_b_rel_weighted vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.0010703687628831962,
+    "ci_low": 5.184006436574166e-06,
+    "ci_high": 0.00293499891981195
+  },
+  "cand_c_high_only vs trufor": {
+    "n": 6,
+    "mean_diff": 0.1384395908313486,
+    "ci_low": 0.05045276125759932,
+    "ci_high": 0.24235014273238772
+  },
+  "cand_c_high_only vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.0701579671424018,
+    "ci_low": -0.006546163360006048,
+    "ci_high": 0.15283727915176368
+  },
+  "cand_c_high_only vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.1116602017780589,
+    "ci_low": -0.3237894754057579,
+    "ci_high": 0.07559248123981319
+  },
+  "cand_c_high_only vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09493588033260586,
+    "ci_low": -0.22834545344832932,
+    "ci_high": 0.027983183337714886
+  },
+  "cand_c_high_only vs union": {
+    "n": 6,
+    "mean_diff": 0.009456922883159065,
+    "ci_low": 0.003185131512481662,
+    "ci_high": 0.01754837454123326
+  },
+  "cand_c_high_only vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22622757874447305,
+    "ci_low": 0.10590769911803226,
+    "ci_high": 0.35157043324231
+  },
+  "cand_c_high_only vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.0010703687628831962,
+    "ci_low": 5.184006436574166e-06,
+    "ci_high": 0.00293499891981195
+  },
+  "cand_c_peak_compact vs trufor": {
+    "n": 6,
+    "mean_diff": 0.1384395908313486,
+    "ci_low": 0.05045276125759932,
+    "ci_high": 0.24235014273238772
+  },
+  "cand_c_peak_compact vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.0701579671424018,
+    "ci_low": -0.006546163360006048,
+    "ci_high": 0.15283727915176368
+  },
+  "cand_c_peak_compact vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.1116602017780589,
+    "ci_low": -0.3237894754057579,
+    "ci_high": 0.07559248123981319
+  },
+  "cand_c_peak_compact vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09493588033260586,
+    "ci_low": -0.22834545344832932,
+    "ci_high": 0.027983183337714886
+  },
+  "cand_c_peak_compact vs union": {
+    "n": 6,
+    "mean_diff": 0.009456922883159065,
+    "ci_low": 0.003185131512481662,
+    "ci_high": 0.01754837454123326
+  },
+  "cand_c_peak_compact vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22622757874447305,
+    "ci_low": 0.10590769911803226,
+    "ci_high": 0.35157043324231
+  },
+  "cand_c_peak_compact vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.0010703687628831962,
+    "ci_low": 5.184006436574166e-06,
+    "ci_high": 0.00293499891981195
+  },
+  "cand_d_open_fill vs trufor": {
+    "n": 6,
+    "mean_diff": 0.13621232568969985,
+    "ci_low": 0.04674775833679373,
+    "ci_high": 0.24114805081150958
+  },
+  "cand_d_open_fill vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.06793070200075307,
+    "ci_low": -0.009282376587641205,
+    "ci_high": 0.15310212553427296
+  },
+  "cand_d_open_fill vs fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.11388746691970764,
+    "ci_low": -0.32612889484865065,
+    "ci_high": 0.07735551725733106
+  },
+  "cand_d_open_fill vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": -0.09716314547425457,
+    "ci_low": -0.233299383965205,
+    "ci_high": 0.028340769627469526
+  },
+  "cand_d_open_fill vs union": {
+    "n": 6,
+    "mean_diff": 0.00722965774151033,
+    "ci_low": -0.00030747129962659564,
+    "ci_high": 0.01773350620846229
+  },
+  "cand_d_open_fill vs intersection": {
+    "n": 6,
+    "mean_diff": 0.22400031360282432,
+    "ci_low": 0.10360148859707267,
+    "ci_high": 0.3484030635839738
+  },
+  "cand_d_open_fill vs supported_components": {
+    "n": 6,
+    "mean_diff": -0.0011568963787655373,
+    "ci_low": -0.003014718388208292,
+    "ci_high": 0.001450595159654781
+  },
+  "cand_d_support_dilate vs trufor": {
+    "n": 6,
+    "mean_diff": 0.28796431676680995,
+    "ci_low": 0.11734706589161636,
+    "ci_high": 0.488250693912562
+  },
+  "cand_d_support_dilate vs sota_top": {
+    "n": 6,
+    "mean_diff": 0.21968269307786317,
+    "ci_low": 0.07070842656637688,
+    "ci_high": 0.38986914244758225
+  },
+  "cand_d_support_dilate vs fused_sofake": {
+    "n": 6,
+    "mean_diff": 0.03786452415740249,
+    "ci_low": -0.11254042696589775,
+    "ci_high": 0.21243396265225625
+  },
+  "cand_d_support_dilate vs fused_opensdi": {
+    "n": 6,
+    "mean_diff": 0.05458884560285554,
+    "ci_low": -0.08098801151755194,
+    "ci_high": 0.21104577676971786
+  },
+  "cand_d_support_dilate vs union": {
+    "n": 6,
+    "mean_diff": 0.15898164881862045,
+    "ci_low": 0.0208127752904097,
+    "ci_high": 0.34112611285435285
+  },
+  "cand_d_support_dilate vs intersection": {
+    "n": 6,
+    "mean_diff": 0.3757523046799344,
+    "ci_low": 0.1803933208327416,
+    "ci_high": 0.5803492208637993
+  },
+  "cand_d_support_dilate vs supported_components": {
+    "n": 6,
+    "mean_diff": 0.15059509469834456,
+    "ci_low": 0.010469190059735645,
+    "ci_high": 0.3335311854096017
+  },
+  "pair8 cand_c_high_only vs all8 trufor": {
+    "n": 6,
+    "mean_diff": -0.11622508427038564,
+    "ci_low": -0.25804175469181745,
+    "ci_high": -0.019758855213762357
+  },
+  "pair8 cand_c_high_only vs all8 fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.36632487687979315,
+    "ci_low": -0.5195474728449139,
+    "ci_high": -0.21591630627606803
+  },
+  "pair8 cand_c_peak_compact vs all8 trufor": {
+    "n": 6,
+    "mean_diff": -0.09375909041343082,
+    "ci_low": -0.23577701299760975,
+    "ci_high": -0.00821162237042834
+  },
+  "pair8 cand_c_peak_compact vs all8 fused_sofake": {
+    "n": 6,
+    "mean_diff": -0.34385888302283835,
+    "ci_low": -0.4979509368787431,
+    "ci_high": -0.19700779850396422
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.01,
+    "category": "any",
+    "best": "cand_a_dir15_px16",
+    "arm": "pair8",
+    "iou": 0.1608621408327848,
+    "benign_area": 0.0067448974609375,
+    "eligible": 6
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.01,
+    "category": "standalone",
+    "best": null,
+    "arm": null,
+    "iou": null,
+    "benign_area": null,
+    "eligible": 0
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.01,
+    "category": "candidate",
+    "best": "cand_a_dir15_px16",
+    "arm": "pair8",
+    "iou": 0.1608621408327848,
+    "benign_area": 0.0067448974609375,
+    "eligible": 2
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.02,
+    "category": "any",
+    "best": "trufor",
+    "arm": "all8",
+    "iou": 0.19207698859412659,
+    "benign_area": 0.016340931532118054,
+    "eligible": 11
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.02,
+    "category": "standalone",
+    "best": "trufor",
+    "arm": "all8",
+    "iou": 0.19207698859412659,
+    "benign_area": 0.016340931532118054,
+    "eligible": 2
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.02,
+    "category": "candidate",
+    "best": "cand_a_dir15_px16",
+    "arm": "pair8",
+    "iou": 0.1608621408327848,
+    "benign_area": 0.0067448974609375,
+    "eligible": 2
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.05,
+    "category": "any",
+    "best": "cand_c_high_only",
+    "arm": "pair8",
+    "iou": 0.2926198103800303,
+    "benign_area": 0.023068912760416668,
+    "eligible": 25
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.05,
+    "category": "standalone",
+    "best": "trufor",
+    "arm": "pair8",
+    "iou": 0.19207698859412659,
+    "benign_area": 0.016340931532118054,
+    "eligible": 3
+  },
+  {
+    "cohort": "paired_jpeg",
+    "ceiling": 0.05,
+    "category": "candidate",
+    "best": "cand_c_high_only",
+    "arm": "pair8",
+    "iou": 0.2926198103800303,
+    "benign_area": 0.023068912760416668,
+    "eligible": 13
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.01,
+    "category": "any",
+    "best": "reliability_rank",
+    "arm": "all8",
+    "iou": 0.018590265157034658,
+    "benign_area": 0.0025312296549479165,
+    "eligible": 3
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.01,
+    "category": "standalone",
+    "best": null,
+    "arm": null,
+    "iou": null,
+    "benign_area": null,
+    "eligible": 0
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.01,
+    "category": "candidate",
+    "best": null,
+    "arm": null,
+    "iou": null,
+    "benign_area": null,
+    "eligible": 0
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.02,
+    "category": "any",
+    "best": "cand_c_high_only",
+    "arm": "pair8",
+    "iou": 0.2225074127143701,
+    "benign_area": 0.015379275173611111,
+    "eligible": 6
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.02,
+    "category": "standalone",
+    "best": "trufor",
+    "arm": "all8",
+    "iou": 0.17615656744253871,
+    "benign_area": 0.01637948902271412,
+    "eligible": 2
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.02,
+    "category": "candidate",
+    "best": "cand_c_high_only",
+    "arm": "pair8",
+    "iou": 0.2225074127143701,
+    "benign_area": 0.015379275173611111,
+    "eligible": 1
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.05,
+    "category": "any",
+    "best": "cand_c_peak_compact",
+    "arm": "pair8",
+    "iou": 0.22736383260716167,
+    "benign_area": 0.02317660861545139,
+    "eligible": 9
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.05,
+    "category": "standalone",
+    "best": "fused_sofake",
+    "arm": "all8",
+    "iou": 0.17889952842731108,
+    "benign_area": 0.043034310800057866,
+    "eligible": 3
+  },
+  {
+    "cohort": "cross_format",
+    "ceiling": 0.05,
+    "category": "candidate",
+    "best": "cand_c_peak_compact",
+    "arm": "pair8",
+    "iou": 0.22736383260716167,
+    "benign_area": 0.02317660861545139,
+    "eligible": 2
+  }
+]

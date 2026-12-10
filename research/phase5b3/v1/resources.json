@@ -1,0 +1,36 @@
+{
+  "detectors": {
+    "trufor": {
+      "forwards": 72,
+      "median_s": 0.27704509999603033,
+      "peak_gpu_gib": 2.088067054748535
+    },
+    "sota_top": {
+      "forwards": 72,
+      "median_s": 0.5942047500284389,
+      "peak_gpu_gib": 0.4740753173828125
+    },
+    "fused_opensdi": {
+      "forwards": 72,
+      "median_s": 1.1860789000056684,
+      "peak_gpu_gib": 1.9081273078918457
+    },
+    "fused_sofake": {
+      "forwards": 72,
+      "median_s": 1.1831754500162788,
+      "peak_gpu_gib": 1.9081273078918457
+    },
+    "catnet": {
+      "forwards": 20,
+      "median_s": 0.705025100032799,
+      "peak_gpu_gib": 0.5680875778198242
+    }
+  },
+  "cached_map_bytes": 250249358,
+  "peak_evaluator_process_gib": 0.66986083984375,
+  "median_all_arms_per_input_s": 0.6473420499823987,
+  "pixels_range": [
+    40000,
+    1048576
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "paired": {
+    "gain": 0.15,
+    "loss": 0.05,
+    "alpha": 0.05,
+    "power": 0.8005623877752255,
+    "families": 168
+  },
+  "recall_per_editor": 97,
+  "four_editor_bonferroni_per_editor": 156,
+  "benign_zero_fp": 59,
+  "localization_paired": {
+    "sd_difference": 0.25,
+    "target_halfwidth": 0.05,
+    "families": 97
+  },
+  "selective": {
+    "coverage_assumed": 0.6,
+    "accepted_required": 59,
+    "expected_families": 99,
+    "families_for_95pct_chance": 112
+  },
+  "dependence": {
+    "variants": 3,
+    "assumed_icc": 0.5,
+    "design_effect": 2
+  }
+}

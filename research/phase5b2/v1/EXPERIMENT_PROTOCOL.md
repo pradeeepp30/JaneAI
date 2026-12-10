@@ -1,0 +1,9 @@
+﻿# Phase 5B.2 registration v1
+
+Development only. Primary prospective endpoint is a ten percentage-point increase in family-level partial-edit recall versus the frozen local margin, subject to a one-sided 95% benign false-positive upper limit of 5%. One prespecified candidate goes to independent validation after calibration. Use the prior 168-family paired design under gain/loss 0.15/0.05. Reserve at least 59 benign families for evaluation; that minimum meets the ceiling only with zero alarms. Keep family, all derivatives and donors together. No final-test access.
+
+Use the 17-family four-condition cache first. Leave one entire family out at a time, learning empirical ranks, scalers, exploratory weights and exploratory cutoffs from the other 16 only. The JPEG-specific trial uses a measured encoding interaction. Compare nuisance-only, rank, individual, logistic and missing-stream policies on identical arms. Evaluate routing as a simulation; do not infer integrity from origin.
+
+For new inference take four families at evenly spaced positions (indices 0, 5, 10 and 15) in the original intake order, both roles. At long side 500 test JPEG 50/75/85/95, 4:4:4 at 85, double JPEG 95 then 75 and PNG. At 384 add JPEG85. Keep fixed Lanczos, aspect ratio, RGB and stripped metadata. Q85 overlaps Stage 1 for parity and new logits/maps. Do not expand on a favorable observed rank. Collect real spatial summaries and native logits with one GPU model at a time. Unsupported CAT-Net formats abstain. Source-byte, cache and code digests gate resumption.
+
+For spatial ablations use the same archived common JPEGs, native map cutoff 0.5 and eight-connectivity. Compare old any-overlap support with at least four intersection pixels and a second policy adding 10% per-component support. No threshold search. All masks here are historical development references. No primary MagicBrush localization claims.

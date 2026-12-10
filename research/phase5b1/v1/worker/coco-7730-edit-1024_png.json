@@ -1,0 +1,424 @@
+{
+  "experiment": "f844bfcab0c684aca4c5a8a87c5cb0b6104aa29c20ba9bc43bede28421c72e51",
+  "sha256": "249a6ccbbb7afe8749f549dd94e6336a91f0127d3749139031d3a6af370e40f9",
+  "family": "coco:7730",
+  "role": "edit",
+  "arm": "1024_png",
+  "status": "completed",
+  "error": null,
+  "seconds": 24.90603460004786,
+  "assessment": {
+    "localization": {
+      "streams": {
+        "trufor": "available",
+        "catnet": "unsupported"
+      },
+      "status": "Maps available"
+    },
+    "origin": "Uncertain",
+    "integrity": "Suspected manipulation",
+    "facial_integrity": "Not applicable",
+    "provenance": "Unavailable",
+    "reasons": [
+      "Generation detectors disagree within the same region.",
+      "Local editing models found possible localized manipulation. Verify the source and editing history; the editing tool cannot be established."
+    ],
+    "credential_status": "not_present",
+    "metadata": "Insufficient information"
+  },
+  "performance": {
+    "forensics_seconds": 0.06813690002309158,
+    "classifier_inference_seconds": 5.846126299991738,
+    "peak_allocated_bytes": 2243891712,
+    "peak_reserved_bytes": 2353004544,
+    "total_seconds": 24.90700000000652,
+    "memory_before": {
+      "process_rss_bytes": 7551504384,
+      "system_available_bytes": 2786881536,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3397071668,
+      "gpu_total_bytes": 4294443008
+    },
+    "memory_after": {
+      "process_rss_bytes": 7356071936,
+      "system_available_bytes": 2953711616,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3397071668,
+      "gpu_total_bytes": 4294443008
+    },
+    "cache_hits": 2,
+    "cache_misses": 0,
+    "completed_detectors": 6,
+    "failed_detectors": 0
+  },
+  "detectors": [
+    {
+      "model_id": "checkpoints/bfree/BFREE_dino2reg4",
+      "name": "B-Free DINOv2-B/14 (CVPR 2025, research)",
+      "architecture": "bfree",
+      "checkpoint_revision": "sha256:7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+      "specialization": "generation",
+      "predicted_class": "real",
+      "raw_score": 0.03311317961733463,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "processor": "TransformProcessor",
+        "settings": "Compose(\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+        "input_sizes": [
+          [
+            1024,
+            1024
+          ]
+        ]
+      },
+      "inference_seconds": 4.365476100007072,
+      "load_seconds": 0.13369810004951432,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": null,
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": true,
+      "fallback": false,
+      "region_scores": [
+        0.03311317961733463
+      ],
+      "peak_allocated_bytes": 649248256,
+      "peak_reserved_bytes": 765460480,
+      "finished_at": 1796481870.5154147
+    },
+    {
+      "model_id": "Junwei-Xi/Dual-Data-Alignment",
+      "name": "DDA DINOv2-L/14 (NeurIPS 2025)",
+      "architecture": "dda",
+      "checkpoint_revision": "4390d9023899196b437480bb6a441915ef5d816c",
+      "specialization": "generation",
+      "predicted_class": "fake",
+      "raw_score": 0.8609951862841128,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "processor": "TransformProcessor",
+        "settings": "Compose(\n    CenterCrop(size=(336, 336))\n    ToTensor()\n    Normalize(mean=[0.48145466, 0.4578275, 0.40821073], std=[0.26862954, 0.26130258, 0.27577711])\n)",
+        "input_sizes": [
+          [
+            1024,
+            1024
+          ]
+        ]
+      },
+      "inference_seconds": 1.480650199984666,
+      "load_seconds": 0.5524852000526153,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": null,
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": true,
+      "fallback": false,
+      "region_scores": [
+        0.8609951862841128
+      ],
+      "peak_allocated_bytes": 1256014336,
+      "peak_reserved_bytes": 1264582656,
+      "finished_at": 1796481872.6517353
+    },
+    {
+      "model_id": "yermandy/GenD_PE_L",
+      "name": "GenD PE-L/14 (WACV 2026)",
+      "architecture": "gend_pe",
+      "checkpoint_revision": "4fd5a38cf071af2640d314110826ed5cd25cab88",
+      "specialization": "facial",
+      "predicted_class": null,
+      "raw_score": null,
+      "calibrated_probability": null,
+      "class_label_mapping": null,
+      "preprocessing": null,
+      "inference_seconds": null,
+      "load_seconds": null,
+      "device": null,
+      "status": "not_applicable",
+      "localization_map_ref": null,
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    },
+    {
+      "model_id": "yermandy/GenD_CLIP_L_14",
+      "name": "GenD CLIP-L/14 (WACV 2026)",
+      "architecture": "gend_clip",
+      "checkpoint_revision": "891ce014a0308386c4d7d25b3dcf436a22db5504",
+      "specialization": "facial",
+      "predicted_class": null,
+      "raw_score": null,
+      "calibrated_probability": null,
+      "class_label_mapping": null,
+      "preprocessing": null,
+      "inference_seconds": null,
+      "load_seconds": null,
+      "device": null,
+      "status": "not_applicable",
+      "localization_map_ref": null,
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    },
+    {
+      "model_id": "trufor",
+      "name": "TruFor",
+      "architecture": "TruFor",
+      "checkpoint_revision": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+      "specialization": "localization",
+      "predicted_class": null,
+      "raw_score": 0.5851723551750183,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "pristine",
+          "1": "manipulated"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "encoded_size": [
+          1024,
+          1024
+        ],
+        "exif_orientation": 1,
+        "display_size": [
+          1024,
+          1024
+        ],
+        "output_size": [
+          1024,
+          1024
+        ],
+        "axis_order": "xy",
+        "box_convention": "half-open, oriented display pixels",
+        "model_input_space": "oriented RGB",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "reconstruction": "full frame, Lanczos thumbnail up to 1024; display scales to original extent"
+      },
+      "inference_seconds": 6.136194600025192,
+      "load_seconds": 2.0099978428333998e-05,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": "/multistream_assessment/localizations/trufor/raw_map",
+      "reliability_map_ref": "/multistream_assessment/localizations/trufor/reliability",
+      "error": null,
+      "cache_hit": null,
+      "fallback": false,
+      "postprocess_seconds": 1.1309460999909788,
+      "finished_at": 1796481889.8404188
+    },
+    {
+      "model_id": "fused_opensdi",
+      "name": "FUSED OpenSDID",
+      "architecture": "FUSED OpenSDID",
+      "checkpoint_revision": "b7dfe0cb2d2f8fc8fd9e6ebea5f7185cfa8e1af7",
+      "specialization": "localization",
+      "predicted_class": null,
+      "raw_score": 0.21052275598049164,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "pristine",
+          "1": "manipulated"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "original_size": [
+          1024,
+          1024
+        ],
+        "analyzed_size": [
+          512,
+          512
+        ]
+      },
+      "inference_seconds": 2.3237408999702893,
+      "load_seconds": 1.4999997802078724e-05,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": "/local_edits/detectors/1/anomaly_map",
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    },
+    {
+      "model_id": "fused_sofake",
+      "name": "FUSED So-Fake",
+      "architecture": "FUSED So-Fake",
+      "checkpoint_revision": "b7dfe0cb2d2f8fc8fd9e6ebea5f7185cfa8e1af7",
+      "specialization": "localization",
+      "predicted_class": null,
+      "raw_score": 0.9999940395355225,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "pristine",
+          "1": "manipulated"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "original_size": [
+          1024,
+          1024
+        ],
+        "analyzed_size": [
+          512,
+          512
+        ]
+      },
+      "inference_seconds": 2.3552366999792866,
+      "load_seconds": 1.6000005416572094e-05,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": "/local_edits/detectors/2/anomaly_map",
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    },
+    {
+      "model_id": "sota_top",
+      "name": "DetectiveSAM newer-editor release",
+      "architecture": "DetectiveSAM newer-editor release",
+      "checkpoint_revision": "a90e147e985ef8f532d3b38d9319e494275201a9",
+      "specialization": "localization",
+      "predicted_class": null,
+      "raw_score": 0.7915552258491516,
+      "calibrated_probability": null,
+      "class_label_mapping": {
+        "id2label": {
+          "0": "pristine",
+          "1": "manipulated"
+        },
+        "fake_indices": [
+          1
+        ],
+        "real_indices": [
+          0
+        ],
+        "index_to_canonical": {
+          "0": "REAL",
+          "1": "FAKE"
+        }
+      },
+      "preprocessing": {
+        "original_size": [
+          1024,
+          1024
+        ],
+        "analyzed_size": [
+          512,
+          512
+        ]
+      },
+      "inference_seconds": 1.0432099000317976,
+      "load_seconds": 9.7999582067132e-06,
+      "device": "cuda",
+      "status": "completed",
+      "localization_map_ref": "/local_edits/detectors/3/anomaly_map",
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    },
+    {
+      "model_id": "catnet",
+      "name": "CAT-Net v2",
+      "architecture": "CAT-Net v2 RGB/DCT",
+      "checkpoint_revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+      "specialization": "localization",
+      "predicted_class": null,
+      "raw_score": null,
+      "calibrated_probability": null,
+      "class_label_mapping": null,
+      "preprocessing": null,
+      "inference_seconds": null,
+      "load_seconds": null,
+      "device": null,
+      "status": "not_applicable",
+      "localization_map_ref": null,
+      "reliability_map_ref": null,
+      "error": null,
+      "cache_hit": null,
+      "fallback": false
+    }
+  ],
+  "local": {
+    "status": "completed",
+    "score": 0.7409347705688001,
+    "review_required": true,
+    "review_threshold": 0.5,
+    "profile_id": "51298b2258ec8ac6"
+  },
+  "record_sha256": "550472eb7ba6dee84401c5719afe26a5d276e174848a6877592483187095a468"
+}

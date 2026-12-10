@@ -1,0 +1,24 @@
+[
+  {
+    "url": "https://raw.pixls.us/getfile.php/941/nice/Canon - PowerShot S2 IS - 10bit 10bit DNG, CHDK ver. 1.0.0-1504 (4:3).CR2",
+    "sha256": "445764716df165a1facd37c01d67ede44ca49671ed1a6112dd8ff7426324c757",
+    "path": "data/phase5b-controls/camera/445764716df165a1facd37c01d67ede44ca49671ed1a6112dd8ff7426324c757.CR2",
+    "bytes": 6611520,
+    "make": "Canon",
+    "model": "PowerShot S2 IS",
+    "catalog_date": "2017-01-19",
+    "license": "CC0-1.0",
+    "status": "development intake, family independence unverified"
+  },
+  {
+    "url": "https://raw.pixls.us/getfile.php/1117/nice/Nikon - D70s - 12bit 12bit compressed (Lossy (type 1)) (3:2).NEF",
+    "sha256": "6c46f9854033e7623ebbb5de8c951df6762ca44f05d45035ccc5cb7e9f4e5692",
+    "path": "data/phase5b-controls/camera/6c46f9854033e7623ebbb5de8c951df6762ca44f05d45035ccc5cb7e9f4e5692.NEF",
+    "bytes": 5193213,
+    "make": "Nikon",
+    "model": "D70s",
+    "catalog_date": "2017-02-19",
+    "license": "CC0-1.0",
+    "status": "development intake, family independence unverified"
+  }
+]
