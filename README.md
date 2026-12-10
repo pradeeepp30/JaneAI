@@ -845,3 +845,7 @@ The Forensic Inspector accepts oriented pixel coordinates, adjustable region rad
 Open Investigation Cases to create a case, save original still images, or attach a completed analysis before its temporary record expires. Evidence remains attached when a case is archived. Restore the case before editing annotations or submitting work. Deep and Forensic Investigation batches use the existing serialized worker. A retained original can be analyzed again with different settings without overwriting its earlier runs.
 
 Use Verify investigation to check the audit chain and asset digests. Export portable package preserves saved originals and artifacts in a bounded JSON file. The case PDF presents recorded findings and limitations. The portable package contains private evidence and must be handled accordingly. See PHASE_4_REPORT.md for retention, quota, backup and recovery details.
+
+## Scientific benchmarks
+
+Run the offline development benchmark with `python -m scripts.phase5_run` in the project environment after provisioning the local research fixtures. The Benchmarks workspace reads completed summaries. The [evaluation guide](research/BASELINE_EVALUATION.md) documents reproduction, measured outcomes and coverage. The [Phase 5A report](PHASE_5A_REPORT.md) records the scientific limitations.

@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import os
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -183,6 +184,18 @@ def benchmarks():
             masks = [entry["iou"] for entry in records if entry["iou"] is not None]
             row["pixel_f1"] = mean(2*iou/(1+iou) for iou in masks) if masks else None
             row["auprc"] = float(average_precision_score(labels, [entry["score"] for entry in records])) if len(set(labels)) == 2 else None
+    scientific = []
+    for path in sorted((PROJECT_ROOT / "results/phase5a").glob("*/summary.json")):
+        if not re.fullmatch(r"[0-9a-f]{64}", path.parent.name) or path.stat().st_size > 2_000_000:
+            continue
+        try:
+            summary = json.loads(path.read_text(encoding="utf8"))
+            if summary["id"] == path.parent.name and isinstance(summary["rows"], list):
+                scientific.append(summary)
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    if scientific:
+        reports["Scientific development experiments"] = scientific
     return {"reports": reports}
 
 

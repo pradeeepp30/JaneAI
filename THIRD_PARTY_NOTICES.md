@@ -140,3 +140,7 @@ coefficients without transcoding.
 ## Phase 3 research attribution
 
 The spatial adapters, coordinate records, connected-region summaries, alignment checks, evidence API and experiments are JANE AI integration work. The learned methods and trained weights retain the authorship and restrictions listed above. The release references for the numerical checks are the [TruFor inference script](https://github.com/grip-unina/TruFor/blob/ae54475df6f41a491d7615100feb19263dec13f7/test_docker/src/trufor_test.py) and the [CAT-Net inference script](https://github.com/mjkwon2021/CAT-Net/blob/5eb85900b0e72423c95a8d41bc835b86c8671f8a/tools/infer.py). Research integration does not grant commercial deployment or dataset redistribution rights.
+
+## Phase 5A research data
+
+CompEval lists CC BY-NC-SA 4.0. The GPT-Image-Edit publisher specifies component-based usage rights and noncommercial research. See research/DATASET_REGISTRY.md for the source links, selected release and dataset-specific restrictions. CASIA, IMD and AutoSplice viewer samples have unresolved upstream rights and family relationships. This evaluation reused local research media and exports aggregate measurements separately from source images.

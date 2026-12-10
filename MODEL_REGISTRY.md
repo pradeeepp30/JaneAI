@@ -57,3 +57,7 @@ The localization_registry member of GET /models lists official architecture revi
 | CAT-Net v2 | 5eb85900b0e72423c95a8d41bc835b86c8671f8a | 9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71 |
 
 Hardware observations and cold-load boundaries are recorded in PHASE_3_REPORT.md. No model weights are included in source control.
+
+## Phase 5A evaluation inventory
+
+Eight installed classifiers executed in the development study. B-Free, DDA and Community Forensics received whole images for origin evaluation. The five face classifiers received detected face inputs. Deep Scan additionally ran its frozen editing stack. CAT-Net evaluation requires original compatible JPEG coefficients. The three personal checkpoint slots still have no supplied trained weights. The experiment records identify checkpoint revisions and score semantics; the checkpoint manifest is included in the configuration hash. See research/BASELINE_EVALUATION.md for task-specific measurements.

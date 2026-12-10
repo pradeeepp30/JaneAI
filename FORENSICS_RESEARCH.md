@@ -31,3 +31,11 @@ For a labeled cohort, run scripts/evaluate_localization.py MANIFEST OUTPUT --thr
 For future evaluation, stratify authentic, synthetic, localized generative and traditional edits, and benign crops, rotations and recompression. Preserve source family and dataset partitions. Report intervals by resampling families when enough independent families exist. Verify annotation alignment, releases, storage requirements and reuse permissions before acquisition. COVERAGE pairs can stress false alarms on naturally similar objects and distinguish source and destination masks. NIST access depends on the current program and data agreements. Neither was acquired. [COVERAGE](https://github.com/wenbihan/coverage) and [NIST OpenMFC](https://mfc.nist.gov/).
 
 Candidate research questions include whether spatial disagreement predicts unreliable localization on unseen editors, and whether memory-aware tile selection can preserve small-edit sensitivity on consumer GPUs. The current development checks cannot resolve either question.
+
+## Frozen development evaluation
+
+See research/EXPERIMENT_PROTOCOL.md for the protocol, research/DATASET_REGISTRY.md for provenance and research/BASELINE_EVALUATION.md for measured results. The baseline keeps signed credential fixture checks separate from binary classification, evaluates uncertainty through decision coverage, and measures spatial overlap only on aligned masks or explicitly labeled controls. Six shared digests appeared across historical partition labels. The leakage report retains the associations for exclusion during future cohort selection.
+
+## Phase 5B.3 development comparison
+
+See [the matched region-fusion study](PHASE_5B_STAGE3_REPORT.md) for the measured trade-off between localization and benign highlighted area, including the single-stream PNG failure and family uncertainty. The optional research viewer reads archived maps outside the production worker.

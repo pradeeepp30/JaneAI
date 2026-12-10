@@ -1,5 +1,6 @@
 
 'use client';
+import { ScientificBenchmark, type ScientificRun } from './scientific-benchmark';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { CaseVault, type CaseMetadata, type CaseAnnotation } from './case-vault';
 import { RasterLens } from './raster-lens';
@@ -250,7 +251,7 @@ export function BenchmarkView({models}:{models:Model[]}){
  useEffect(()=>{api<{reports:Record<string,unknown>}>('/benchmarks').then(value=>setReports(value.reports)).catch(exc=>setError(textError(exc)));},[]);
  const probe=reports?.['Hybrid probe'] as {metrics?:BenchmarkRow[];limitations?:string[]}|undefined;
  const ablation=reports?.['Multi-stream development'] as {profiles?:Record<string,{status?:string;test?:{coverage:number;macro_auroc:number;accepted_error:number|null}}>;limitations?:string[]}|undefined;
- const combined=reports?.['Combined detector evaluation'] as {test?:Record<string,{accuracy:number;precision:number;recall:number;f1:number;roc_auc:number}>}|undefined;
+ const combined=reports?.['Combined detector evaluation'] as {test?:Record<string,Record<string,{n:number;accuracy:number;precision:number;recall:number;f1:number;roc_auc:number}>>}|undefined;
  const stress=reports?.['Robustness benchmark'] as Record<string,string>[]|undefined;
  async function run(){
   if(!file||!model)return;
@@ -260,13 +261,16 @@ export function BenchmarkView({models}:{models:Model[]}){
   catch(exc){setError(textError(exc));}finally{setBusy(false);}
  }
  const number=(n:number|null)=>Number.isFinite(n)?n!.toFixed(3):'—';
- return <div className="tool-surface"><h2>Held-out manipulation probe</h2>
+ const scientific=reports?.['Scientific development experiments'] as ScientificRun[]|undefined;
+ return <div className="tool-surface"><h2>Scientific development experiments</h2>
+  {scientific?.length?scientific.map(s=><ScientificBenchmark key={s.id} run={s}/>):<p className="footnote">{reports?'No completed scientific experiment summary is installed.':'Reading research summaries…'}</p>}
+  <h2>Development manipulation probe</h2>
   {probe?.metrics?<><p className="footnote">{probe.limitations?.join(' ')}</p><Table columns={['Cohort','Detector','TP / FN / FP / TN','Accuracy','Precision','Recall','F1','AUROC','AUPRC','FPR','FNR','Mask IoU','Pixel F1','Median s']} rows={probe.metrics.map(m=>{
    const tp=m.positives-m.missed,tn=m.negatives-m.false_alarms;
    return [m.cohort,m.model,`${tp} / ${m.missed} / ${m.false_alarms} / ${tn}`,m.positives&&m.negatives?number((tp+tn)/(m.positives+m.negatives)):'—',number(m.precision),number(m.recall),number(m.f1),number(m.auroc),number(m.auprc??null),m.negatives?number(m.false_alarms/m.negatives):'?',m.positives?number(m.missed/m.positives):'?',number(m.mask_iou),number(m.pixel_f1??null),number(m.median_seconds)];
   })}/></>:<p className="footnote">{reports?'No held-out manipulation report is installed.':'Loading saved reports…'}</p>}
   {ablation?.profiles&&<details><summary>Multi-stream ablation results</summary><p className="footnote">{ablation.limitations?.join(' ')}</p><Table columns={['Profile','Macro AUROC','Coverage','Accepted error']} rows={Object.entries(ablation.profiles).map(([name,row])=>[name,number(row.test?.macro_auroc??null),number(row.test?.coverage??null),number(row.test?.accepted_error??null)])}/></details>}
-  {combined?.test&&<details><summary>Combined detector cross-dataset results</summary><Table columns={['Test domain','Accuracy','Precision','Recall','F1','AUROC']} rows={Object.entries(combined.test).map(([name,row])=>[name,number(row.accuracy),number(row.precision),number(row.recall),number(row.f1),number(row.roc_auc)])}/></details>}
+  {combined?.test&&<details><summary>Archived cross-dataset results</summary><Table columns={['Consumed partition','Model','N','Accuracy','Precision','Recall','F1','AUROC']} rows={Object.entries(combined.test).flatMap(([domain,models])=>Object.entries(models).map(([name,row])=>[domain,name,row.n,number(row.accuracy),number(row.precision),number(row.recall),number(row.f1),number(row.roc_auc)]))}/></details>}
   {stress&&<details><summary>Saved robustness benchmark</summary><Table columns={['Transformation','Accuracy','AUROC','Decision flips','Mean absolute shift']} rows={stress.map(item=>[item.variant,number(+item.accuracy),number(+item.roc_auc),item.decision_flips_vs_original,number(+item.mean_absolute_score_shift)])}/></details>}
   <h2>Detector stability run</h2><p>Compare one whole-image model across derived copies of the same upload. The evidence file is preserved.</p>
   <div className="tool-controls"><label>Image<input type="file" accept={IMAGE_TYPES} disabled={busy} onChange={event=>setFile(event.target.files?.[0]??null)}/></label>
