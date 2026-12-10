@@ -83,6 +83,7 @@ models:
 
   - name: "Deepfake-ViT (ashish-001)"
     source: "ashish-001/deepfake-detection-using-ViT"
+    revision: "4f66d78111f2167d83d33b8f54b1b6635028f44d"
     architecture: "vit"
     enabled: false
     weight: 1.0
@@ -101,6 +102,7 @@ models:
 
   - name: "Deep-Fake-Detector-v1 (SigLIP)"
     source: "prithivMLmods/Deep-Fake-Detector-Model"
+    revision: "c5cb24c6a159dd2b57ca15c6a1065bd0ce8fa380"
     architecture: "siglip"
     enabled: false
     weight: 0.9

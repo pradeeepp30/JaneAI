@@ -1,0 +1,11 @@
+# Error analysis
+
+The full 48-image development probe contained 30 edits. At the frozen strict >0.82347548 cutoff TruFor flagged five edits, missed 25 and flagged none of the 18 controls. It missed all six GPT-Image-1 edits there. CAT-Net ran on all 30 eligible JPEGs and had 18 unsupported inputs. Thresholding a CAT-Net raster to label an entire image would require an independently validated decision rule.
+
+The historical fitted editing stack can be replayed independently from the per-branch GPU scores. On 20 previously examined GPT-Image-1 edited outputs it flagged 11 and missed nine. In the 120-image CocoGlide subset it flagged 22/60 edits and 0/60 controls. It also flagged 5/45 unedited face controls and 0/17 viral controls. These are different negative populations. The specialist union had already been selected with knowledge of this development study. Its local normalized review margin is unsuitable for interpretation as a calibrated editing probability.
+
+Two GPT-Image-1 positives were flagged in the fresh 28-image worker experiment. They overlap the historical development material. The other eight edited inputs were missed. The B-Free and DDA generation scores on edited inputs are exported as deliberately cross-task diagnostics. A generation score on a source photograph cannot describe where an edit occurred. The task mismatch, mask extent, compression and resolution are hypotheses to investigate. The comparison does not establish which one caused a particular false negative.
+
+For six AutoSplice positives, requiring simultaneous TruFor and CAT-Net spatial support gave lower mean IoU than either individual map. In the face task the production assessment abstained on four of four frames while both GenD branches individually classified three correctly. Use the known labels only for retrospective error tables. An investigator would lack those labels at inference.
+
+Inspect the per-sample observations, paired correctness counts, transform records, precision/recall curves and source-family comparisons in the experiment directory. Failed executions have a status field. A score-only specialist lacks a standalone threshold. An unsupported JPEG branch and an inconclusive policy answer different operational questions.

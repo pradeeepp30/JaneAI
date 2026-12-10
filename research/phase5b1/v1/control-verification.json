@@ -1,0 +1,76 @@
+{
+  "derivations_reencoded": 136,
+  "arms": {
+    "1024_jpeg": {
+      "cases": 34,
+      "jpeg_table_sets": 1,
+      "sampling": [
+        2
+      ],
+      "same_rgb_as_publisher": {},
+      "shortcut_auc": {
+        "bytes": 0.34602076124567477,
+        "width": 0.5,
+        "exif_present": 0.5,
+        "alpha": 0.5
+      }
+    },
+    "1024_png": {
+      "cases": 34,
+      "jpeg_table_sets": 0,
+      "sampling": [],
+      "same_rgb_as_publisher": {
+        "edit": 17
+      },
+      "shortcut_auc": {
+        "bytes": 0.3806228373702422,
+        "width": 0.5,
+        "exif_present": 0.5,
+        "alpha": 0.5
+      }
+    },
+    "500_jpeg": {
+      "cases": 34,
+      "jpeg_table_sets": 1,
+      "sampling": [
+        2
+      ],
+      "same_rgb_as_publisher": {},
+      "shortcut_auc": {
+        "bytes": 0.356401384083045,
+        "width": 0.5,
+        "exif_present": 0.5,
+        "alpha": 0.5
+      }
+    },
+    "500_png": {
+      "cases": 34,
+      "jpeg_table_sets": 0,
+      "sampling": [],
+      "same_rgb_as_publisher": {
+        "source": 17
+      },
+      "shortcut_auc": {
+        "bytes": 0.39792387543252594,
+        "width": 0.5,
+        "exif_present": 0.5,
+        "alpha": 0.5
+      }
+    },
+    "native": {
+      "cases": 34,
+      "jpeg_table_sets": 0,
+      "sampling": [],
+      "same_rgb_as_publisher": {
+        "source": 17,
+        "edit": 17
+      },
+      "shortcut_auc": {
+        "bytes": 1.0,
+        "width": 1.0,
+        "exif_present": 1.0,
+        "alpha": 0.5
+      }
+    }
+  }
+}

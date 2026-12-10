@@ -86,7 +86,7 @@ def load_dda(source: str, revision: str | None = None):
     config = PretrainedConfig.from_json_file(str(PROJECT_ROOT / "config/model_configs/dda.json"))
     if source != config.checkpoint_source or revision != config.checkpoint_revision:
         raise ValueError("DDA adapter metadata does not match the selected checkpoint")
-    weights = hf_hub_download(source, "DDA_ckpt.pth", revision=revision)
+    weights = hf_hub_download(source, "DDA_ckpt.pth", revision=revision, local_files_only=True)
     state = torch.load(weights, map_location="cpu", weights_only=True)["model"]
     with init_empty_weights():
         model = DDA(config)

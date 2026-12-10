@@ -1,0 +1,1802 @@
+{
+  "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457": {
+    "input": "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 1.8238902000011876,
+    "peak_gpu_bytes": 509034496,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457.npz",
+    "sha256": "996a0edb927aac3cbadbe948e213f62b1e86723bec4f616a5b886de15884496a",
+    "digest": "335cded55ecb57a5c50bd27a6154a25936888dbe2c496a232910e8c5b5688070"
+  },
+  "5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01": {
+    "input": "5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19096509995870292,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01.npz",
+    "sha256": "79ad27662f40588d65f81d2a560b1d460527725a0864d0f205fd142e00ba25c3",
+    "digest": "fb31d9eafb916a0d78dbe51ebf217eeb732080d871c3b9c3ff5ba17de63df4d2"
+  },
+  "9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353": {
+    "input": "9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.2752619000384584,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353.npz",
+    "sha256": "600f56a77613d0bdd1c7c564208a706052088d076cb6dff6ae991a92854e12a2",
+    "digest": "7bc243841b3bdc09f4a9d8276a7cfdf7220aa86a090457fb2394f12599ed60fa"
+  },
+  "fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf": {
+    "input": "fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20003959990572184,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf.npz",
+    "sha256": "38edc1a5e3ea6178c98c2665ed167661ebdd1cffb1e72bfac63f3e0f1c9199ec",
+    "digest": "b6e1e5b5784e3f499b485ef4e9d20ee969a626108005d984df02729e9ec0ebf9"
+  },
+  "61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2": {
+    "input": "61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19491130008827895,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2.npz",
+    "sha256": "5b49d15fd875ae0340a829d7e1db5c3281d24fee917ff133ca9a9ba7f13bb0d5",
+    "digest": "73851b0aee84d73f73144ed53a67f00816e37750632a1a256031efbbda830cef"
+  },
+  "77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712": {
+    "input": "77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1970191999571398,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712.npz",
+    "sha256": "430ba93c67a967274d1ee8f356c447d913e4c1f2ab9d34267de6c9a739f8bff5",
+    "digest": "fc525309c4531bd58cefb86d6695dce4d2cf247afa0ba11a9b169b03d9a6f4b6"
+  },
+  "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793": {
+    "input": "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19028320000506938,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793.npz",
+    "sha256": "671000e19719dac3acf3872ee20fadf99537750ba0f927aa52444068f7e3ba74",
+    "digest": "4af2c8aa190026049a65b69b16487504c76995eed5758b72202b75e916bbf3fd"
+  },
+  "6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a": {
+    "input": "6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19097260001581162,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a.npz",
+    "sha256": "a14efa0023e3313f5ceea93285ec9026659682c6c87e1d7266833ec023cf3c2f",
+    "digest": "49fc851caaaf4ac00782809d7e147767d70cc9de48b55faf4adc1253735e6afe"
+  },
+  "bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e": {
+    "input": "bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1981925000436604,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e.npz",
+    "sha256": "d6ed545f9ba310284675dfd9e0a5c2b69449a38c4355aa15e0b00a2cadb90278",
+    "digest": "e8652fa48b3d7921946572f499434afc416389eea01de4a94bd9e09aa2f8d533"
+  },
+  "e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258": {
+    "input": "e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1976653999881819,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258.npz",
+    "sha256": "b3ea86c6120729542d1bdaff7eec1eabdf9b4ddf3079415df8a53c2f148044d1",
+    "digest": "79b5f4da29dc4c47278daf3da6d861281e318f9a2445f02eb1b691aa1c198972"
+  },
+  "c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a": {
+    "input": "c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1891278000548482,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a.npz",
+    "sha256": "b8ac227d3e005231e8e92dd8ddc13cf2c47c4ea800a507a44b62e9177e70bebe",
+    "digest": "58fd7f2fc78d1f4d3cfa732c73e1e94f36284ce280c9840966a8f01453cb19dd"
+  },
+  "4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c": {
+    "input": "4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      384,
+      256
+    ],
+    "size": [
+      384,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1922212999779731,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c.npz",
+    "sha256": "4d7c015b711d733fc368efd622167d00185ab912dc0481292b4bb527fd141605",
+    "digest": "7ed34d107f0791b7bcfb1ed5a4a9aa02c2099a6afb3b617a4bdac7ef631e9ce2"
+  },
+  "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8": {
+    "input": "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      768
+    ],
+    "size": [
+      1024,
+      768
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19559759995900095,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8.npz",
+    "sha256": "682282806dfbb46bcf7b8562d8f2bce9df71bf0d924a08d647eba2bf33424f86",
+    "digest": "4e79518d7eaa2beacd629fa181440d5045c322bfd0f332ae001f3cea9943a1c3"
+  },
+  "73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895": {
+    "input": "73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      672,
+      1024
+    ],
+    "size": [
+      672,
+      1024
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1992848999798298,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895.npz",
+    "sha256": "ee4263cd2bc110a69607b08563e92e07c82aeeed24045407861ba65379c2f838",
+    "digest": "dcbc3222d97e2223efeb019a68135f1ed6c299a05b579565f5eb56369d399763"
+  },
+  "bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165": {
+    "input": "bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      680
+    ],
+    "size": [
+      1024,
+      680
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20125519996508956,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165.npz",
+    "sha256": "45f9eace50ddae5c0225b3ebf5557bfe50dc8fcf183b1bb3eaef8d790f09f52e",
+    "digest": "511624d7618edc926950256b61d19476db74158a592816912824544a6f985e43"
+  },
+  "30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b": {
+    "input": "30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      768
+    ],
+    "size": [
+      1024,
+      768
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.2833988000638783,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b.npz",
+    "sha256": "c2fea6a304d6cacbba7a29034d77aa666de6e7b99aaaeba1bd94430c2e355163",
+    "digest": "ff975139f95b1b6ce9a27193574d5119f88e058209c9ff115770ad9b787d80de"
+  },
+  "41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f": {
+    "input": "41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      768,
+      1024
+    ],
+    "size": [
+      768,
+      1024
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20909220003522933,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f.npz",
+    "sha256": "c68198a7882d55c9aac46eb07c7405b0a1208d28ed381aaf6c933cab92beaa07",
+    "digest": "665b29539b3b78339e39f24c4722078726002d31b24b936618ecf9cfe7a69758"
+  },
+  "543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a": {
+    "input": "543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      768
+    ],
+    "size": [
+      1024,
+      768
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.1999779000179842,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a.npz",
+    "sha256": "40fd5c8ce4e4fbd460ead07e4441ba7167e9b7693971842bd1b4de001db72482",
+    "digest": "de2d6a746383e82128285e2e883f3a8984cbd73919eb9838599eef356ccb49e7"
+  },
+  "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03": {
+    "input": "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.19594779994804412,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03.npz",
+    "sha256": "a53003ce06a4b983797da10ed6c861f12cdfdb40acfcbd0439317c97321f755b",
+    "digest": "07de55851ffd0e66bc47ffe74d0714f33e5609f65eeaf7ce5b2bee604d4a8e6f"
+  },
+  "aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5": {
+    "input": "aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      374,
+      256
+    ],
+    "size": [
+      374,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20952609996311367,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5.npz",
+    "sha256": "1b2f6c40a74c81108d144daf187eb545bb3eb0b8661cb4b800b127d0807f5dc9",
+    "digest": "93c87f90e90a0eaebdad9d54005541fd1344484445271d9b087d0824979e8555"
+  },
+  "919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6": {
+    "input": "919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      383,
+      256
+    ],
+    "size": [
+      383,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20091220003087074,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6.npz",
+    "sha256": "bd67492614caa0e97ec11dc156da29cb85c1385f66f1355072cdbf8a717bfba4",
+    "digest": "2e2eefce5b4669422eb10201eebb2f81007a1e921e1e8ea25e81e45f0ca9274a"
+  },
+  "f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f": {
+    "input": "f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      341
+    ],
+    "size": [
+      256,
+      341
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.32228109997231513,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f.npz",
+    "sha256": "13b784edcf9d8e498612648a82ba114c957fbeb4e1681f0810be400b1a65937a",
+    "digest": "bcfd6e6a8e3f9039d3c45992afefe296ca9c62f492e9f1626f6e4cada2e890ff"
+  },
+  "a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb": {
+    "input": "a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      295,
+      256
+    ],
+    "size": [
+      295,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.20288110000547022,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb.npz",
+    "sha256": "a007ab0e8ea3df778aa92eaeb99af2ad958c719d20f509cc9cbfd9efb842a2df",
+    "digest": "b1ba32510822da4e385a8094b72762bdd8d5293773ec7c538ff6f509ce6a4e02"
+  },
+  "fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba": {
+    "input": "fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.40060860000085086,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba.npz",
+    "sha256": "67143a5b839022e2f74de48fc1b335268dc29367199055ddecec4013b37eecdf",
+    "digest": "a8fd7355e46c45c4d7e18cc6ad11020d1c61c83ea7e5f8a8ec9fbd215339ff00"
+  },
+  "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e": {
+    "input": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6699421999510378,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e.npz",
+    "sha256": "d159676e339931ef1ce7dcf4650298fa0c06656299aae7b4fd01e4161ddfdc26",
+    "digest": "176b0888fc9bde5bf75528b99999b1d4ad764f4b6ee4e7f72faefb3f002ddfd2"
+  },
+  "ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07": {
+    "input": "ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.7041224000276998,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07.npz",
+    "sha256": "4d9b7b815e995a244ea7c48a311a0f97f39d4eb110f2464d1751d1e512154ef0",
+    "digest": "d136016414c3a0a3d6a00824e7826e2c546131da1622d49de40a34c713eb0c65"
+  },
+  "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7": {
+    "input": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.5543029000982642,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7.npz",
+    "sha256": "db00acefb16e3868790d229c8d9ba68f4cae074fdcfbb1eb723dfb15e533bba7",
+    "digest": "fa83b155f71e3e019825315f10a57b1ffd9e955111ad7c7a1659ce031eaaca3d"
+  },
+  "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e": {
+    "input": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.656396699952893,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e.npz",
+    "sha256": "821eae8c8de45c3c6af50b55a2f52d2f4c64f0fbe7682b1fa317405e2f6679e9",
+    "digest": "b6a2a748e4f71b75ed42aa424e486de827c95ac87298c48d417abac6e32e1cbb"
+  },
+  "7cc16f6cea439a4bda8e7d5702fb7ee7057c2cd253879977e1563ab945d92629": {
+    "input": "7cc16f6cea439a4bda8e7d5702fb7ee7057c2cd253879977e1563ab945d92629",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.5226089999778196,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-7cc16f6cea439a4bda8e7d5702fb7ee7057c2cd253879977e1563ab945d92629.npz",
+    "sha256": "a6b3c978d05f349fed231af8f7bb072dcd47d6651d2e49b53d7adbb9b488a876",
+    "digest": "b59b42543e4c955c5bdf5775c8f7f9b5ab32b4574b91f16729cc782668433775"
+  },
+  "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420": {
+    "input": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.7079880000092089,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420.npz",
+    "sha256": "a73872426007654f6163d8b91023a5ddf205a5bc912302ca217029cf582f281c",
+    "digest": "d3ddf09ceb7642baaa1b61f035d849f62a93b5d9ecc973134302c4a2011b3e68"
+  },
+  "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961": {
+    "input": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.5531105999834836,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961.npz",
+    "sha256": "6769ec1bdc1248aee58ba4787e8aeca32bca08e76afb23d82c70cda071ec6057",
+    "digest": "bff0809fd676bf6445e54dac91325893766231b17951a52ccdf0953a619bb5c3"
+  },
+  "f108a8a17e0754c27c6dcbf72bb836ccdd8f4f7c1c1f25a41b2c3797690d45f3": {
+    "input": "f108a8a17e0754c27c6dcbf72bb836ccdd8f4f7c1c1f25a41b2c3797690d45f3",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6524981000693515,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-f108a8a17e0754c27c6dcbf72bb836ccdd8f4f7c1c1f25a41b2c3797690d45f3.npz",
+    "sha256": "b3ecd29626aa48c990e7f6f7ffe88be36cfa1668f7c0eca47b9715d315fb6517",
+    "digest": "20d0bd13e25492b94616e8f9cb876e8e5f0fe45a4a9f63a94895efbe71646d0b"
+  },
+  "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d": {
+    "input": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.526378299924545,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d.npz",
+    "sha256": "0d6953f6d8d771c35442dc28f3a4099ce6374f2530cb0cd1986b064575975b7e",
+    "digest": "393bc78f2cf35ae8f8d02ab0c85a0a9b961bf03095f9db405c00ab3b0431cc00"
+  },
+  "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010": {
+    "input": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6849136999808252,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010.npz",
+    "sha256": "4b2a6782bd95f4f75531e5df213d2210b8ddd57d1af6858370935b12ea05067f",
+    "digest": "7f1ceeadb943aa484f48bb343958e2b2474fb03f594c472e952bc0585e6b10e9"
+  },
+  "64301221380f2fcd4e6f092add40951cc1eca2ddaf56fd3bb3b9bdab6e17008e": {
+    "input": "64301221380f2fcd4e6f092add40951cc1eca2ddaf56fd3bb3b9bdab6e17008e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6470421999692917,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-64301221380f2fcd4e6f092add40951cc1eca2ddaf56fd3bb3b9bdab6e17008e.npz",
+    "sha256": "a148e4d6ebc11695ef90d5108afe66b8bb82d121e6c6adea98094091365dde42",
+    "digest": "85f75d0a19bc019536ce95f0520d02afc1814f6b3c462903ca730ce0ae2f145c"
+  },
+  "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6": {
+    "input": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.7166001000441611,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6.npz",
+    "sha256": "ddd84bdae5b0b65538a86cef3ab6dbaa53c524b0a0298c01bdc9fe397b081ef6",
+    "digest": "2d9ce10153a1a2d5889e722dd809cd85c67dec5b4771f701ceeca0434aaa327e"
+  },
+  "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202": {
+    "input": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.7032833000412211,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202.npz",
+    "sha256": "b5c8ada3f6c9b99d2925ab8bf28baf078808a5553d40e3637cceb70cc3ba4df4",
+    "digest": "c249570c50f7abdd04c14b1d000be57bd93ef098f1e2693e02f91bd095b941c3"
+  },
+  "fa60bdd1a56fabbde88567073ed5bf5761aab39685e42bcb049713d3f6afcf1a": {
+    "input": "fa60bdd1a56fabbde88567073ed5bf5761aab39685e42bcb049713d3f6afcf1a",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.582261300063692,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-fa60bdd1a56fabbde88567073ed5bf5761aab39685e42bcb049713d3f6afcf1a.npz",
+    "sha256": "fb243ea6b1838470d8d375256e7e4cc1c7501b8a94fe7cb298fe08dcd7f01d98",
+    "digest": "8ef3563661a357ab52745b7fc0e91fc6f7c07e40679d04215270a94e50a12e02"
+  },
+  "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04": {
+    "input": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6989234000211582,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04.npz",
+    "sha256": "2de891e4ab8f84726bc9427cbc15edb9c048433447bc7696a173e0b89b7dac96",
+    "digest": "3358bbe8077f855daf26335c7dd3f2e7b8190c03a01988556cf5b819295b6a6c"
+  },
+  "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d": {
+    "input": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.64060150005389,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d.npz",
+    "sha256": "be6d9817beaa184ba1a32b54754e58c022bfdc6425965a9dad602ca82517892e",
+    "digest": "9897ea152b1ced1f0d13c0e13f808ffdacf02726b4804cf280694c8510cd4ab1"
+  },
+  "3f35a48b2e1c2f28845062856298fc64e85015d1fcd5c9a3ff5490473ba21b89": {
+    "input": "3f35a48b2e1c2f28845062856298fc64e85015d1fcd5c9a3ff5490473ba21b89",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.5971163000212982,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-3f35a48b2e1c2f28845062856298fc64e85015d1fcd5c9a3ff5490473ba21b89.npz",
+    "sha256": "030f766211597643f8cc5296ba3af2e90b709f26046016fe4672ab935c8e1482",
+    "digest": "c60ec640e5c8ca634488b30e5faba5b9c8269daf32f1308601f1e2d76e20d7bc"
+  },
+  "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908": {
+    "input": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.5574696999974549,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908.npz",
+    "sha256": "13a3fe2e43f223653f205685748ef70a07c02f091ca1a034530f440cdb162a17",
+    "digest": "64002433ba1582a213344218cfcb6f8885da1935805adf9247ccd42c867ca973"
+  },
+  "42d096bd0d09a0348b7343daa3b8007f9dd9a78f43e9ebd8fe9786371d072fb7": {
+    "input": "42d096bd0d09a0348b7343daa3b8007f9dd9a78f43e9ebd8fe9786371d072fb7",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1152,
+      768
+    ],
+    "size": [
+      1152,
+      768
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.55543409998063,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-42d096bd0d09a0348b7343daa3b8007f9dd9a78f43e9ebd8fe9786371d072fb7.npz",
+    "sha256": "ec2a2f6ffa26874fc29eb0cca11eea2920945564e3fad32e875d3cdfa51badbc",
+    "digest": "b6d18db4016bb03bd369df91606562ae7047c355e003fd51840b2212bac659ea"
+  },
+  "8a258cf81ab5368b5e26714a4fdfa7dbb248ea28074b3733e2fd5c1db3b59b45": {
+    "input": "8a258cf81ab5368b5e26714a4fdfa7dbb248ea28074b3733e2fd5c1db3b59b45",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1152,
+      768
+    ],
+    "size": [
+      1152,
+      768
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.7341537999454886,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-8a258cf81ab5368b5e26714a4fdfa7dbb248ea28074b3733e2fd5c1db3b59b45.npz",
+    "sha256": "1507658aee98761b49253df05b765da87a2055f922d8beeec78c3ccc936f4405",
+    "digest": "dab127a824e5c6ec87e53b5d068c744b321feaf9eced5c5f3b1cb85304791846"
+  },
+  "6a0361f5658600a675fa9554c8f362ef49eff9ddca19892921ea6754f901dcd9": {
+    "input": "6a0361f5658600a675fa9554c8f362ef49eff9ddca19892921ea6754f901dcd9",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      1024
+    ],
+    "size": [
+      1024,
+      1024
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.529495200025849,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-6a0361f5658600a675fa9554c8f362ef49eff9ddca19892921ea6754f901dcd9.npz",
+    "sha256": "e4f42b53d9556e2676627c0a6293b69801655679f8784f0f0ea9cfe8527f6573",
+    "digest": "3b99edcea3d6fd1f0945a7643a1ce68a8c3f1d9e7e36b87c61899b24dd51f831"
+  },
+  "764dea410e74dc0d34a64fde9539965f80c8e8c088c1be04153dfab406175dc8": {
+    "input": "764dea410e74dc0d34a64fde9539965f80c8e8c088c1be04153dfab406175dc8",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1024,
+      1024
+    ],
+    "size": [
+      1024,
+      1024
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.5577835000585765,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-764dea410e74dc0d34a64fde9539965f80c8e8c088c1be04153dfab406175dc8.npz",
+    "sha256": "847fbc742e5dfbef0fb5f4be32c8a19c41d81fab15532cd54bea7dabee24a062",
+    "digest": "0972e1f522e6b36759ca2ff0414f0529b613bbcaf70b6585dea3b5eeef6ffc18"
+  },
+  "e4620d2758d72e956fb40340cd145cae368d45820da65d652c4a5689c9d02098": {
+    "input": "e4620d2758d72e956fb40340cd145cae368d45820da65d652c4a5689c9d02098",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1152,
+      768
+    ],
+    "size": [
+      1152,
+      768
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.669195800088346,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-e4620d2758d72e956fb40340cd145cae368d45820da65d652c4a5689c9d02098.npz",
+    "sha256": "2f897291d6c8e246af42130c6fd8868d8e6d5ec735c80e059462c9d0051d06bc",
+    "digest": "3e0aacfc3bf2ecda4cc207e41030dcd7ba9d87c2ec41c4400033e16cf4a4f21b"
+  },
+  "2b8336fdd9dfa326881f50c2b80efd4745b727cd83e5dee36c42dce56bde3d8c": {
+    "input": "2b8336fdd9dfa326881f50c2b80efd4745b727cd83e5dee36c42dce56bde3d8c",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      1152,
+      768
+    ],
+    "size": [
+      1152,
+      768
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.7106668999185786,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-2b8336fdd9dfa326881f50c2b80efd4745b727cd83e5dee36c42dce56bde3d8c.npz",
+    "sha256": "5bd58b90e30daf9fcb66ddeb0d7e5238c96870a078bb8928206d1ce603842900",
+    "digest": "b04f15337f83171992deb619e24d17ea710a7d772598f28b81f9f062046d7d9d"
+  },
+  "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7": {
+    "input": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      600,
+      400
+    ],
+    "size": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6131600000662729,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7.npz",
+    "sha256": "a5355497070b84515cdbf1954bbb25b47901bd4c68eecd251a44dc0f4a97e926",
+    "digest": "b45951253c98d7cb6442d1f40228c849d3106c07ded8f2b2e2d9bccb554784ed"
+  },
+  "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb": {
+    "input": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      451,
+      300
+    ],
+    "size": [
+      451,
+      300
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6066978999879211,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb.npz",
+    "sha256": "d50afb6bbbb2398c1bdd32b3e82eac1576c08618a39a9f16b326493419255f45",
+    "digest": "9889211333c82850277be4be0e2504b7a1845bf457f123eb58df2ba979e40706"
+  },
+  "a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92": {
+    "input": "a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      600,
+      400
+    ],
+    "size": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.4888365000952035,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92.npz",
+    "sha256": "713db9109407288346e15fc453be134953a5971b5789f579474aabafd237ec43",
+    "digest": "2b4aeab3db116b76f40922cd198a1a0a1ec29206b0a4e4a554f673e4dbc0ff4d"
+  },
+  "0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0": {
+    "input": "0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      600,
+      400
+    ],
+    "size": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "format": "PNG",
+    "seconds": 0.6986636000219733,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0.npz",
+    "sha256": "bdcd997ef7a3e31968e515b40bab7fc3d3a695b799ed98b7c7b8eb3eea0f0293",
+    "digest": "023b41e55c9de9e8f2782f8b2589e43f701d3cab860679421a88c03b6c5333e1"
+  },
+  "d7b6c1d502a90f46ef6a919d62b9e703e1b4671513bc59138d4e51d9506a85e7": {
+    "input": "d7b6c1d502a90f46ef6a919d62b9e703e1b4671513bc59138d4e51d9506a85e7",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6424364999402314,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-d7b6c1d502a90f46ef6a919d62b9e703e1b4671513bc59138d4e51d9506a85e7.npz",
+    "sha256": "ff5d50fdc9c9395b99fbeb0543d3ae2addd3b72000e834f08afbdb3d82b92a92",
+    "digest": "a2623dc12ac460c8f7c8e003deae91b0d4b4a1b0d702ff143b8d017471800923"
+  },
+  "c70c91cfab2fc47f979f3a9d8501b0d6d7a74856746c2d59b74e41bb498e76f0": {
+    "input": "c70c91cfab2fc47f979f3a9d8501b0d6d7a74856746c2d59b74e41bb498e76f0",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.5912932000355795,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-c70c91cfab2fc47f979f3a9d8501b0d6d7a74856746c2d59b74e41bb498e76f0.npz",
+    "sha256": "d7f62145574dc69510fefc01c397f9e23b9f35056b1eb66a577c2e5fdd19c297",
+    "digest": "e1ccb248694ba7578634a4c84f1691a4fd6e1e57252f22608de0c2b6900d67b9"
+  },
+  "8eda4a0103d3a7dcd2e05d8f07494f32fdad2ef23fb2a74517856195730491c3": {
+    "input": "8eda4a0103d3a7dcd2e05d8f07494f32fdad2ef23fb2a74517856195730491c3",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.7012091999640688,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-8eda4a0103d3a7dcd2e05d8f07494f32fdad2ef23fb2a74517856195730491c3.npz",
+    "sha256": "7c84571abfddea16ed6c90fb4c2968eafb46a36092f6e3c1e884e283ad5e17d1",
+    "digest": "be57e89863f3d305c196747c36542da95301f0b1597eba6e9c1ed82ab26e8e71"
+  },
+  "5766f157d4f7d9d10413106ecd418c38e1e7053a1d7108c1c0da53cc6de9c1ce": {
+    "input": "5766f157d4f7d9d10413106ecd418c38e1e7053a1d7108c1c0da53cc6de9c1ce",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6288089000154287,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-5766f157d4f7d9d10413106ecd418c38e1e7053a1d7108c1c0da53cc6de9c1ce.npz",
+    "sha256": "e9b15740be624ff339945a224d130598d610e845f634bb9a166457d0295c17ce",
+    "digest": "772df857964a546f5bf22dfd421e9ee9a2b3a13fd7e7e26b0c3f1e927ad353aa"
+  },
+  "fc68311d8d383653eedb9896cfbe7062826d4d822f851ef28376dfda2cc9151e": {
+    "input": "fc68311d8d383653eedb9896cfbe7062826d4d822f851ef28376dfda2cc9151e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      340,
+      256
+    ],
+    "size": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6118729000445455,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-fc68311d8d383653eedb9896cfbe7062826d4d822f851ef28376dfda2cc9151e.npz",
+    "sha256": "bb4d5b1ed3dbd01b57804d55dfe020c6dc6d798b5f29b649ff6a22896e507a7d",
+    "digest": "f07ccc8fcf5b6c864997179e2158d58541e1f73c5b8287ca26e50398e516823a"
+  },
+  "647bf68c7108b735f4eab8acb5dabcf80cc376e3cf92c129940ae1f9088fc5d0": {
+    "input": "647bf68c7108b735f4eab8acb5dabcf80cc376e3cf92c129940ae1f9088fc5d0",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.7023495000321418,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-647bf68c7108b735f4eab8acb5dabcf80cc376e3cf92c129940ae1f9088fc5d0.npz",
+    "sha256": "2e2b0eccda10d63a554fdba16a0b6a38b63890b5faf3ef13597521f76af7d49f",
+    "digest": "77cb1aea54968ca87d9b57555885f5aa9690028b64244b7464497cfd88f6ee5b"
+  },
+  "52936bd6b44f354ed19d059fabe6503a4fe4880c495beacd94a9b68efc7be2a4": {
+    "input": "52936bd6b44f354ed19d059fabe6503a4fe4880c495beacd94a9b68efc7be2a4",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6820791000500321,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-52936bd6b44f354ed19d059fabe6503a4fe4880c495beacd94a9b68efc7be2a4.npz",
+    "sha256": "2226eb72dc900e7bfdfba3f77257de2c7552aa41a2ad214e9c4902c4cd2edeac",
+    "digest": "959d43bf5268b324ae78c825a257e419b0a1f73d3a961555d65882b44fc29515"
+  },
+  "f241401ac41ddc8197d3134d939b0730274e79ef1e90bf775f38bcbc9a8dc062": {
+    "input": "f241401ac41ddc8197d3134d939b0730274e79ef1e90bf775f38bcbc9a8dc062",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.5735683999955654,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-f241401ac41ddc8197d3134d939b0730274e79ef1e90bf775f38bcbc9a8dc062.npz",
+    "sha256": "8bd6124d672b89d085e5b35683c8ccdf95dd9ac408cf45d18df2db7fb68d1678",
+    "digest": "46b82a92394d2a88d6b88ddbe0f7fcf25ae19face8da7c2a12ca824183d503cb"
+  },
+  "80f25dca0d6e829bca8ba9978ac42bf09cc4c413d1311c0adbc7195d1f1facfe": {
+    "input": "80f25dca0d6e829bca8ba9978ac42bf09cc4c413d1311c0adbc7195d1f1facfe",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.678827999974601,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-80f25dca0d6e829bca8ba9978ac42bf09cc4c413d1311c0adbc7195d1f1facfe.npz",
+    "sha256": "874a91d865c24e5586eb9e1bc8d2b50f7e7ef8185a8ba5839b5408c8a2e65b78",
+    "digest": "3e8f310957fd4941bd2556509df00aeb94c9934ea1fa2ec50cdade4f8276e266"
+  },
+  "941e19349badc28294a36efd6c0511bb5673aab80dcd9f747fd05fbb938b919e": {
+    "input": "941e19349badc28294a36efd6c0511bb5673aab80dcd9f747fd05fbb938b919e",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      375,
+      500
+    ],
+    "size": [
+      375,
+      500
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6454064999707043,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-941e19349badc28294a36efd6c0511bb5673aab80dcd9f747fd05fbb938b919e.npz",
+    "sha256": "a8f7b99f74fda715e099e2e09794aae31eac55b7bd0787bfb29a94bc8dd28a83",
+    "digest": "b0505f75f563a9457f1655915f4b1b6e1dee1419a88517679dcd2adc55baade5"
+  },
+  "6f5732af648ff83adc79ca3e14f3f85ad7a4b50ff8c873ab6ae0256d16b87c70": {
+    "input": "6f5732af648ff83adc79ca3e14f3f85ad7a4b50ff8c873ab6ae0256d16b87c70",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6515387000981718,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-6f5732af648ff83adc79ca3e14f3f85ad7a4b50ff8c873ab6ae0256d16b87c70.npz",
+    "sha256": "0b1e03eb31197ffd489889768b2779d9902f823e224ef6a4fc6e0db539b60365",
+    "digest": "e52183adddf2427f9fc833dbbbbf3b19410701d61375b97e472989b52f8b04df"
+  },
+  "646199477d24884e3458453f9d6ebf14b780616d36a18ffb6e3bde711b166f66": {
+    "input": "646199477d24884e3458453f9d6ebf14b780616d36a18ffb6e3bde711b166f66",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.630243599996902,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-646199477d24884e3458453f9d6ebf14b780616d36a18ffb6e3bde711b166f66.npz",
+    "sha256": "f1c4bfa84edbcc45a33ff68c38bea6d057c328456ecc25c48f68f8531187c4f8",
+    "digest": "912671be3dda57b19a6288f0e9397254f7fa3cdf937b1f97505c234c181c7133"
+  },
+  "9f8ba69c099a6db8c0d28d4054b72d2c23ecf5d1ebb9980d17986aaadf8a2292": {
+    "input": "9f8ba69c099a6db8c0d28d4054b72d2c23ecf5d1ebb9980d17986aaadf8a2292",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6952124000526965,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-9f8ba69c099a6db8c0d28d4054b72d2c23ecf5d1ebb9980d17986aaadf8a2292.npz",
+    "sha256": "b52f22f564f8654c1c3e824d91998df4481521ba2840beb1216559d9d671cc89",
+    "digest": "f82f8bcb52d111b5cf5735c56a70ee36dae84f0d9265bc49cdbd550306812456"
+  },
+  "984d439f16768cb561df1dee47db95ab0024e552ed7017fc92ca53c0aa71f0ef": {
+    "input": "984d439f16768cb561df1dee47db95ab0024e552ed7017fc92ca53c0aa71f0ef",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.5556633999804035,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-984d439f16768cb561df1dee47db95ab0024e552ed7017fc92ca53c0aa71f0ef.npz",
+    "sha256": "4b2f781cfbabbbdafde7aa8232e0bbdadcfddbce92e553c29968e4a79f9452f6",
+    "digest": "8ff776466241a58b805918a7573f1c65cb16d48ef92a49884e0f506740fb54ad"
+  },
+  "9cf8206ace2406850ffa07e1e3d1a26b2f35806ae2af9c4dbabbd8d19de17f30": {
+    "input": "9cf8206ace2406850ffa07e1e3d1a26b2f35806ae2af9c4dbabbd8d19de17f30",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      256,
+      384
+    ],
+    "size": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6466943999985233,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-9cf8206ace2406850ffa07e1e3d1a26b2f35806ae2af9c4dbabbd8d19de17f30.npz",
+    "sha256": "811db942d6b732baea8ff18443b9611dc860beaf804bc4bd1a1a4c198a17a6b0",
+    "digest": "3cc89ddd6203dfcf2eed4758b2675f219c4a0dd38159a0fd01968b29c06e193d"
+  },
+  "47bd33e3f145dfbf29c93b779bc4c9e43114769ea7a85f3019c8412c0de099c9": {
+    "input": "47bd33e3f145dfbf29c93b779bc4c9e43114769ea7a85f3019c8412c0de099c9",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6299577000318095,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-47bd33e3f145dfbf29c93b779bc4c9e43114769ea7a85f3019c8412c0de099c9.npz",
+    "sha256": "52ed99db519174cb3d55bffc5916084b9a9f980c048e15ffbe3658661de1525e",
+    "digest": "555f1722638a457495ad41568fdcb94b2332f20afb06b371638ec9e7f32a3688"
+  },
+  "970b840bc1b47ba71beec2e5023c686e3a1af7b395a8e89bd60855b7bb1eee80": {
+    "input": "970b840bc1b47ba71beec2e5023c686e3a1af7b395a8e89bd60855b7bb1eee80",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.668381099938415,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-970b840bc1b47ba71beec2e5023c686e3a1af7b395a8e89bd60855b7bb1eee80.npz",
+    "sha256": "070df74bf09d79bb8281bb0a2d36ad97f35ec61f8faa605eebfb56ecd73e597b",
+    "digest": "ae6eca3863fb2c1520b2dbac3e2d9fb2c57941af61b0ed927984994319e41fc6"
+  },
+  "9ec6fa2c4abb5c824db5d40155700ffa16c4cf644f67eaa9071515570b51fd89": {
+    "input": "9ec6fa2c4abb5c824db5d40155700ffa16c4cf644f67eaa9071515570b51fd89",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.6710474999854341,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-9ec6fa2c4abb5c824db5d40155700ffa16c4cf644f67eaa9071515570b51fd89.npz",
+    "sha256": "418682d2b6d0f02b16f7fcc1b67b68739d0c9f5b018e6d7a44484398d7a42026",
+    "digest": "c5bcfaf1bf7c011edd31159c3d662284072e971b2168718231c5e65d86f4124d"
+  },
+  "5f294e0235e6a79c7f64719b9054dc0dd33bde7fb921729315b5f443d7ff4095": {
+    "input": "5f294e0235e6a79c7f64719b9054dc0dd33bde7fb921729315b5f443d7ff4095",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.7330983999418095,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-5f294e0235e6a79c7f64719b9054dc0dd33bde7fb921729315b5f443d7ff4095.npz",
+    "sha256": "6a11f78ff8873518f6a355ad653e0779dd364e0553dcb2f453fae746b02c9af8",
+    "digest": "f021e60dac6f29b1750a613215518804961a836f3c9dbabc5c3af1cb4f9f1a82"
+  },
+  "1d801a21fdfa2be77a6ddd27ac9a68ebb6a4a9af3dd2624c79e9ef878049743f": {
+    "input": "1d801a21fdfa2be77a6ddd27ac9a68ebb6a4a9af3dd2624c79e9ef878049743f",
+    "spec": "3c52f722e96034306843432c0dc45d65fb9c9916d96726be047df2644b154f6e",
+    "encoded": [
+      200,
+      200
+    ],
+    "size": [
+      200,
+      200
+    ],
+    "orientation": 1,
+    "format": "JPEG",
+    "seconds": 0.7206238999497145,
+    "peak_gpu_bytes": 507994112,
+    "native_input_size": [
+      512,
+      512
+    ],
+    "origin": "forward",
+    "status": "completed",
+    "path": "results/phase5b3/maps/sota_top-1d801a21fdfa2be77a6ddd27ac9a68ebb6a4a9af3dd2624c79e9ef878049743f.npz",
+    "sha256": "416d039e56b92eb2b9a30d487243d752a5e3db7b536868df10aebba6debb7cac",
+    "digest": "81c27da2216bde28d7acd5cc8c9b6cc81eab33f86e2dc3235cc1fab4ce091cde"
+  }
+}

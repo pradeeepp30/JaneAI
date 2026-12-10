@@ -1,0 +1,30 @@
+{
+  "development": [
+    "coco:122896",
+    "coco:140513",
+    "coco:237569",
+    "coco:253975",
+    "coco:319096",
+    "coco:341070",
+    "coco:369969",
+    "coco:393224",
+    "coco:393375",
+    "coco:399759",
+    "coco:415314",
+    "coco:483587",
+    "coco:557105",
+    "coco:57357",
+    "coco:75065",
+    "coco:7730",
+    "coco:77596"
+  ],
+  "calibration": [],
+  "validation": [],
+  "final": {
+    "admitted_count": 0,
+    "custodian_manifest_digest": null
+  },
+  "camera_assets_pending_review": 2,
+  "historical_digest_set": "admission.json",
+  "controls_sha256": "cf716474cc483df6ea447a13d58543f99e22d8e1284adae5c503b28dd67db07f"
+}

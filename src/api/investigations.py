@@ -1,15 +1,16 @@
-﻿
+
 """Additive, local-only JANE AI investigation endpoints."""
 import asyncio
 import csv
 import io
 import json
 import os
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
@@ -17,6 +18,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 from pydantic import BaseModel, Field, StringConstraints
 from starlette.requests import Request
 
+from src.data.ingestion import IngestionError, validate_image
 from src.api import cases
 from src.data.investigation import compare, inspect_region, open_image
 from src.models.registry import PROJECT_ROOT, load_app_config
@@ -37,6 +39,10 @@ async def read_image(file):
         await file.close()
     if not data or len(data) > MAX_IMAGE:
         raise HTTPException(413, "Choose an image under 24 MB.")
+    try:
+        await asyncio.to_thread(validate_image, data, file.filename, file.content_type)
+    except IngestionError as exc:
+        raise HTTPException(exc.status, {"code": exc.code, "message": str(exc)}) from exc
     return data
 
 
@@ -51,19 +57,27 @@ def checked(operation, *args):
 
 
 @router.post("/forensics/compare")
-async def comparison(reference: UploadFile = File(...), candidate: UploadFile = File(...)):
+async def comparison(reference: UploadFile = File(...), candidate: UploadFile = File(...),
+                     threshold: int = Form(8, ge=0, le=64)):
     first, second = await read_image(reference), await read_image(candidate)
-    return await asyncio.to_thread(checked, compare, first, second)
+    return await asyncio.to_thread(checked, compare, first, second, threshold)
 
 
 @router.post("/forensics/lens")
-async def lens(file: UploadFile = File(...), x: int = Form(...), y: int = Form(...)):
+async def lens(file: UploadFile = File(...), x: int = Form(...), y: int = Form(...),
+               radius: int = Form(48, ge=4, le=128), quality: int = Form(90, ge=1, le=100),
+               residual_filter: str = Form("median", pattern="^(median|gaussian)$")):
     data = await read_image(file)
-    return await asyncio.to_thread(checked, inspect_region, data, x, y)
+    return await asyncio.to_thread(checked, inspect_region, data, x, y, radius, quality, residual_filter)
 
 
 class CaseTitle(BaseModel):
     title: str = Field(min_length=1, max_length=160, pattern=r"\S")
+    description: str = Field(default="",max_length=4000)
+    investigator: str = Field(default="",max_length=160)
+    priority: Literal["low","normal","high","urgent"] = "normal"
+    status: Literal["open","under_review","completed","archived"] = "open"
+    tags: list[Annotated[str,StringConstraints(strip_whitespace=True,min_length=1,max_length=64)]] = Field(default_factory=list,max_length=20)
 
 
 class CaseEvent(BaseModel):
@@ -74,13 +88,14 @@ class CaseEvent(BaseModel):
 
 
 @router.get("/cases")
-def case_list():
-    return cases.list_cases()
+def case_list(q: str = '', status: Literal['open','under_review','completed','archived'] | None = None,
+              sort: Literal['modified','created'] = 'modified'):
+    return cases.list_cases(q[:160],status,sort)
 
 
 @router.post("/cases", status_code=201)
 def new_case(body: CaseTitle):
-    return cases.create(body.title.strip())
+    return cases.create(body.title.strip(),**body.model_dump(exclude={'title'}))
 
 
 @router.post("/cases/import")
@@ -90,7 +105,13 @@ async def import_case(request: Request):
         payload.extend(chunk)
         if len(payload) > cases.MAX_ARCHIVE:
             raise HTTPException(413, "Case archive exceeds the 48 MiB import limit.")
-    return await asyncio.to_thread(checked, lambda: cases.reopen(json.loads(payload)))
+    def reopen():
+        from src.api import case_package
+        data = json.loads(payload)
+        if "body" in data:
+            return cases.read(case_package.restore(data))
+        return cases.reopen(data)
+    return await asyncio.to_thread(checked,reopen)
 
 
 @router.get("/cases/{case_id}")
@@ -107,6 +128,12 @@ def case_event(case_id: CaseId, body: CaseEvent):
         if job["status"] != "completed":
             raise HTTPException(409, "Finish analysis before attaching evidence.")
         result = job["result"]
+        if job.get("_original"):
+            from src.api import evidence_vault
+            if "finished" not in job:
+                raise HTTPException(409, "Wait until the worker finalizes this analysis.")
+            checked(evidence_vault.attach_job,case_id,job)
+            return cases.read(case_id)
         return checked(cases.append, case_id, "analysis", {"job_id": job["id"],
                        "filename": job["filename"], "created": job["created"], "result": result, "events": job["events"]})
     if body.region and body.evidence_digest and body.note:
@@ -157,54 +184,32 @@ def benchmarks():
             masks = [entry["iou"] for entry in records if entry["iou"] is not None]
             row["pixel_f1"] = mean(2*iou/(1+iou) for iou in masks) if masks else None
             row["auprc"] = float(average_precision_score(labels, [entry["score"] for entry in records])) if len(set(labels)) == 2 else None
+    scientific = []
+    for path in sorted((PROJECT_ROOT / "results/phase5a").glob("*/summary.json")):
+        if not re.fullmatch(r"[0-9a-f]{64}", path.parent.name) or path.stat().st_size > 2_000_000:
+            continue
+        try:
+            summary = json.loads(path.read_text(encoding="utf8"))
+            if summary["id"] == path.parent.name and isinstance(summary["rows"], list):
+                scientific.append(summary)
+        except (OSError, ValueError, TypeError, KeyError):
+            continue
+    if scientific:
+        reports["Scientific development experiments"] = scientific
     return {"reports": reports}
 
 
 def download_model(spec):
-    from huggingface_hub import snapshot_download
-    from huggingface_hub.utils import LocalEntryNotFoundError
-    from tqdm.auto import tqdm
+    from src.models.checkpoints import inventory, prepare
 
-    class DownloadProgress(tqdm):
-        def update(self, n=1):
-            refreshed = super().update(n)
-            if self.total:
-                with download_lock:
-                    downloads[spec.name].update(files_done=self.n, files_total=self.total)
-            return refreshed
+    def progress(done, total):
+        with download_lock:
+            downloads[spec.name].update(files_done=done, files_total=total)
 
     try:
-        def cache_state(folder):
-            snapshot = Path(folder)
-            if not (snapshot / "config.json").is_file():
-                return []
-            single = snapshot / "model.safetensors"
-            if single.is_file():
-                return [single]
-            index = snapshot / "model.safetensors.index.json"
-            if not index.is_file():
-                return []
-            paths = set(json.loads(index.read_text(encoding="utf-8"))["weight_map"].values())
-            return [snapshot / name for name in paths] if paths and all(
-                Path(name).name == name and name.endswith(".safetensors") and (snapshot / name).is_file()
-                for name in paths) else []
-
-        weights = []
-        try:
-            folder = snapshot_download(spec.source, revision=spec.revision, local_files_only=True)
-            weights = cache_state(folder)
-        except LocalEntryNotFoundError:
-            pass
-        if not weights and os.environ.get("HF_HUB_OFFLINE") != "1":
-            # Only catalogued, pinned revisions are eligible. The inference process loads reviewed code.
-            folder = snapshot_download(spec.source, revision=spec.revision,
-                              allow_patterns=["*.safetensors", "*.json", "*.txt", "*.model"],
-                              max_workers=2, tqdm_class=DownloadProgress, etag_timeout=8)
-            weights = cache_state(folder)
-        if not weights:
-            raise ValueError("No verified tensor weight files found at the pinned revision.")
+        prepare(spec, update=progress, repair=True)
         outcome = {"status": "completed", "revision": spec.revision,
-                   "weight_bytes": sum(path.stat().st_size for path in weights)}
+                   "weight_bytes": inventory(spec)["weight_bytes"]}
     except Exception as exc:
         outcome = {"status": "failed", "error": type(exc).__name__}
     with download_lock:
@@ -235,7 +240,7 @@ def queue_download(body: ModelRequest):
 
 def stress_inference(content, spec):
     """Evaluate a selected whole-image detector on bounded, derived copies."""
-    from src.api.server import wrappers
+    from src.api.server import wrappers, trim_cache
     from src.models.wrapper import ModelWrapper
     from src.utils.device import get_device
 
@@ -264,6 +269,8 @@ def stress_inference(content, spec):
         wrappers[spec.name] = detector
     data = []
     try:
+        from src.models.checkpoints import inventory
+        trim_cache(wrappers, keep=detector, reserve=0 if detector.is_loaded else inventory(spec)['weight_bytes'] or 0)
         detector.load()
         for name, image in versions:
             start = time.monotonic()
@@ -271,6 +278,7 @@ def stress_inference(content, spec):
             data.append({"variant": name, "score": score, "seconds": time.monotonic()-start})
     finally:
         detector.offload()
+        trim_cache(wrappers)
     return {"model": spec.name, "device": str(detector.device),
             "rows": [{**row, "delta": row["score"]-data[0]["score"]} for row in data],
             "reference_size": [width, height],
@@ -290,6 +298,9 @@ async def stress(file: UploadFile = File(...), model: str = Form(...)):
         raise HTTPException(429, "A robustness analysis is already waiting or running.")
     try:
         pending = pool.submit(checked, stress_inference, source, spec)
+    except HTTPException:
+        stress_slot.release()
+        raise
     except RuntimeError as exc:
         stress_slot.release()
         raise HTTPException(503, "The selected detector could not complete the stress run.") from exc
@@ -304,8 +315,13 @@ async def stress(file: UploadFile = File(...), model: str = Form(...)):
 def case_report(case_id: CaseId):
     from src.api.reports import build_report
 
-    case = checked(cases.read, case_id)
-    return Response(checked(build_report, case), media_type="application/pdf",
+    from src.api.case_reporting import report_case
+    case = checked(report_case,case_id)
+    payload = checked(build_report, case)
+    with cases.database() as db:
+        cases.verified_case(db,case_id)
+        cases.insert(db,case_id,'report_generated',{'format':'pdf','asset_count':len(case['integrity']['assets'])})
+    return Response(payload, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="JANE-AI-{case_id}.pdf"'})
 
 

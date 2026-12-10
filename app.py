@@ -12,6 +12,7 @@ import pandas as pd
 import streamlit as st
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from src.data.ingestion import Evidence, IngestionError, safe_name
 from src.data.faces import DetectedFace, FaceDetector, draw_face_boxes
 from src.data.video import (
     VideoProcessingError,
@@ -195,10 +196,14 @@ def _analyze_image(
     threshold: float,
     uncertain_band: tuple[float, float],
     allow_full_image: bool,
+    mime: str | None = None,
 ) -> dict[str, Any] | None:
     t0 = time.perf_counter()
     try:
-        pil_img = ImageOps.exif_transpose(Image.open(io.BytesIO(file_bytes))).convert("RGB")
+        original = Evidence.ingest(file_bytes, filename, mime)
+        filename = original.filename
+        with Image.open(io.BytesIO(original.original)) as image:
+            pil_img = ImageOps.exif_transpose(image).convert('RGB')
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         st.error(f"Could not decode image '{filename}': {exc}")
         return None
@@ -496,8 +501,16 @@ def _render_calibration_panel(wrappers: dict[str, ModelWrapper]) -> None:
         )
 
     if st.button("Run Calibration Check", disabled=not (real_file and fake_file and wrappers)):
-        real_img = ImageOps.exif_transpose(Image.open(io.BytesIO(real_file.getvalue()))).convert("RGB")
-        fake_img = ImageOps.exif_transpose(Image.open(io.BytesIO(fake_file.getvalue()))).convert("RGB")
+        try:
+            samples = []
+            for upload in (real_file, fake_file):
+                evidence = Evidence.ingest(upload.getvalue(), upload.name, upload.type)
+                with Image.open(io.BytesIO(evidence.original)) as image:
+                    samples.append(ImageOps.exif_transpose(image).convert("RGB"))
+            real_img, fake_img = samples
+        except IngestionError as exc:
+            st.error(str(exc))
+            return
 
         rows = []
         with st.spinner("Running calibration check across loaded models..."):
@@ -685,7 +698,8 @@ def main() -> None:
                 with st.spinner("Detecting faces and running ensemble inference..."):
                     res = _analyze_image(
                         file_bytes=file_bytes,
-                        filename=uploaded_file.name,
+                        filename=safe_name(uploaded_file.name),
+                        mime=uploaded_file.type,
                         wrappers=loaded_wrappers,
                         detector=detector,
                         weights=weights,

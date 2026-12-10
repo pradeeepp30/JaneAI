@@ -1,0 +1,29 @@
+{
+  "stage": "phase5b2",
+  "gpu_cases": 64,
+  "gpu_experiment_signature": "7dd39b11c0f2703ef16f6f3036cd3207167ba4b3a15781fe3aabe98819ec777d",
+  "gpu_records": {
+    "trufor": 64,
+    "sota_top": 64,
+    "fused_opensdi": 64,
+    "fused_sofake": 64,
+    "catnet": 64
+  },
+  "frozen_git_comparison": "clean",
+  "artifacts": {
+    "acquisition.json": "893d279fa3706dc507639f9a6e93d757c54736c9f7253e444020a18bfdf70362",
+    "catnet.json": "e1ed46fd5bb3d7e8820a6fbd64510fbe50f4d90b2a9cc5760a284a919e7b3c5d",
+    "component-pixels.json": "87846afff7a16073187797a4f8f2ceabde009e88603c4b6d7d22e6bc726fd5a5",
+    "cv-metrics.json": "70145ed6aa910aac495e2a4dadc7174f7f374cf1b91f1f66fc194bb4b7ee488f",
+    "cv-predictions.json": "22ca5f8c70f267b7474c47aa831e6779e50e0062c4540d2f752f288afc1f8c5f",
+    "EXPERIMENT_PROTOCOL.md": "948e0a5d896acf7847b356032eab2236804cc538aa95583c7b77bcc81745ba5d",
+    "fused_opensdi.json": "6cb0299d14f1fac6d76e17820a9bec45caea87fe533fc3be207e1bed9322d0d5",
+    "fused_sofake.json": "e4ce561f5ad5717ad4d10690de29b9f591d3959302421e4f17bb74fb1acb9962",
+    "gpu-manifest.json": "a0a3129f1a5b4a969fa596a257a50e99a0f7ddee2cede7efc397e3902e9e3cc6",
+    "gpu-summary.json": "1786933ba95bb071ffcd0161fd120b9303c519a3af939ea03129131f89ca67cf",
+    "routing-simulation.json": "a3cb48b7a25a090c1cba2b159988d8f7a2ecef16eb51858ad9655f787a21cc5b",
+    "sota_top.json": "c7dc70813c0e1660d97729befb1bf1b7b45f994ad9f877345855da585aa2f5ff",
+    "stage2-results.png": "32e0f48ff4b32c14f077b937ca893646d69a6452445acd47aa3b8cb70535dc88",
+    "trufor.json": "8630bc7edf916cecec2ede107dc9d3c4e1d11ac1ddf83af95be6fae14e0b0e09"
+  }
+}

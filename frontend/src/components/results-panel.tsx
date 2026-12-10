@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { CaseSummary } from '@/components/case-summary';
 import { ForensicEvidence } from '@/components/forensic-evidence';
 import { ContentCredentials } from '@/components/content-credentials';
+import { ProvenanceTimeline } from '@/components/provenance-timeline';
 import { FileProperties } from '@/components/file-properties';
 import { LocalEditEvidence } from '@/components/local-edit-evidence';
 import { SpecimenStage } from '@/components/specimen-stage';
@@ -19,6 +20,17 @@ type Props = {
 const percent = (value:number) => (value*100).toFixed(1)+'%';
 
 function ModelScores({result}:{result:Result}) {
+ const runs=result.detector_results;
+ if(runs?.length) return <details><summary>Model scores</summary>
+  <p className="footnote">Scores apply to their listed task. Raw responses do not represent calibrated probabilities.</p>
+  {!!result.calibration?.missing_models.length&&<p>Missing required models: {result.calibration.missing_models.join(', ')}</p>}
+  {Array.from(new Set(runs.map(row=>row.specialization))).map(task=><section key={task}>
+   <h3>{task}</h3><div className="table-scroll"><table><thead><tr><th>Detector</th><th>Prediction</th><th>Raw score</th><th>Calibrated</th><th>Execution</th></tr></thead>
+   <tbody>{runs.filter(row=>row.specialization===task).map(row=><tr key={row.name}><td>{row.name}<small className="model-meta mono">{row.architecture} {row.checkpoint_revision}</small></td>
+    <td>{row.predicted_class??'Unavailable'}</td><td>{row.raw_score?.toFixed(4)??'Unavailable'}</td><td>{row.calibrated_probability==null?'Unavailable':percent(row.calibrated_probability)}</td>
+    <td>{row.status.replaceAll('_',' ')} {row.device} {row.inference_seconds!=null&&`${row.inference_seconds.toFixed(2)} s`}{row.error&&<small className="model-meta">{row.error}</small>}</td></tr>)}</tbody></table></div>
+  </section>)}
+ </details>;
  const stack = result.calibration?.method==='logistic_stack';
  return <details>
   <summary>Model scores</summary>
@@ -90,6 +102,7 @@ function CaseDetails({open,result,device,close,exportReport}:{open:boolean;resul
   })}
   {calibration&&<><h3 className="mt">Ensemble calibration</h3><p className="footnote">{calibration.dataset} · {calibration.status}</p>{calibration.limitations?.map(reason=><p className="footnote" key={reason}>{reason}</p>)}</>}
   <details><summary>Configuration and provenance</summary><pre>{JSON.stringify({
+   evidence:result.evidence,performance:result.performance,detector_results:result.detector_results,
    options:result.options,models:result.model_metadata,calibration,input_scope:result.input_scope,
    local_edits:result.local_edits?{...result.local_edits,original:undefined,anomaly_map:undefined,reliability_map:undefined,detectors:result.local_edits.detectors?.map(m=>({name:m.name,score:m.score,coefficient:m.coefficient,analyzed_size:m.analyzed_size}))}:undefined,
    review_policy:result.review_policy_version,
@@ -106,7 +119,7 @@ export function ResultsPanel(p:Props) {
   return <section className="case-file">
    <div className="section-label"><h2>Case file</h2></div>
    <div className="empty-result">
-    <h3>{running?'Analysis in progress.':p.job?.status==='failed'?'Analysis failed.':'Awaiting a specimen.'}</h3>
+    <h3>{running?'Analysis in progress.':p.job?.status==='failed'?'Analysis failed.':p.job?.status==='cancelled'?'Analysis cancelled.':'Awaiting a specimen.'}</h3>
     {running?<><p>{p.job!.events.at(-1)?.message||'Waiting for processing'}</p><progress aria-label="Analysis progress" max="1" value={p.job!.progress}/><button className="quiet" onClick={p.cancel}>Cancel run</button></>:<p>{p.job?.error||'Scores and evidence appear here after analysis.'}</p>}
    </div>
   </section>;
@@ -136,6 +149,7 @@ export function ResultsPanel(p:Props) {
    {p.tab==='Explanation'?<ExplanationControls p={p} result={result}/>:p.tab==='Timeline'&&isVideo?
      <div className="panel-body"><h3>Video timeline</h3><p className="footnote">{result.aggregation_note}</p><p>Choose a sampled frame on the specimen stage.</p></div>:
      <div className="case-findings">
+      {p.job?.phase==='partially_completed'&&<p className="notice-text">Partial analysis. Check the failed detector records in Details.</p>}
       <CaseSummary result={result}/>
       {oldProfile&&<p className="notice-text" role="status">This result used an earlier local editing model. Upload the original again to run the updated models.</p>}
       {!!result.review_reasons?.length&&<div className="review-box"><strong>Manual review required</strong><ul>{result.review_reasons.map(reason=><li key={reason}>{reason}</li>)}</ul></div>}
@@ -143,6 +157,7 @@ export function ResultsPanel(p:Props) {
       <details><summary>Metadata</summary>
        <FileProperties properties={result.file_properties}/>
        <ContentCredentials credentials={result.file_properties?.credentials}/>
+       <ProvenanceTimeline evidence={result.forensic_evidence}/>
        {result.file_properties?.source_attribution&&<div className="notice-text"><strong>Generator attribution</strong><p>{result.file_properties.source_attribution.family&&<>Possible match: {result.file_properties.source_attribution.family}. </>}{result.file_properties.source_attribution.message}</p></div>}
       </details>
       <ForensicEvidence result={result}/>

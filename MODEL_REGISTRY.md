@@ -40,3 +40,24 @@ Label resolution is in `src/utils/labels.py` and `src/models/wrapper.py`. Named 
 ## Deployment eligibility
 
 The local [third-party notices](THIRD_PARTY_NOTICES.md) record B-Free/TruFor informational and nonprofit terms, DDA Apache-2.0 adapter terms, separate GenD / Community Forensics notices, DetectiveSAM MIT code with separate weight terms, FUSED's missing root license at the reviewed revision, no root license for the pinned MVSS-Net source, and CAT-Net Apache-2.0 code / CC BY 4.0 weight terms. Treat model source, checkpoint, backbone, training and benchmark datasets as separate rights checks. Confirm terms for each intended use before distributing or serving a commercial build.
+
+## Core infrastructure update
+
+The tables above describe the Phase 0 audit. The current classifier catalog uses config/checkpoint_manifest.json. Both previously unpinned classifiers now carry the exact installed revision in config/models.yaml. DDA cache checks include its official PTH file and GenD CLIP checks its secondary processor configuration. A cache-presence check inspects required files and sizes. Download preparation and cold model loading check their content digests. Local personal slots require safetensors, including complete shard indexes for sharded weights.
+
+See [the Phase 1 report](PHASE_1_REPORT.md) for current installation and test results.
+
+## Phase 3 spatial model registry
+
+The localization_registry member of GET /models lists official architecture revisions, supported inputs and outputs, license summaries and expected tensor digests. files_present means required files exist. The loader performs integrity and strict model checks before inference. Both detectors executed on CPU and CUDA locally. TruFor exposes an image response, local anomaly response and reliability. CAT-Net exposes a local JPEG response. The classification registry, its personal checkpoint slots and calibration profiles retain their existing roles.
+
+| Detector | Architecture revision | Local safetensors SHA-256 |
+|---|---|---|
+| TruFor | ae54475df6f41a491d7615100feb19263dec13f7 | 7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e |
+| CAT-Net v2 | 5eb85900b0e72423c95a8d41bc835b86c8671f8a | 9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71 |
+
+Hardware observations and cold-load boundaries are recorded in PHASE_3_REPORT.md. No model weights are included in source control.
+
+## Phase 5A evaluation inventory
+
+Eight installed classifiers executed in the development study. B-Free, DDA and Community Forensics received whole images for origin evaluation. The five face classifiers received detected face inputs. Deep Scan additionally ran its frozen editing stack. CAT-Net evaluation requires original compatible JPEG coefficients. The three personal checkpoint slots still have no supplied trained weights. The experiment records identify checkpoint revisions and score semantics; the checkpoint manifest is included in the configuration hash. See research/BASELINE_EVALUATION.md for task-specific measurements.

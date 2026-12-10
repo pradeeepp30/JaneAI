@@ -36,6 +36,8 @@ export function ForensicEvidence({result}: {result: Result}) {
        <dt>{featureNames[name] ?? name.replaceAll('_',' ')}</dt><dd>{value.toFixed(3)}</dd>
       </div>)}
      </dl>}
+     {localization?.jpeg_coefficients&&<p>Source JPEG luminance blocks: {localization.jpeg_coefficients.luminance_blocks}. Nonzero quantized AC coefficients: {(100*localization.jpeg_coefficients.nonzero_quantized_ac_fraction).toFixed(1)}%.</p>}
+     {localization?.artifacts&&Object.entries(localization.artifacts).map(([kind,path])=><a key={kind} className="secondary" href={'/api'+path} download>Download continuous {kind} (.npy)</a>)}
      {localization && <div className="local-edit-maps">
       <figure><img src={localization.heatmap} alt={(streamNames[key] ?? key)+' response map'}/><figcaption>Model response</figcaption></figure>
       <figure><div className="region-overlay">
@@ -59,6 +61,7 @@ export function ForensicEvidence({result}: {result: Result}) {
     {item.measurements && <dl className="run-summary">{Object.entries(item.measurements).map(([key,value])=>
      <div key={key}><dt>{key}</dt><dd>{Number.isInteger(value)?value:value.toPrecision(4)}</dd></div>)}</dl>}
     {item.score != null && <p>Raw model response {item.score.toFixed(4)}</p>}
+    {item.artifact&&<a className="secondary" href={'/api'+item.artifact} download>Download tiled response (.npy)</a>}
     {item.map && <div className="local-edit-maps">
      <figure><img src={item.map} alt={item.name + ' map'}/><figcaption>Measurement map</figcaption></figure>
      {item.overlay && <figure><img src={item.overlay} alt={item.name + ' overlay'}/><figcaption>Overlay on image</figcaption></figure>}

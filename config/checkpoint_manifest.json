@@ -1,0 +1,136 @@
+{
+  "Junwei-Xi/Dual-Data-Alignment": {
+    "revision": "4390d9023899196b437480bb6a441915ef5d816c",
+    "license": "apache-2.0",
+    "files": {
+      "DDA_ckpt.pth": {
+        "digest": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+        "size": 1255621296
+      }
+    }
+  },
+  "yermandy/GenD_PE_L": {
+    "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88",
+    "license": "mit",
+    "files": {
+      "config.json": {
+        "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+        "size": 193
+      },
+      "model.safetensors": {
+        "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+        "size": 1264456640
+      }
+    }
+  },
+  "OwensLab/commfor-model-384": {
+    "revision": "6076002bf0d9dd37537f965ee2f06f826c333b61",
+    "license": "mit",
+    "files": {
+      "config.json": {
+        "digest": "3dabc9120aff4c1a1f57f1db87489c0af5236ced",
+        "size": 116
+      },
+      "model.safetensors": {
+        "digest": "b89f36275f3bf5e2b040eee36597a8f19db051bff9a473a9cf7b2466284fb387",
+        "size": 87262324
+      }
+    }
+  },
+  "yermandy/GenD_CLIP_L_14": {
+    "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504",
+    "license": "mit",
+    "files": {
+      "config.json": {
+        "digest": "a2ca1a2490d32efa941dacf8665d08ea296dbed6",
+        "size": 193
+      },
+      "model.safetensors": {
+        "digest": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+        "size": 1215928160
+      }
+    }
+  },
+  "prithivMLmods/Deep-Fake-Detector-v2-Model": {
+    "revision": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+    "license": "apache-2.0",
+    "files": {
+      "config.json": {
+        "digest": "9fcba2e3933767f4b5b0a32b138b565305e390a4",
+        "size": 738
+      },
+      "model.safetensors": {
+        "digest": "88ac0939285009e3700cfc9b9a0912b14b092d200ef0df86efe4f2cf190ea4de",
+        "size": 343223968
+      },
+      "preprocessor_config.json": {
+        "digest": "658ffceeabf492d50f178a281293c1c3e26d0928",
+        "size": 351
+      }
+    }
+  },
+  "ashish-001/deepfake-detection-using-ViT": {
+    "revision": "4f66d78111f2167d83d33b8f54b1b6635028f44d",
+    "license": "apache-2.0",
+    "files": {
+      "config.json": {
+        "digest": "7835b84d1c3687a436c8327937280156c3ff4ef6",
+        "size": 615
+      },
+      "model.safetensors": {
+        "digest": "de8db0d232f5adda3bbe0a8c3697cb1cda35739373f2b3dea92a570388f34da7",
+        "size": 343223968
+      },
+      "preprocessor_config.json": {
+        "digest": "43a98b3e7f8d2d126c549df1390a7750e349223f",
+        "size": 356
+      }
+    }
+  },
+  "prithivMLmods/Deep-Fake-Detector-Model": {
+    "revision": "c5cb24c6a159dd2b57ca15c6a1065bd0ce8fa380",
+    "license": "apache-2.0",
+    "files": {
+      "config.json": {
+        "digest": "79a61e07dab51c91fecbdfd52e05a5a944576710",
+        "size": 1153
+      },
+      "model.safetensors": {
+        "digest": "3b01cae13bf09b60a11d64b4eb5f11892b5a0d561c4fa3162cf730149ab8fa89",
+        "size": 371567992
+      },
+      "preprocessor_config.json": {
+        "digest": "e3b7e1f19fa848ba936db81f850e8cc961b5d159",
+        "size": 418
+      }
+    }
+  },
+  "openai/clip-vit-large-patch14": {
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "license": null,
+    "files": {
+      "config.json": {
+        "digest": "2c19f6666e0e163c7954df66cb901353fcad088e",
+        "size": 4519
+      },
+      "preprocessor_config.json": {
+        "digest": "5a12a1eb250987a4eee0e3e7d7338c4b22724be1",
+        "size": 316
+      }
+    }
+  },
+  "checkpoints/bfree/BFREE_dino2reg4": {
+    "origin": "Locally converted official release (author archive MD5 f3f53fa647848b16cf81c913f148a198)",
+    "license": "Nonprofit informational/research use only",
+    "files": {
+      "config.json": {
+        "digest": "c1a30b3ddfd330ef05a99dac5ae1fca811d4055c6a694fef391b614c4559e1d0",
+        "size": 330
+      },
+      "model.safetensors": {
+        "digest": "7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+        "size": 346123148
+      }
+    }
+  }
+}

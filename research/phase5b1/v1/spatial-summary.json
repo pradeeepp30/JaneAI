@@ -1,0 +1,91 @@
+{
+  "policies": {
+    "paired_jpeg": {
+      "catnet": {
+        "edited": 18,
+        "iou": 0.20950433909484334,
+        "dice": 0.2638348291885913,
+        "recall": 0.2474208914660707,
+        "controls": 12,
+        "highlighted": 0.08803831922743055,
+        "false_regions": 0.8333333333333334
+      },
+      "intersection": {
+        "edited": 18,
+        "iou": 0.11499783236279554,
+        "dice": 0.1448568745417242,
+        "recall": 0.12019758779881878,
+        "controls": 12,
+        "highlighted": 0.0030860324435763886,
+        "false_regions": 0.5
+      },
+      "max_rank": {
+        "edited": 18,
+        "iou": 0.2064078624314258,
+        "dice": 0.28754740982232374,
+        "recall": 0.3222005647978985,
+        "controls": 12,
+        "highlighted": 0.08930083414713541,
+        "false_regions": 10.083333333333334
+      },
+      "mean_rank": {
+        "edited": 18,
+        "iou": 0.1241561491846263,
+        "dice": 0.18011662904929987,
+        "recall": 0.14520450806981366,
+        "controls": 12,
+        "highlighted": 0.018533829752604168,
+        "false_regions": 3.5
+      },
+      "reliability_rank": {
+        "edited": 18,
+        "iou": 0.11924778975182299,
+        "dice": 0.17558586533287052,
+        "recall": 0.13687527860615906,
+        "controls": 12,
+        "highlighted": 0.01769135064019097,
+        "false_regions": 3.0833333333333335
+      },
+      "supported_components": {
+        "edited": 18,
+        "iou": 0.2418489824258174,
+        "dice": 0.2886097484799362,
+        "recall": 0.29226929975931726,
+        "controls": 12,
+        "highlighted": 0.02271456976996528,
+        "false_regions": 0.3333333333333333
+      },
+      "trufor": {
+        "edited": 18,
+        "iou": 0.19207698859412659,
+        "dice": 0.22691399192026987,
+        "recall": 0.2265987477765072,
+        "controls": 12,
+        "highlighted": 0.016340931532118054,
+        "false_regions": 3.0833333333333335
+      },
+      "union": {
+        "edited": 18,
+        "iou": 0.28236843639874326,
+        "dice": 0.3404666778863807,
+        "recall": 0.3538220514437591,
+        "controls": 12,
+        "highlighted": 0.10129321831597222,
+        "false_regions": 3.4166666666666665
+      }
+    },
+    "trufor_only": {
+      "trufor": {
+        "edited": 6,
+        "iou": 0.12839530398777516,
+        "dice": 0.20102713633706595,
+        "recall": 0.268389091236391,
+        "controls": 6,
+        "highlighted": 0.01645660400390625,
+        "false_regions": 2.6666666666666665
+      }
+    }
+  },
+  "mean_disagreement": 0.10494883918328154,
+  "paired_maps": 30
+}

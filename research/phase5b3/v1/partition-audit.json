@@ -1,0 +1,38 @@
+{
+  "cases": 76,
+  "unique_inputs": 72,
+  "known_groups": [
+    "cocoglide:104612",
+    "cocoglide:107554",
+    "cocoglide:116362",
+    "cocoglide:125062",
+    "cocoglide:129054",
+    "cocoglide:131938",
+    "coffee-chelsea-connected",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_11192",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_127112",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_139193",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_62197",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_82950",
+    "gptimage1:omniedit_attribute_modification_task_attr_mod_color_84385"
+  ],
+  "development_only": true,
+  "calibration_families": 0,
+  "validation_families": 0,
+  "final_evaluation_families": 0,
+  "unresolved_originals": 24,
+  "unmasked_edits_excluded": 6,
+  "compression_parents": [
+    "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793",
+    "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07",
+    "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03"
+  ],
+  "reference_types": [
+    "publisher mask",
+    "labeled authentic control",
+    "constructed exact pixel difference",
+    "unavailable"
+  ],
+  "limitations": "Unknown mirror family IDs; possible model training overlap; reused material; derivative families remain together."
+}

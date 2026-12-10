@@ -19,7 +19,7 @@ class Localization:
     regions: list[dict]
 
 
-def summarize(anomaly: np.ndarray, size: tuple[int, int], reliability: np.ndarray | None = None) -> Localization:
+def summarize(anomaly: np.ndarray, size: tuple[int, int], reliability: np.ndarray | None = None, *, threshold: float = REGION_LEVEL, regional_reliability: np.ndarray | None = None) -> Localization:
     """Pool the strongest spatial patches and measure contiguous map support."""
     signal = np.asarray(anomaly, dtype=np.float32)
     if signal.ndim != 2 or not signal.size or not np.isfinite(signal).all():
@@ -37,7 +37,9 @@ def summarize(anomaly: np.ndarray, size: tuple[int, int], reliability: np.ndarra
                          interpolation=cv2.INTER_AREA).ravel()
     count = min(patches.size, TOP_PATCHES)
     selected = np.partition(patches, patches.size - count)[-count:]
-    binary = (signal >= REGION_LEVEL).astype(np.uint8)
+    if not 0 < threshold < 1:
+        raise ValueError('Region threshold must be inside (0, 1).')
+    binary = (signal >= threshold).astype(np.uint8)
     _, labels, stats, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
     areas = stats[1:, cv2.CC_STAT_AREA].astype(np.int64)
     support_area = int(areas.sum())
@@ -45,10 +47,14 @@ def summarize(anomaly: np.ndarray, size: tuple[int, int], reliability: np.ndarra
     regions = []
     for idx in order:
         x, y, w, h, area = map(int, stats[idx + 1])
-        regions.append({"box": [x * size[0] // width, y * size[1] // height,
+        members = labels[y:y+h, x:x+w] == idx+1
+        summary = {}
+        if regional_reliability is not None:
+            summary["mean_reliability"] = float(regional_reliability[y:y+h,x:x+w][members].mean())
+        regions.append({**summary, "box": [x * size[0] // width, y * size[1] // height,
                                ((x + w) * size[0] + width - 1) // width,
                                ((y + h) * size[1] + height - 1) // height],
-                        "area_fraction": area / signal.size,
+                        "map_pixels": area, "area_fraction": area / signal.size,
                         "mean_response": float(signal[y:y+h, x:x+w][labels[y:y+h, x:x+w] == idx+1].mean())})
     return Localization(signal, {
         "top_patch_mean": float(selected.mean()), "max_response": float(signal.max()),

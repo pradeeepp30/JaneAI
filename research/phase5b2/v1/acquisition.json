@@ -1,0 +1,73 @@
+{
+  "assets": {
+    "coffee": {
+      "path": "data/phase5b2-intake/cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7.png",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/coffee.png",
+      "photographer": "Rachel Michetti",
+      "license": "CC0-1.0",
+      "bytes": 466706,
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "parent": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+    },
+    "chelsea": {
+      "path": "data/phase5b2-intake/596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb.png",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/chelsea.png",
+      "photographer": "Stefan van der Walt",
+      "license": "CC0-1.0",
+      "bytes": 240512,
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "parent": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+    },
+    "splice24": {
+      "path": "data/phase5b2-intake/a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92.png",
+      "sha256": "a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92",
+      "parent": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "donor": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "width": 24
+    },
+    "change24": {
+      "path": "data/phase5b2-intake/c0d46ee98ba295ca169526241cc613e9a89f1a620130b5e7e3683a06ef5f9c55.png",
+      "sha256": "c0d46ee98ba295ca169526241cc613e9a89f1a620130b5e7e3683a06ef5f9c55",
+      "parent": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "donor": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "width": 24
+    },
+    "splice96": {
+      "path": "data/phase5b2-intake/0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0.png",
+      "sha256": "0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0",
+      "parent": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "donor": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "width": 96
+    },
+    "change96": {
+      "path": "data/phase5b2-intake/ba5e3e3c49f4c90d96a73e9787c58171b43aa5b9c290644566eb6d49e4259065.png",
+      "sha256": "ba5e3e3c49f4c90d96a73e9787c58171b43aa5b9c290644566eb6d49e4259065",
+      "parent": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "donor": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "family": "coffee-chelsea-connected",
+      "split": "development",
+      "width": 96
+    }
+  },
+  "historical": {
+    "historical_inputs": 623,
+    "including_fitted": 851,
+    "all_historical_unique": 1635,
+    "known_coco_family_overlap": [],
+    "control_rows": 4,
+    "control_unique": 4,
+    "collisions": []
+  },
+  "stage1_candidates": [],
+  "status": "development only; published demo photos, unknown pretrained membership; constructed pixel differences"
+}

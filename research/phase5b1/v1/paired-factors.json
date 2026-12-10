@@ -1,0 +1,174 @@
+{
+  "effects": {
+    "source:500_jpeg minus 500_png": {
+      "families": 17,
+      "mean_margin_difference": -0.006913000497281374,
+      "descriptive_resample_interval": [
+        -0.058447553020075003,
+        0.039022903570529906
+      ],
+      "flags_added": 0,
+      "flags_lost": 1
+    },
+    "source:1024_jpeg minus 1024_png": {
+      "families": 17,
+      "mean_margin_difference": 0.03617997324670771,
+      "descriptive_resample_interval": [
+        -0.012390884834289925,
+        0.09503500198953276
+      ],
+      "flags_added": 1,
+      "flags_lost": 0
+    },
+    "source:1024_png minus 500_png": {
+      "families": 17,
+      "mean_margin_difference": -0.0017017650045517696,
+      "descriptive_resample_interval": [
+        -0.04898512280954639,
+        0.03768658757904929
+      ],
+      "flags_added": 0,
+      "flags_lost": 1
+    },
+    "source:1024_jpeg minus 500_jpeg": {
+      "families": 17,
+      "mean_margin_difference": 0.04139120873943731,
+      "descriptive_resample_interval": [
+        -0.012576807498995044,
+        0.09935718886339809
+      ],
+      "flags_added": 1,
+      "flags_lost": 0
+    },
+    "edit:500_jpeg minus 500_png": {
+      "families": 17,
+      "mean_margin_difference": -0.4492687049374643,
+      "descriptive_resample_interval": [
+        -0.5031181717112023,
+        -0.39143823930892435
+      ],
+      "flags_added": 0,
+      "flags_lost": 14
+    },
+    "edit:1024_jpeg minus 1024_png": {
+      "families": 17,
+      "mean_margin_difference": -0.29398783628749786,
+      "descriptive_resample_interval": [
+        -0.35868445421689715,
+        -0.23008764471483853
+      ],
+      "flags_added": 0,
+      "flags_lost": 9
+    },
+    "edit:1024_png minus 500_png": {
+      "families": 17,
+      "mean_margin_difference": -0.00799170430701227,
+      "descriptive_resample_interval": [
+        -0.023722499414399273,
+        0.006556515031278089
+      ],
+      "flags_added": 0,
+      "flags_lost": 0
+    },
+    "edit:1024_jpeg minus 500_jpeg": {
+      "families": 17,
+      "mean_margin_difference": 0.1472891643429542,
+      "descriptive_resample_interval": [
+        0.0801769619585522,
+        0.22018274040748861
+      ],
+      "flags_added": 5,
+      "flags_lost": 0
+    }
+  },
+  "instruction_strata": {
+    "1024_jpeg": {
+      "background or scene": {
+        "n": 2,
+        "flags": 2
+      },
+      "replacement": {
+        "n": 6,
+        "flags": 4
+      },
+      "appearance or action": {
+        "n": 4,
+        "flags": 1
+      },
+      "insertion or scene interaction": {
+        "n": 4,
+        "flags": 1
+      },
+      "removal": {
+        "n": 1,
+        "flags": 0
+      }
+    },
+    "1024_png": {
+      "background or scene": {
+        "n": 2,
+        "flags": 2
+      },
+      "replacement": {
+        "n": 6,
+        "flags": 6
+      },
+      "appearance or action": {
+        "n": 4,
+        "flags": 4
+      },
+      "insertion or scene interaction": {
+        "n": 4,
+        "flags": 4
+      },
+      "removal": {
+        "n": 1,
+        "flags": 1
+      }
+    },
+    "500_jpeg": {
+      "background or scene": {
+        "n": 2,
+        "flags": 1
+      },
+      "replacement": {
+        "n": 6,
+        "flags": 1
+      },
+      "appearance or action": {
+        "n": 4,
+        "flags": 1
+      },
+      "insertion or scene interaction": {
+        "n": 4,
+        "flags": 0
+      },
+      "removal": {
+        "n": 1,
+        "flags": 0
+      }
+    },
+    "500_png": {
+      "background or scene": {
+        "n": 2,
+        "flags": 2
+      },
+      "replacement": {
+        "n": 6,
+        "flags": 6
+      },
+      "appearance or action": {
+        "n": 4,
+        "flags": 4
+      },
+      "insertion or scene interaction": {
+        "n": 4,
+        "flags": 4
+      },
+      "removal": {
+        "n": 1,
+        "flags": 1
+      }
+    }
+  }
+}

@@ -1,6 +1,9 @@
 """Local, sequential GPU inference for the evaluated advanced editing stack."""
 from __future__ import annotations
-import base64,io,logging
+import base64,io,logging,time
+from dataclasses import asdict
+from src.models.execution import detector_record
+from src.utils.privacy import safe_error
 from functools import lru_cache
 import numpy as np
 from PIL import Image
@@ -42,12 +45,24 @@ def run_advanced_check(job:dict,image:Image.Image, measurements:dict|None=None)-
         check_cancel(job)
         event(job,'Running local editing check: '+NAMES[name],.9+.07*index/len(planned))
         detector=None
+        run = detector_record(name, NAMES[name], NAMES[name], None, "localization")
+        job.setdefault("detector_runs", {})[NAMES[name]] = run
+        run.update(status="loading_model", device=str(get_device()))
+        job["phase"] = "loading_model"
+        started = time.perf_counter()
         try:
             detector=_detector() if name=='trufor' else advanced_detector(name)
             if name=='trufor' and any(old[k]!=detector.metadata[k] for k in ('weights_sha256','source_revision')):
                 raise ValueError('TruFor release changed after fitting the advanced stack')
             if detector.mapping.summary()!=old['label_mapping']:raise ValueError(f'{NAMES[name]} label mapping changed after fitting')
+            run.update(load_seconds=time.perf_counter()-started, class_label_mapping=asdict(detector.mapping),
+                       checkpoint_revision=detector.metadata.get("weights_revision") or detector.metadata.get("weights_sha256"),
+                       status="running_inference")
+            job["phase"] = "running_inference"
+            started = time.perf_counter()
             result=predict_edit(detector,image)
+            run.update(inference_seconds=time.perf_counter()-started, raw_score=result["score"],
+                       preprocessing={"original_size":list(image.size),"analyzed_size":result["analyzed_size"]})
             if name == "trufor" and measurements is not None:
                 measurements[name] = (result, detector.metadata["weights_sha256"], str(detector.device))
             scores[name]=result['score']
@@ -56,11 +71,17 @@ def run_advanced_check(job:dict,image:Image.Image, measurements:dict|None=None)-
                 'overlay':png(overlay(preview, result['anomaly'])),
                 'label_mapping':detector.mapping.summary()}
             if 'reliability' in result:record['reliability_map']=map_png(result['reliability'])
+            path = f"/local_edits/detectors/{len(records)}"
+            run.update(status="completed", localization_map_ref=path+"/anomaly_map",
+                       reliability_map_ref=path+"/reliability_map" if "reliability" in result else None)
             records.append(record)
-        except InterruptedError:raise
+        except InterruptedError:
+            run['status'] = 'cancelled'
+            raise
         except (OSError,ValueError,KeyError,RuntimeError,ImportError) as exc:
-            logger.exception('Local detector failed: %s',name)
-            errors.append({'model':NAMES[name],'error':str(exc)})
+            run.update(status='failed',error=safe_error(exc))
+            logger.error('Local detector failed: %s (%s)',name,type(exc).__name__)
+            errors.append({'model':NAMES[name],'error':safe_error(exc)})
             event(job,f'{NAMES[name]} unavailable: {exc}',.96,'warning')
         finally:
             if detector is not None:detector.offload()
@@ -68,7 +89,7 @@ def run_advanced_check(job:dict,image:Image.Image, measurements:dict|None=None)-
     score,contributions,branches=None,{},{}
     try:score,branches,contributions=apply_edit_review(scores,profile)
     except ValueError as exc:
-        errors.append({'model':'Local editing stack','error':str(exc)})
+        errors.append({'model':'Local editing stack','error':safe_error(exc)})
     flagged=score is not None and needs_local_review(score,profile['review_threshold'])
     # Follow the actual review branch, never manufacture a more dramatic map.
     triggering=[r for r in records if branches.get(r['feature'],{}).get('review_required')]

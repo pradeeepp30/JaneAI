@@ -58,9 +58,11 @@ def load_gend_clip(source: str, revision: str | None = None) -> tuple[GenDCLIP, 
         raise ValueError("This adapter supports only the released GenD CLIP-L/14 checkpoint")
     if getattr(config, "head", None) not in {"linear", "LinearNorm"}:
         raise ValueError(f"Unsupported GenD head: {getattr(config, 'head', None)}")
-    vision_config = CLIPVisionConfig.from_pretrained(config.backbone)
+    from src.models.checkpoints import CLIP, manifest
+    pin = manifest()[CLIP]["revision"]
+    vision_config = CLIPVisionConfig.from_pretrained(CLIP, revision=pin, local_files_only=True)
     vision_config._attn_implementation = "eager"
-    processor = CLIPImageProcessor.from_pretrained(config.backbone)
+    processor = CLIPImageProcessor.from_pretrained(CLIP, revision=pin, local_files_only=True)
     weights = (str(Path(source) / "model.safetensors") if Path(source).is_dir() else
                hf_hub_download(source, "model.safetensors", revision=revision))
     # Avoid holding both randomly initialized 304M parameters and loaded weights in RAM.

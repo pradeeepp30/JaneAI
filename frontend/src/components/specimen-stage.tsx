@@ -1,3 +1,4 @@
+import { RasterLens } from './raster-lens';
 import { useRef, useState } from 'react';
 import type { Job, Result } from '@/lib/api';
 
@@ -10,6 +11,7 @@ type Props = {
 
 export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}: Props) {
  const [layer, setLayer] = useState<Layer>('Original');
+ const [regionIndex,setRegionIndex]=useState(-1);
  const [localizer, setLocalizer] = useState('');
  const [reveal, setReveal] = useState(54);
  const [opacity, setOpacity] = useState(75);
@@ -17,6 +19,7 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
  const [zoom,setZoom]=useState(1),[comparison,setComparison]=useState('Split'),[boxes,setBoxes]=useState(true);
  const [pixel,setPixel]=useState<number[]>([]),[viewerError,setViewerError]=useState('');
  const frameRef=useRef<HTMLDivElement>(null);
+ const drag=useRef<{x:number;y:number;left:number;top:number}|null>(null);
  const full = result.faces.find(region => region.full_image && region.frame === result.faces[face]?.frame);
  const region = result.faces[face];
  const video = result.media_type === 'video';
@@ -30,6 +33,11 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
    src: item.overlay || item.heatmap, description: item.description, mask:item.heatmap,
    boxes:item.regions.map(region=>region.box), sourceSize:item.original_size,
   })),
+  ...(result.multistream_assessment?.spatial_agreement?[{name:'Spatial agreement',src:result.multistream_assessment.spatial_agreement.map,description:'Threshold overlap: black neither, dark gray TruFor only, light gray CAT-Net only, white both. '+result.multistream_assessment.spatial_agreement.both_pixels+' pixels shared.'}]:[]),
+  ...Object.entries(result.multistream_assessment?.localizations ?? {}).flatMap(([name,item])=>[
+   ...(item.raw_map?[{name:name+' raw response',src:item.raw_map,mask:item.raw_map,boxes:item.raw_regions?.map(r=>r.box),sourceSize:item.original_size,description:'Learned localization. Boxes follow the selected raw-response threshold.'}]:[]),
+   ...(item.reliability?[{name:name+' reliability',src:item.reliability,mask:item.reliability,description:'Model reliability for each location.'}]:[]),
+  ]),
   ...result.local_edits?.detectors?.filter(item=>item.overlay || item.anomaly_map).map(item=>({
    name:item.name, src:item.overlay || item.anomaly_map, description:'Local editing detector response.', mask:item.anomaly_map,
   })) ?? [],
@@ -52,7 +60,26 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
  return <section className="specimen-stage" aria-label="Specimen stage">
   <div className="section-label"><h2>Specimen</h2><span>{video && region ? `Frame ${region.frame} / ${region.timestamp.toFixed(2)} s` : result.file_properties ? `${result.file_properties.width} × ${result.file_properties.height} px` : result.media_type}</span></div>
   <figure>
-   <div className="specimen-frame specimen-viewport" ref={frameRef} tabIndex={0} aria-label="Specimen viewport. Use arrow keys to pan when zoomed.">
+   <div className="specimen-frame specimen-viewport" ref={frameRef} tabIndex={0} aria-label="Specimen viewport. Use arrow keys to pan when zoomed."
+    onKeyDown={event=>{
+     if(zoom<=1||event.target!==event.currentTarget)return;
+     const direction:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+     const delta=direction[event.key];
+     if(delta){event.preventDefault();event.currentTarget.scrollBy(delta[0]*36,delta[1]*36);}
+    }}
+    onPointerDown={event=>{
+     if(zoom<=1||event.button!==0||event.target instanceof HTMLInputElement||event.pointerType==='touch')return;
+     const frame=event.currentTarget;
+     drag.current={x:event.clientX,y:event.clientY,left:frame.scrollLeft,top:frame.scrollTop};
+     frame.setPointerCapture?.(event.pointerId);
+    }}
+    onPointerMove={event=>{
+     if(!drag.current)return;
+     const {x,y,left,top}=drag.current;
+     event.currentTarget.scrollTo(left+x-event.clientX,top+y-event.clientY);
+    }}
+    onLostPointerCapture={()=>{drag.current=null;}} onPointerUp={()=>{drag.current=null;}}
+    onPointerCancel={()=>{drag.current=null;}} onPointerLeave={()=>setPixel([])}>
     {base ? <div className="specimen-image" data-zoomed={zoom>1} style={ratio?{width:`min(${zoom*100}%, ${zoom*ratio*(video?48:62)}vh, ${zoom*ratio*720}px)`}:undefined} onPointerMove={event=>{
       const img=event.currentTarget.querySelector('img');
       if(!img||!img.naturalWidth)return;
@@ -70,6 +97,7 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
       <input className="reveal-input" type="range" aria-label="Reveal original versus selected layer" aria-valuetext={`${reveal}% original`} value={reveal} min="0" max="100" onChange={event=>setReveal(+event.target.value)}/>
      </>}
      {graphic&&layer==='Localisation'&&!explanation&&comparison==='Split'&&boxes&&independent?.sourceSize&&independent.boxes?.map(([x,y,right,bottom],i)=>{
+      if(regionIndex>=0&&regionIndex!==i)return null;
       const [w,h]=independent.sourceSize!;
       return <span className="change-box" key={i} style={{left:`${x/w*100}%`,top:`${y/h*100}%`,width:`${(right-x)/w*100}%`,height:`${(bottom-y)/h*100}%`}}/>;
      })}
@@ -84,6 +112,7 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
    <button className="secondary" type="button" disabled={!base||zoom>=4} onClick={()=>setZoom(level=>Math.min(4,level+.25))}>Zoom in</button>
    <button className="secondary" type="button" disabled={!base} onClick={()=>{const active=document.fullscreenElement;if(active){void document.exitFullscreen();return;} if(!frameRef.current?.requestFullscreen){setViewerError('Fullscreen is unavailable in this browser.');return;}void frameRef.current.requestFullscreen().catch(()=>setViewerError('Fullscreen was blocked by this browser.'));}}>Fullscreen</button>
   </div>
+  {base&&<RasterLens original={base} layer={graphic} opacity={opacity} point={pixel} label={explanation?'Explanatory saliency':layer==='Original'?'Original pixels':layer==='Localisation'?independent?.name??'Learned localization':'Heuristic '+layer}/>}
   {viewerError&&<p className="footnote" role="status">{viewerError}</p>}
   {showLayers&&<fieldset className="layer-field"><legend>Evidence layers</legend>
    <div className="layer-control" role="group" aria-label="Evidence layer">
@@ -93,7 +122,8 @@ export function SpecimenStage({result, originalUrl, face, overlay, tab, onFrame}
     })}
    </div>
   </fieldset>}
-  {!explanation&&layer==='Localisation'&&localizers.length>1&&<label className="stage-select">Localisation model<select value={independent?.name} onChange={event=>setLocalizer(event.target.value)}>{localizers.map(item=><option key={item.name}>{item.name}</option>)}</select></label>}
+  {!explanation&&layer==='Localisation'&&localizers.length>1&&<label className="stage-select">Localisation model<select value={independent?.name} onChange={event=>{setLocalizer(event.target.value);setRegionIndex(-1);}}>{localizers.map(item=><option key={item.name}>{item.name}</option>)}</select></label>}
+  {layer==='Localisation'&&!!independent?.boxes?.length&&<label>Inspect bounding region<select value={regionIndex} onChange={e=>{setRegionIndex(+e.target.value);setBoxes(true);}}><option value={-1}>All regions</option>{independent.boxes.map((box,i)=><option key={i} value={i}>Region {i+1} ({box.join(', ')})</option>)}</select></label>}
   {graphic&&<label className="opacity-control"><span>Layer opacity</span><input type="range" min="0" max="100" value={opacity} onChange={event=>setOpacity(+event.target.value)}/><span className="mono">{opacity}%</span></label>}
   {graphic&&<div className="viewer-controls"><label>Comparison<select value={comparison} onChange={event=>setComparison(event.target.value)}><option>Split</option><option>Side by side</option></select></label>
     {layer==='Localisation'&&independent?.mask&&<><label className="checkbox-label"><input type="checkbox" checked={boxes} onChange={event=>setBoxes(event.target.checked)}/>Region boxes</label><a className="secondary" href={independent.mask} download="JANE AI - model response.png">Download response map</a></>}

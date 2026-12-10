@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { JSDOM } from 'jsdom';
+import type { Job } from '../src/lib/api';
 
 async function main() {
   const imagePath=process.argv[2];
@@ -29,6 +30,7 @@ async function main() {
   const {act,createElement,StrictMode}=await import('react');
   const {createRoot}=await import('react-dom/client');
   const {default:Workspace}=await import('../src/app/page');
+  const {displayVerdict}=await import('../src/components/case-summary');
   const root=createRoot(dom.window.document.getElementById('root')!);
   const waitFor=async(predicate:()=>boolean,label:string)=>{
     const deadline=Date.now()+120000;
@@ -48,6 +50,13 @@ async function main() {
     await act(async()=>{input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
     await waitFor(()=>!!dom.window.document.querySelector('[data-testid="analysis-result"]'),'real result displayed after upload');
     assert.equal(created.length,1,'A file selection must submit exactly one job, including in StrictMode');
+    const response=await originalFetch(`${base}/api/jobs/${created[0]}`);
+    assert(response.ok);
+    const {result}=await response.json() as Job;
+    assert(result);
+    const unresolved={...result,verdict:'Likely Fake',faces:[],hybrid_assessment:undefined,multistream_assessment:undefined};
+    assert.equal(displayVerdict(unresolved),'Inconclusive.','The combined flag does not identify the manipulation type');
+    assert.equal(displayVerdict({...unresolved,faces:[{...result.faces[0],full_image:false,verdict:'Likely Fake'}]}),'Likely edited / manipulated.');
     const properties=dom.window.document.querySelector<HTMLDetailsElement>('[data-testid="file-properties"]');
     assert(properties,'Original file properties must be displayed');
     assert(properties.textContent?.includes(basename(imagePath)));
@@ -55,6 +64,22 @@ async function main() {
     assert(properties.textContent?.includes('Filenames and metadata are editable'));
     await act(async()=>properties.querySelector('summary')!.click());
     assert(properties.open,'File-property details should expand');
+    assert(properties.querySelector('input[type="search"]'),'Metadata filter should render');
+    assert(properties.querySelector('[aria-label="Copy Difference hash"]'),'dHash should be copyable');
+    assert(dom.window.document.body.textContent?.includes('Provenance timeline'));
+    assert(dom.window.document.body.textContent?.includes('Asset binding'));
+    const evidenceResponse=await originalFetch(`${base}/api/jobs/${created[0]}/evidence`);
+    assert(evidenceResponse.ok);
+    const evidence=await evidenceResponse.json();
+    assert.equal(evidence.fingerprints.sha256,result.file_properties?.sha256);
+    const zoom=Array.from(dom.window.document.querySelectorAll('button')).find(element=>element.textContent==='Zoom in')!;
+    await act(async()=>zoom.click());
+    const viewport=dom.window.document.querySelector<HTMLElement>('.specimen-viewport')!;
+    assert(viewport.querySelector('[data-zoomed="true"]'));
+    let scroll:number[]=[];
+    viewport.scrollBy=(x?:number|ScrollToOptions,y?:number)=>{if(typeof x==='number'&&y!==undefined)scroll=[x,y];};
+    await act(async()=>viewport.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true})));
+    assert.deepEqual(scroll,[36,0]);
     assert(dom.window.document.body.textContent?.includes('Model scores'));
     assert(dom.window.document.body.textContent?.includes('Content Credentials'));
     assert(dom.window.document.body.textContent?.includes('Generator attribution'));
@@ -62,6 +87,14 @@ async function main() {
     const fusion=dom.window.document.querySelector('[data-testid="multistream-evidence"]');
     assert(fusion?.textContent?.includes('Whole-image synthesis'));
     assert(fusion?.textContent?.includes('Top patch mean'));
+    assert(result.multistream_assessment?.localizations.trufor.raw_map?.startsWith('data:image/png;base64,'));
+    assert(result.multistream_assessment?.localizations.trufor.reliability?.startsWith('data:image/png;base64,'));
+    const artifact=result.multistream_assessment?.localizations.trufor.artifacts?.anomaly;
+    assert(artifact);
+    const raster=await originalFetch(base+'/api'+artifact);
+    assert(raster.ok);
+    assert.equal(Buffer.from(await raster.arrayBuffer()).subarray(1,6).toString(),'NUMPY');
+    assert(dom.window.document.body.textContent?.includes('Inspect selected raster'));
     assert(fusion?.querySelector('img[alt="TruFor heatmap on the original"]'));
     assert(dom.window.document.body.textContent?.includes('Digital forensic measurements'));
     assert(dom.window.document.body.textContent?.includes('SIFT copy-move'));
@@ -83,6 +116,7 @@ async function main() {
     const button=(text:string)=>Array.from(dom.window.document.querySelectorAll('button')).find(element=>element.getAttribute('aria-label')===text||element.textContent?.trim()===text);
     await act(async()=>button('Settings')!.click());
     assert(dom.window.document.querySelector('[role="dialog"][aria-label="Analysis settings"]'));
+    assert(dom.window.document.body.textContent?.includes('TruFor and CAT-Net v2'));
     assert(dom.window.document.body.textContent?.includes('Fitted ensemble (exploratory)'));
     await act(async()=>dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
     await act(async()=>button('History')!.click());

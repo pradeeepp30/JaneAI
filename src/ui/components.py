@@ -13,7 +13,7 @@ from src.models.fusion import VerdictResult
 LIMITATIONS_ITEMS = [
     "Pretrained checkpoints may not generalise well beyond their original training datasets or unseen generators.",
     "Videos are analysed frame-by-frame with no temporal or audio-visual consistency model.",
-    "The output score is a statistical probability estimate, not forensic proof of manipulation.",
+    "Detector scores are model responses. Calibration depends on the selected ensemble and its evaluation data.",
     "Do not use this tool alone for legal, journalistic verification, or other high-stakes decisions.",
 ]
 
@@ -45,7 +45,7 @@ def render_verdict_card(verdict: VerdictResult, subtitle: str = "") -> None:
         f"""
         <div class="verdict-card verdict-card--{variant}">
             <div class="verdict-badge verdict-badge--{variant}">{v}</div>
-            <div class="verdict-score">{verdict.p_fake:.1%} <span style="font-size:0.95rem;font-weight:500;opacity:0.75;">P(Fake)</span></div>
+            <div class="verdict-score">{verdict.p_fake:.1%} <span style="font-size:0.95rem;font-weight:500;opacity:0.75;">ensemble score</span></div>
             <div class="verdict-meta">
                 Fusion: <strong>{verdict.fusion_method}</strong> &bull;
                 Model disagreement (std): <strong>{verdict.disagreement_std:.3f}</strong>{extra_line}
@@ -67,8 +67,7 @@ def render_per_model_table(
         rows.append(
             {
                 "Model": name,
-                "P(Fake)": round(float(p_fake), 4),
-                "Confidence %": f"{float(p_fake):.1%}",
+                "Raw fake-class score": round(float(p_fake), 4),
                 "Weight": weights.get(name, 1.0),
                 "Model Lean": "Fake" if p_fake >= threshold else "Real",
                 "Label Mapping": label_summaries.get(name, ""),

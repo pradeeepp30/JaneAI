@@ -1,0 +1,1970 @@
+[
+  {
+    "sha256": "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.02685546875,
+        "false_regions": 2
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0006103515625,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0274658203125,
+        "false_regions": 3
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.012440999348958334,
+        "false_regions": 6
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.09226481119791667,
+        "false_regions": 8
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.0274658203125
+  },
+  {
+    "sha256": "5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.008921305338541666,
+        "false_regions": 3
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.008921305338541666,
+        "false_regions": 3
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.018280029296875,
+        "false_regions": 7
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.08892822265625,
+        "false_regions": 16
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.008921305338541666
+  },
+  {
+    "sha256": "9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.08162434895833333,
+        "false_regions": 4
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.045756022135416664,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.12738037109375,
+        "false_regions": 5
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.000335693359375,
+        "false_regions": 2
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.09999593098958333,
+        "false_regions": 3
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.12738037109375
+  },
+  {
+    "sha256": "fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.01348876953125,
+        "false_regions": 2
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.14141845703125,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.013407389322916666,
+        "false_regions": 2
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.14149983723958334,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.039571126302083336,
+        "false_regions": 8
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.08454386393229167,
+        "false_regions": 11
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.14149983723958334,
+        "false_regions": 1
+      }
+    },
+    "disagreement_fraction": 0.12809244791666666
+  },
+  {
+    "sha256": "61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.02587890625,
+        "false_regions": 8
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.02587890625,
+        "false_regions": 8
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.047068277994791664,
+        "false_regions": 3
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.08203125,
+        "false_regions": 3
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.02587890625
+  },
+  {
+    "sha256": "77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712",
+    "cohort": "CASIA v2",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.012522379557291666,
+        "false_regions": 13
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.012522379557291666,
+        "false_regions": 13
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0002848307291666667,
+        "false_regions": 1
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.09999593098958333,
+        "false_regions": 7
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.012522379557291666
+  },
+  {
+    "sha256": "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.9138749031758326,
+        "dice": 0.9549996205701565,
+        "recall": 0.9358021019234583,
+        "highlighted": 0.10325866666666667,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.002106666666666667,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.8967269963422165,
+        "dice": 0.9455519935884592,
+        "recall": 0.9358021019234583,
+        "highlighted": 0.10536533333333334,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": 0.056662700773349194,
+        "dice": 0.10724841660802252,
+        "recall": 0.056662700773349194,
+        "highlighted": 0.006096,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.3601883986117997,
+        "dice": 0.5296154547111354,
+        "recall": 0.5042137616498116,
+        "highlighted": 0.097264,
+        "false_regions": 12
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.10536533333333334
+  },
+  {
+    "sha256": "6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.9601906657587345,
+        "dice": 0.979691090802202,
+        "recall": 0.9849022136256179,
+        "highlighted": 0.19134521484375,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.6374464917178485,
+        "dice": 0.7785860422823369,
+        "recall": 0.9201053084031807,
+        "highlighted": 0.2581583658854167,
+        "false_regions": 2
+      },
+      "intersection": {
+        "iou": 0.8991596638655462,
+        "dice": 0.9469026548672567,
+        "recall": 0.9140876853642811,
+        "highlighted": 0.17620849609375,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.6821897540225633,
+        "dice": 0.8110734860811821,
+        "recall": 0.9909198366645176,
+        "highlighted": 0.2732950846354167,
+        "false_regions": 2
+      },
+      "mean_rank": {
+        "iou": 0.11261551687083601,
+        "dice": 0.20243384199343248,
+        "recall": 0.11261551687083601,
+        "highlighted": 0.021321614583333332,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.49113475177304966,
+        "dice": 0.6587395957193817,
+        "recall": 0.49113475177304966,
+        "highlighted": 0.092987060546875,
+        "false_regions": 0
+      },
+      "supported_components": {
+        "iou": 0.9357653863717084,
+        "dice": 0.9668169427552946,
+        "recall": 0.9909198366645176,
+        "highlighted": 0.19877115885416666,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.09708658854166667
+  },
+  {
+    "sha256": "bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0027872721354166665,
+        "false_regions": 4
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0027872721354166665,
+        "false_regions": 4
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.01812744140625,
+        "false_regions": 9
+      },
+      "max_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.088226318359375,
+        "false_regions": 14
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.0027872721354166665
+  },
+  {
+    "sha256": "e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.020060221354166668,
+        "false_regions": 3
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.020060221354166668,
+        "false_regions": 3
+      },
+      "mean_rank": {
+        "iou": 0.20382165605095542,
+        "dice": 0.3386243386243386,
+        "recall": 0.21864324060517326,
+        "highlighted": 0.01214599609375,
+        "false_regions": 2
+      },
+      "max_rank": {
+        "iou": 0.39419475655430714,
+        "dice": 0.5654801880456682,
+        "recall": 0.924597364568082,
+        "highlighted": 0.094635009765625,
+        "false_regions": 10
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.020060221354166668
+  },
+  {
+    "sha256": "c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.19376357430964938,
+        "dice": 0.32462638076673167,
+        "recall": 0.19376357430964938,
+        "highlighted": 0.012705485026041666,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.4083698443873697,
+        "dice": 0.5799184724308089,
+        "recall": 0.41932981694073845,
+        "highlighted": 0.029256184895833332,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.15854793670493328,
+        "dice": 0.273701124799143,
+        "recall": 0.15854793670493328,
+        "highlighted": 0.010396321614583334,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.4426650551442816,
+        "dice": 0.6136768247984082,
+        "recall": 0.45454545454545453,
+        "highlighted": 0.031565348307291664,
+        "false_regions": 0
+      },
+      "mean_rank": {
+        "iou": 0.6470769230769231,
+        "dice": 0.7857276293667103,
+        "recall": 0.6524976729754887,
+        "highlighted": 0.0433349609375,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.6659600997506234,
+        "dice": 0.7994910560586782,
+        "recall": 0.8285758609990692,
+        "highlighted": 0.070343017578125,
+        "false_regions": 6
+      },
+      "supported_components": {
+        "iou": 0.4083698443873697,
+        "dice": 0.5799184724308089,
+        "recall": 0.41932981694073845,
+        "highlighted": 0.029256184895833332,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.021169026692708332
+  },
+  {
+    "sha256": "4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c",
+    "cohort": "CASIA v2",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.21220906575520834,
+        "false_regions": 3
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.21220906575520834,
+        "false_regions": 3
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.026234944661458332,
+        "false_regions": 4
+      },
+      "max_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.08241780598958333,
+        "false_regions": 24
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.21220906575520834
+  },
+  {
+    "sha256": "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.007657368977864583,
+        "false_regions": 5
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.000926971435546875,
+        "false_regions": 2
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.008584340413411459,
+        "false_regions": 7
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.029462178548177082,
+        "false_regions": 20
+      },
+      "max_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.07998148600260417,
+        "false_regions": 47
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.008584340413411459
+  },
+  {
+    "sha256": "73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.006474086216517857,
+        "false_regions": 7
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.175506591796875,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.18198067801339285,
+        "false_regions": 8
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.004811604817708333,
+        "false_regions": 15
+      },
+      "max_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.09887840634300596,
+        "false_regions": 52
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.18198067801339285
+  },
+  {
+    "sha256": "bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.01013470818014706,
+        "false_regions": 7
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0001579733455882353,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.010292681525735294,
+        "false_regions": 8
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.026477768841911765,
+        "false_regions": 18
+      },
+      "max_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.08116957720588236,
+        "false_regions": 47
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.010292681525735294
+  },
+  {
+    "sha256": "30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.018048604329427082,
+        "false_regions": 11
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 3.5603841145833336e-05,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 3.5603841145833336e-05,
+        "false_regions": 1
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.018048604329427082,
+        "false_regions": 11
+      },
+      "mean_rank": {
+        "iou": 0.004093474286622685,
+        "dice": 0.00815357213536513,
+        "recall": 0.01123718088588261,
+        "highlighted": 0.020470937093098957,
+        "false_regions": 14
+      },
+      "max_rank": {
+        "iou": 0.02586968638272998,
+        "dice": 0.05043464433372204,
+        "recall": 0.20761509927994765,
+        "highlighted": 0.08430226643880208,
+        "false_regions": 54
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.011999766031901041,
+        "false_regions": 1
+      }
+    },
+    "disagreement_fraction": 0.01801300048828125
+  },
+  {
+    "sha256": "41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.15148481815148482,
+        "dice": 0.2631121414082874,
+        "recall": 0.699460768130296,
+        "highlighted": 0.04987970987955729,
+        "false_regions": 21
+      },
+      "catnet": {
+        "iou": 0.0400507880427282,
+        "dice": 0.07701698513800424,
+        "recall": 0.15967866182458457,
+        "highlighted": 0.036357879638671875,
+        "false_regions": 4
+      },
+      "intersection": {
+        "iou": 0.07915069301091124,
+        "dice": 0.1466907143247527,
+        "recall": 0.14768350390667986,
+        "highlighted": 0.01171112060546875,
+        "false_regions": 4
+      },
+      "union": {
+        "iou": 0.10558204860203815,
+        "dice": 0.19099812399367772,
+        "recall": 0.7114559260482007,
+        "highlighted": 0.07452646891276042,
+        "false_regions": 21
+      },
+      "mean_rank": {
+        "iou": 0.22079539598007214,
+        "dice": 0.36172383465259456,
+        "recall": 0.5657532739077803,
+        "highlighted": 0.02458953857421875,
+        "false_regions": 2
+      },
+      "max_rank": {
+        "iou": 0.0942124372568023,
+        "dice": 0.17220136428533658,
+        "recall": 0.7167381974248928,
+        "highlighted": 0.08463160196940105,
+        "false_regions": 21
+      },
+      "supported_components": {
+        "iou": 0.12154716910174687,
+        "dice": 0.2167490988347724,
+        "recall": 0.7113458787278529,
+        "highlighted": 0.06428782145182292,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.06281534830729167
+  },
+  {
+    "sha256": "543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a",
+    "cohort": "IMD2020 mirror",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0005124409993489584,
+        "false_regions": 8
+      },
+      "catnet": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0005162556966145834,
+        "false_regions": 3
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0010286966959635417,
+        "false_regions": 11
+      },
+      "mean_rank": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.019612630208333332,
+        "false_regions": 28
+      },
+      "max_rank": {
+        "iou": 0.0600065625769052,
+        "dice": 0.1132192284376572,
+        "recall": 0.4268624781170978,
+        "highlighted": 0.0855115254720052,
+        "false_regions": 71
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.0010286966959635417
+  },
+  {
+    "sha256": "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0013104098962155363,
+        "dice": 0.0026173899387530756,
+        "recall": 0.0013104098962155363,
+        "highlighted": 0.000861672794117647,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.06803648181151065,
+        "dice": 0.12740478994895957,
+        "recall": 0.06803648181151065,
+        "highlighted": 0.044738051470588236,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.0013104098962155363,
+        "dice": 0.0026173899387530756,
+        "recall": 0.0013104098962155363,
+        "highlighted": 0.000861672794117647,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.06803648181151065,
+        "dice": 0.12740478994895957,
+        "recall": 0.06803648181151065,
+        "highlighted": 0.044738051470588236,
+        "false_regions": 0
+      },
+      "mean_rank": {
+        "iou": 0.06326658978928609,
+        "dice": 0.11900419028839043,
+        "recall": 0.06326658978928609,
+        "highlighted": 0.0416015625,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.09915434881364224,
+        "dice": 0.1804193358660923,
+        "recall": 0.09915434881364224,
+        "highlighted": 0.0651999080882353,
+        "false_regions": 0
+      },
+      "supported_components": {
+        "iou": 0.06803648181151065,
+        "dice": 0.12740478994895957,
+        "recall": 0.06803648181151065,
+        "highlighted": 0.044738051470588236,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.04387637867647059
+  },
+  {
+    "sha256": "aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.6617822253990946,
+        "dice": 0.7964728654383827,
+        "recall": 0.6840290604605345,
+        "highlighted": 0.0608706550802139,
+        "false_regions": 1
+      },
+      "catnet": {
+        "iou": 0.7618597816960537,
+        "dice": 0.864835884910943,
+        "recall": 0.8938554365225957,
+        "highlighted": 0.09051219919786097,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.6689713731198448,
+        "dice": 0.8016570971727597,
+        "recall": 0.67910355867504,
+        "highlighted": 0.05888619652406417,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.7541847489150652,
+        "dice": 0.8598692348471462,
+        "recall": 0.8987809383080901,
+        "highlighted": 0.0924966577540107,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": 0.5945188794153471,
+        "dice": 0.7457031548392025,
+        "recall": 0.6010343553749539,
+        "highlighted": 0.051909258021390375,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.6672631830112145,
+        "dice": 0.8004293381037567,
+        "recall": 0.6887082871567541,
+        "highlighted": 0.06114221256684492,
+        "false_regions": 0
+      },
+      "supported_components": {
+        "iou": 0.765174546598176,
+        "dice": 0.866967573346003,
+        "recall": 0.8987809383080901,
+        "highlighted": 0.09104486965240642,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.03361046122994652
+  },
+  {
+    "sha256": "919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.5464505820588906,
+        "dice": 0.7067158671586716,
+        "recall": 0.5509781357882624,
+        "highlighted": 0.07435133812010444,
+        "false_regions": 1
+      },
+      "catnet": {
+        "iou": 0.33317353787152443,
+        "dice": 0.49982020855807263,
+        "recall": 0.3732259301879555,
+        "highlighted": 0.06560052219321148,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": 0.23429228998849252,
+        "dice": 0.37963826216669777,
+        "recall": 0.23429228998849252,
+        "highlighted": 0.0311480091383812,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.6113528212100612,
+        "dice": 0.7588069020799055,
+        "recall": 0.6899117759877254,
+        "highlighted": 0.10880385117493473,
+        "false_regions": 2
+      },
+      "mean_rank": {
+        "iou": 0.219102416570771,
+        "dice": 0.35944874457239945,
+        "recall": 0.219102416570771,
+        "highlighted": 0.02912859007832898,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.4963675213675214,
+        "dice": 0.6634299585891761,
+        "recall": 0.5346375143843498,
+        "highlighted": 0.08132751305483028,
+        "false_regions": 1
+      },
+      "supported_components": {
+        "iou": 0.6352498339360838,
+        "dice": 0.7769452969850154,
+        "recall": 0.6602991944764096,
+        "highlighted": 0.09302586488250653,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.07765584203655353
+  },
+  {
+    "sha256": "f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0010767961876832844,
+        "false_regions": 5
+      },
+      "catnet": {
+        "iou": 0.07786663052317701,
+        "dice": 0.14448286702294877,
+        "recall": 0.08073072193922361,
+        "highlighted": 0.0383179068914956,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.07761940147267446,
+        "dice": 0.14405717151454364,
+        "recall": 0.08073072193922361,
+        "highlighted": 0.03939470307917889,
+        "false_regions": 5
+      },
+      "mean_rank": {
+        "iou": 0.039370631826642785,
+        "dice": 0.07575859971615868,
+        "recall": 0.039381696820656946,
+        "highlighted": 0.01293300953079179,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.09005840982238646,
+        "dice": 0.16523593416807916,
+        "recall": 0.10616546636219919,
+        "highlighted": 0.09293667521994135,
+        "false_regions": 11
+      },
+      "supported_components": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.03939470307917889
+  },
+  {
+    "sha256": "a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.011103626100490139,
+        "dice": 0.021963379052082614,
+        "recall": 0.01110620599921002,
+        "highlighted": 0.006461864406779661,
+        "false_regions": 1
+      },
+      "catnet": {
+        "iou": 0.7012078042737689,
+        "dice": 0.8243646690453652,
+        "recall": 0.7891214944585143,
+        "highlighted": 0.5211731991525423,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.011103626100490139,
+        "dice": 0.021963379052082614,
+        "recall": 0.01110620599921002,
+        "highlighted": 0.006461864406779661,
+        "false_regions": 1
+      },
+      "union": {
+        "iou": 0.7012078042737689,
+        "dice": 0.8243646690453652,
+        "recall": 0.7891214944585143,
+        "highlighted": 0.5211731991525423,
+        "false_regions": 0
+      },
+      "mean_rank": {
+        "iou": 0.06791514672738679,
+        "dice": 0.12719202819720637,
+        "recall": 0.06791514672738679,
+        "highlighted": 0.038704978813559325,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.13081793093852184,
+        "dice": 0.23136868873302982,
+        "recall": 0.1310671716350287,
+        "highlighted": 0.07578125,
+        "false_regions": 0
+      },
+      "supported_components": {
+        "iou": 0.7012078042737689,
+        "dice": 0.8243646690453652,
+        "recall": 0.7891214944585143,
+        "highlighted": 0.5211731991525423,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.5147113347457627
+  },
+  {
+    "sha256": "fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba",
+    "cohort": "AutoSplice",
+    "edited": true,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": 0.01742498984388602,
+        "dice": 0.034253119429590015,
+        "recall": 0.01742498984388602,
+        "highlighted": 0.012217203776041666,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": 0.7430667433831991,
+        "dice": 0.8525970060572051,
+        "recall": 0.7494921943009691,
+        "highlighted": 0.53155517578125,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": 0.01742498984388602,
+        "dice": 0.034253119429590015,
+        "recall": 0.01742498984388602,
+        "highlighted": 0.012217203776041666,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": 0.7430667433831991,
+        "dice": 0.8525970060572051,
+        "recall": 0.7494921943009691,
+        "highlighted": 0.53155517578125,
+        "false_regions": 0
+      },
+      "mean_rank": {
+        "iou": 0.005571353955080959,
+        "dice": 0.0110809718935765,
+        "recall": 0.005571353955080959,
+        "highlighted": 0.00390625,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": 0.1401134369061607,
+        "dice": 0.2457885897501145,
+        "recall": 0.14013986419824734,
+        "highlighted": 0.098388671875,
+        "false_regions": 0
+      },
+      "supported_components": {
+        "iou": 0.7179306171843485,
+        "dice": 0.8358086292926328,
+        "recall": 0.7230137542800766,
+        "highlighted": 0.5118916829427084,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.5193379720052084
+  },
+  {
+    "sha256": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0359344482421875,
+        "false_regions": 5
+      }
+    }
+  },
+  {
+    "sha256": "ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.014725,
+        "false_regions": 2
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.056075,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.014725,
+        "false_regions": 2
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.056075,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.04835,
+        "false_regions": 1
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.055575,
+        "false_regions": 5
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.056075,
+        "false_regions": 1
+      }
+    },
+    "disagreement_fraction": 0.04135
+  },
+  {
+    "sha256": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.0,
+        "dice": 0.0,
+        "recall": 0.0,
+        "highlighted": 0.0118408203125,
+        "false_regions": 1
+      }
+    }
+  },
+  {
+    "sha256": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.05194091796875,
+        "false_regions": 2
+      }
+    }
+  },
+  {
+    "sha256": "7cc16f6cea439a4bda8e7d5702fb7ee7057c2cd253879977e1563ab945d92629",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0007,
+        "false_regions": 1
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0007,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.001475,
+        "false_regions": 1
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.099275,
+        "false_regions": 15
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.0007
+  },
+  {
+    "sha256": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.45189572666733596,
+        "dice": 0.6224906077857423,
+        "recall": 0.46311601906786926,
+        "highlighted": 0.21710205078125,
+        "false_regions": 0
+      }
+    }
+  },
+  {
+    "sha256": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    }
+  },
+  {
+    "sha256": "f108a8a17e0754c27c6dcbf72bb836ccdd8f4f7c1c1f25a41b2c3797690d45f3",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.6249,
+        "false_regions": 3
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.6249,
+        "false_regions": 3
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.002275,
+        "false_regions": 5
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.099825,
+        "false_regions": 21
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.6249
+  },
+  {
+    "sha256": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.13358845016524612,
+        "dice": 0.23569126898879852,
+        "recall": 0.9094138543516874,
+        "highlighted": 0.5193328857421875,
+        "false_regions": 2
+      }
+    }
+  },
+  {
+    "sha256": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0093536376953125,
+        "false_regions": 5
+      }
+    }
+  },
+  {
+    "sha256": "64301221380f2fcd4e6f092add40951cc1eca2ddaf56fd3bb3b9bdab6e17008e",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.011375,
+        "false_regions": 2
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.072525,
+        "false_regions": 2
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0089,
+        "false_regions": 2
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.075,
+        "false_regions": 2
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0461,
+        "false_regions": 5
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0732,
+        "false_regions": 6
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.075,
+        "false_regions": 2
+      }
+    },
+    "disagreement_fraction": 0.0661
+  },
+  {
+    "sha256": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.07241798298906439,
+        "dice": 0.1350555177883526,
+        "recall": 0.07438841737393909,
+        "highlighted": 0.0062103271484375,
+        "false_regions": 1
+      }
+    }
+  },
+  {
+    "sha256": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0012969970703125,
+        "false_regions": 1
+      }
+    }
+  },
+  {
+    "sha256": "fa60bdd1a56fabbde88567073ed5bf5761aab39685e42bcb049713d3f6afcf1a",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.115175,
+        "false_regions": 1
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.115175,
+        "false_regions": 1
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.1,
+        "false_regions": 9
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.115175
+  },
+  {
+    "sha256": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.052891430806081045,
+        "dice": 0.10046891684850735,
+        "recall": 0.05294319127073445,
+        "highlighted": 0.016815185546875,
+        "false_regions": 0
+      }
+    }
+  },
+  {
+    "sha256": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+    "cohort": "CocoGlide",
+    "edited": false,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.000213623046875,
+        "false_regions": 3
+      }
+    }
+  },
+  {
+    "sha256": "3f35a48b2e1c2f28845062856298fc64e85015d1fcd5c9a3ff5490473ba21b89",
+    "cohort": "Benign JPEG + resize",
+    "edited": false,
+    "catnet_status": "completed",
+    "policies": {
+      "trufor": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "catnet": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "intersection": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "union": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      },
+      "mean_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.006225,
+        "false_regions": 3
+      },
+      "max_rank": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.095975,
+        "false_regions": 17
+      },
+      "supported_components": {
+        "iou": null,
+        "dice": null,
+        "recall": null,
+        "highlighted": 0.0,
+        "false_regions": 0
+      }
+    },
+    "disagreement_fraction": 0.0
+  },
+  {
+    "sha256": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+    "cohort": "CocoGlide",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {
+      "trufor": {
+        "iou": 0.059578233298923464,
+        "dice": 0.11245650661099513,
+        "recall": 0.1104730653541154,
+        "highlighted": 0.0538330078125,
+        "false_regions": 3
+      }
+    }
+  },
+  {
+    "sha256": "42d096bd0d09a0348b7343daa3b8007f9dd9a78f43e9ebd8fe9786371d072fb7",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  },
+  {
+    "sha256": "8a258cf81ab5368b5e26714a4fdfa7dbb248ea28074b3733e2fd5c1db3b59b45",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  },
+  {
+    "sha256": "6a0361f5658600a675fa9554c8f362ef49eff9ddca19892921ea6754f901dcd9",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  },
+  {
+    "sha256": "764dea410e74dc0d34a64fde9539965f80c8e8c088c1be04153dfab406175dc8",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  },
+  {
+    "sha256": "e4620d2758d72e956fb40340cd145cae368d45820da65d652c4a5689c9d02098",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  },
+  {
+    "sha256": "2b8336fdd9dfa326881f50c2b80efd4745b727cd83e5dee36c42dce56bde3d8c",
+    "cohort": "GPT-Image-1 edits",
+    "edited": true,
+    "catnet_status": "unsupported",
+    "policies": {},
+    "reference": "unavailable"
+  }
+]
