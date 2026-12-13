@@ -1,0 +1,35 @@
+{
+  "detectors": {
+    "trufor": {
+      "forwards": 212,
+      "failed": 0,
+      "unsupported": 0,
+      "max_allocated": 774300672,
+      "max_reserved": 1067450368,
+      "median_forward_s": 0.0848402999999962,
+      "load_s": 3.2114095000001726,
+      "max_rss": 1587171328
+    },
+    "fused_sofake": {
+      "forwards": 200,
+      "failed": 0,
+      "unsupported": 0,
+      "max_allocated": 2050933248,
+      "max_reserved": 2197815296,
+      "median_forward_s": 1.1838144500002272,
+      "load_s": 18.636516500000198,
+      "max_rss": 3387629568
+    },
+    "catnet": {
+      "forwards": 7,
+      "failed": 0,
+      "unsupported": 23,
+      "max_allocated": 1048300032,
+      "max_reserved": 1178599424,
+      "median_forward_s": 1.4166772999997193,
+      "load_s": null,
+      "max_rss": 1587273728
+    }
+  },
+  "cache_bytes": 298845872
+}
