@@ -1,0 +1,93 @@
+[
+  {
+    "signal": "fused_sofake",
+    "method": "platt",
+    "domain": "pooled",
+    "benign_families": 17,
+    "families_flagged": 1,
+    "descriptive_upper95": 0.2501244518664762,
+    "positive_decisions": 55,
+    "negative_decisions": 44,
+    "abstentions": 37,
+    "full_conformal_sets": 136,
+    "conformal_contains_label": 136
+  },
+  {
+    "signal": "margin",
+    "method": "platt",
+    "domain": "pooled",
+    "benign_families": 17,
+    "families_flagged": 1,
+    "descriptive_upper95": 0.2501244518664762,
+    "positive_decisions": 46,
+    "negative_decisions": 53,
+    "abstentions": 37,
+    "full_conformal_sets": 136,
+    "conformal_contains_label": 136
+  },
+  {
+    "signal": "trufor",
+    "method": "platt",
+    "domain": "JPEG",
+    "benign_families": 17,
+    "families_flagged": 4,
+    "descriptive_upper95": 0.46054935988983303,
+    "positive_decisions": 27,
+    "negative_decisions": 25,
+    "abstentions": 16,
+    "full_conformal_sets": 68,
+    "conformal_contains_label": 68
+  },
+  {
+    "signal": "trufor",
+    "method": "platt",
+    "domain": "PNG",
+    "benign_families": 17,
+    "families_flagged": 3,
+    "descriptive_upper95": 0.39564143344482094,
+    "positive_decisions": 28,
+    "negative_decisions": 31,
+    "abstentions": 9,
+    "full_conformal_sets": 68,
+    "conformal_contains_label": 68
+  },
+  {
+    "signal": "trufor",
+    "method": "platt",
+    "domain": "pooled",
+    "benign_families": 17,
+    "families_flagged": 3,
+    "descriptive_upper95": 0.39564143344482094,
+    "positive_decisions": 51,
+    "negative_decisions": 49,
+    "abstentions": 36,
+    "full_conformal_sets": 136,
+    "conformal_contains_label": 136
+  },
+  {
+    "signal": "two_plus_jpeg",
+    "method": "identity",
+    "domain": "pooled",
+    "benign_families": 17,
+    "families_flagged": 2,
+    "descriptive_upper95": 0.3261930630834782,
+    "positive_decisions": 51,
+    "negative_decisions": 51,
+    "abstentions": 34,
+    "full_conformal_sets": 136,
+    "conformal_contains_label": 136
+  },
+  {
+    "signal": "two_plus_jpeg",
+    "method": "platt",
+    "domain": "pooled",
+    "benign_families": 17,
+    "families_flagged": 2,
+    "descriptive_upper95": 0.3261930630834782,
+    "positive_decisions": 51,
+    "negative_decisions": 51,
+    "abstentions": 34,
+    "full_conformal_sets": 136,
+    "conformal_contains_label": 136
+  }
+]

@@ -1,0 +1,820 @@
+{
+  "spatial_and_edit": [
+    {
+      "id": "trufor",
+      "name": "TruFor",
+      "task": "General image forgery detection and localization (RGB + learned Noiseprint++)",
+      "native_input_geometry": "Oriented RGB resized via Lanczos thumbnail to max_side=1024 (min side >= 64), scaled by /256.0",
+      "native_output_geometry": "Equals analyzed_size (<=1024 px on long side)",
+      "coordinate_system": "Oriented display pixels (x rightward, y downward)",
+      "continuous_semantics": "Pixelwise softmax class-1 probability estimate for manipulation anomaly",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": true,
+      "reliability_semantics": "Learned pixel confidence sigmoid(confidence_logits) [0,1]; NOT a calibrated manipulation probability",
+      "image_score_semantics": "sigmoid(detection_logits) global integrity review score (standalone fitted cutoff 0.82347548)",
+      "supported_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "BMP"
+      ],
+      "missing_output_behavior": "Fails explicitly on <64px or non-finite output; CUDA OOM falls back to CPU in worker",
+      "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+      "model_revision": "ae54475df6f41a491d7615100feb19263dec13f7",
+      "checkpoint_digest": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+      "license_limitations": "Informational / non-commercial research use only (third_party/TruFor_LICENSE.txt)",
+      "gpu_median_seconds_5b2": 0.209,
+      "gpu_peak_allocated_gib_5b2": 0.7
+    },
+    {
+      "id": "catnet",
+      "name": "CAT-Net v2",
+      "task": "JPEG compression-artifact manipulation localization (RGB + quantized luminance DCT stream)",
+      "native_input_geometry": "Original JPEG padded to 8x8 DCT block multiples (min 64x64), tiled 512x512 stride 384, max 36 windows",
+      "native_output_geometry": "Encoded JPEG dims before unpadding and EXIF transpose; raw logits at 1/4x stride interpolated bilinearly before softmax",
+      "coordinate_system": "Encoded JPEG coords unpadded then EXIF-transposed to oriented display space",
+      "continuous_semantics": "Softmax class-1 probability across Hanning-tapered overlapping tiles",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": false,
+      "reliability_semantics": "Unavailable",
+      "image_score_semantics": "No standalone image verdict head; spatial anomaly map only",
+      "supported_formats": [
+        "JPEG"
+      ],
+      "missing_output_behavior": "Non-JPEG or >36 windows marked unsupported_format / skipped; never re-encoded to JPEG in production",
+      "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+      "model_revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+      "checkpoint_digest": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+      "license_limitations": "Apache-2.0 code / CC BY 4.0 weights; mirror parity unverified against upstream archive",
+      "gpu_median_seconds_5b2": 0.709,
+      "gpu_peak_allocated_gib_5b2": 0.62
+    },
+    {
+      "id": "sota_top",
+      "name": "DetectiveSAM (sota)",
+      "task": "AI-image inpainting/forgery localization (SAM2.1 Hiera-B+ with blur and deterministic noise streams)",
+      "native_input_geometry": "RGB bilinearly resized to 512x512 (min side >= 64)",
+      "native_output_geometry": "Fixed 512x512",
+      "coordinate_system": "Oriented display pixels resized to 512x512",
+      "continuous_semantics": "sigmoid(mask_logits) pixel response",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": false,
+      "reliability_semantics": "Unavailable",
+      "image_score_semantics": "Top 1% pixel mean (standalone fitted cutoff 0.9985745); no classification head",
+      "supported_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "BMP"
+      ],
+      "missing_output_behavior": "Raises ValueError on <64px or non-finite output",
+      "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+      "model_revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+      "checkpoint_digest": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+      "license_limitations": "MIT wrapper code; separate Meta SAM2 terms and unresolved weight redistribution",
+      "gpu_median_seconds_5b2": 0.177,
+      "gpu_peak_allocated_gib_5b2": 0.47
+    },
+    {
+      "id": "fused_opensdi",
+      "name": "FUSED OpenSDID",
+      "task": "AI inpainting detection and localization (SparseViT + frozen CLIP ConvNeXt-XXL MoE)",
+      "native_input_geometry": "RGB resized to 512x512 (min side >= 64)",
+      "native_output_geometry": "Fixed 512x512",
+      "coordinate_system": "Oriented display pixels resized to 512x512",
+      "continuous_semantics": "sigmoid(tamper_logits) pixel response",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": false,
+      "reliability_semantics": "Unavailable",
+      "image_score_semantics": "softmax(cls_logits)[1] (standalone cutoff 0.6722779); FP16 conv/linear with FP32 norm",
+      "supported_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "BMP"
+      ],
+      "missing_output_behavior": "Raises ValueError on <64px or non-finite output",
+      "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+      "model_revision": "e8580ebad33decf0787a96133af4fafee640e024",
+      "checkpoint_digest": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+      "license_limitations": "No root LICENSE file at reviewed GitHub revision; shared architecture with FUSED So-Fake",
+      "gpu_median_seconds_5b2": 0.372,
+      "gpu_peak_allocated_gib_5b2": 1.91
+    },
+    {
+      "id": "fused_sofake",
+      "name": "FUSED So-Fake",
+      "task": "AI inpainting detection and localization (So-Fake-Set trained FUSED weights, channels_last)",
+      "native_input_geometry": "RGB resized to 512x512 (min side >= 64)",
+      "native_output_geometry": "Fixed 512x512",
+      "coordinate_system": "Oriented display pixels resized to 512x512",
+      "continuous_semantics": "sigmoid(tamper_logits) pixel response",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": false,
+      "reliability_semantics": "Unavailable",
+      "image_score_semantics": "softmax(cls_logits)[1] (standalone cutoff 0.99998295)",
+      "supported_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "BMP"
+      ],
+      "missing_output_behavior": "Raises ValueError on <64px or non-finite output",
+      "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+      "model_revision": "e8580ebad33decf0787a96133af4fafee640e024",
+      "checkpoint_digest": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+      "license_limitations": "No root LICENSE file at reviewed GitHub revision; correlated evidence with FUSED OpenSDID",
+      "gpu_median_seconds_5b2": 0.921,
+      "gpu_peak_allocated_gib_5b2": 1.91
+    },
+    {
+      "id": "mvssnet",
+      "name": "MVSS-Net (optional CASIA baseline)",
+      "task": "Traditional edge/noise manipulation localization (ResNet50 + Sobel + constrained conv)",
+      "native_input_geometry": "BGR resized via cv2 to 512x512",
+      "native_output_geometry": "Fixed 512x512",
+      "coordinate_system": "Oriented display pixels resized to 512x512",
+      "continuous_semantics": "sigmoid(logits) pixel response",
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "existing_threshold": 0.5,
+      "reliability_available": false,
+      "reliability_semantics": "Unavailable",
+      "image_score_semantics": "max(mask); CASIA-trained opt-in only (excluded from independent CASIA claims)",
+      "supported_formats": [
+        "JPEG",
+        "PNG",
+        "WEBP",
+        "BMP"
+      ],
+      "missing_output_behavior": "Optional opt-in only; omitted if disabled",
+      "preprocessing": "cv2 BGR 512x512 + ImageNet mean/std",
+      "model_revision": "cc2aed77a823723015f95e4a6a3e344f3ddb7ccc",
+      "checkpoint_digest": "080bc6c3aae59f748b547dbf090786fe9d31a6e50749daaa40871e298d6a7e50",
+      "license_limitations": "No root license in pinned repository; CASIA training overlap",
+      "gpu_median_seconds_5b2": null,
+      "gpu_peak_allocated_gib_5b2": null
+    }
+  ],
+  "checkpoint_sources": {
+    "Junwei-Xi/Dual-Data-Alignment": {
+      "revision": "4390d9023899196b437480bb6a441915ef5d816c",
+      "license": "apache-2.0",
+      "files": {
+        "DDA_ckpt.pth": {
+          "digest": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+          "size": 1255621296
+        }
+      }
+    },
+    "yermandy/GenD_PE_L": {
+      "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88",
+      "license": "mit",
+      "files": {
+        "config.json": {
+          "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+          "size": 193
+        },
+        "model.safetensors": {
+          "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+          "size": 1264456640
+        }
+      }
+    },
+    "OwensLab/commfor-model-384": {
+      "revision": "6076002bf0d9dd37537f965ee2f06f826c333b61",
+      "license": "mit",
+      "files": {
+        "config.json": {
+          "digest": "3dabc9120aff4c1a1f57f1db87489c0af5236ced",
+          "size": 116
+        },
+        "model.safetensors": {
+          "digest": "b89f36275f3bf5e2b040eee36597a8f19db051bff9a473a9cf7b2466284fb387",
+          "size": 87262324
+        }
+      }
+    },
+    "yermandy/GenD_CLIP_L_14": {
+      "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504",
+      "license": "mit",
+      "files": {
+        "config.json": {
+          "digest": "a2ca1a2490d32efa941dacf8665d08ea296dbed6",
+          "size": 193
+        },
+        "model.safetensors": {
+          "digest": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+          "size": 1215928160
+        }
+      }
+    },
+    "prithivMLmods/Deep-Fake-Detector-v2-Model": {
+      "revision": "3a99ae26f52c7ac7c3a53103b6cf3a8b617f7093",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "digest": "9fcba2e3933767f4b5b0a32b138b565305e390a4",
+          "size": 738
+        },
+        "model.safetensors": {
+          "digest": "88ac0939285009e3700cfc9b9a0912b14b092d200ef0df86efe4f2cf190ea4de",
+          "size": 343223968
+        },
+        "preprocessor_config.json": {
+          "digest": "658ffceeabf492d50f178a281293c1c3e26d0928",
+          "size": 351
+        }
+      }
+    },
+    "ashish-001/deepfake-detection-using-ViT": {
+      "revision": "4f66d78111f2167d83d33b8f54b1b6635028f44d",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "digest": "7835b84d1c3687a436c8327937280156c3ff4ef6",
+          "size": 615
+        },
+        "model.safetensors": {
+          "digest": "de8db0d232f5adda3bbe0a8c3697cb1cda35739373f2b3dea92a570388f34da7",
+          "size": 343223968
+        },
+        "preprocessor_config.json": {
+          "digest": "43a98b3e7f8d2d126c549df1390a7750e349223f",
+          "size": 356
+        }
+      }
+    },
+    "prithivMLmods/Deep-Fake-Detector-Model": {
+      "revision": "c5cb24c6a159dd2b57ca15c6a1065bd0ce8fa380",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "digest": "79a61e07dab51c91fecbdfd52e05a5a944576710",
+          "size": 1153
+        },
+        "model.safetensors": {
+          "digest": "3b01cae13bf09b60a11d64b4eb5f11892b5a0d561c4fa3162cf730149ab8fa89",
+          "size": 371567992
+        },
+        "preprocessor_config.json": {
+          "digest": "e3b7e1f19fa848ba936db81f850e8cc961b5d159",
+          "size": 418
+        }
+      }
+    },
+    "openai/clip-vit-large-patch14": {
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "license": null,
+      "files": {
+        "config.json": {
+          "digest": "2c19f6666e0e163c7954df66cb901353fcad088e",
+          "size": 4519
+        },
+        "preprocessor_config.json": {
+          "digest": "5a12a1eb250987a4eee0e3e7d7338c4b22724be1",
+          "size": 316
+        }
+      }
+    },
+    "checkpoints/bfree/BFREE_dino2reg4": {
+      "origin": "Locally converted official release (author archive MD5 f3f53fa647848b16cf81c913f148a198)",
+      "license": "Nonprofit informational/research use only",
+      "files": {
+        "config.json": {
+          "digest": "c1a30b3ddfd330ef05a99dac5ae1fca811d4055c6a694fef391b614c4559e1d0",
+          "size": 330
+        },
+        "model.safetensors": {
+          "digest": "7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+          "size": 346123148
+        }
+      }
+    }
+  },
+  "production_face": {
+    "schema_version": 1,
+    "status": "experimental",
+    "created_at": "2026-11-29T09:40:05.536913+00:00",
+    "dataset": "thenewsupercell/with_id_celeb-df-image-dataset",
+    "dataset_revision": "d787b90650fc5b52f4e068855bda5501a6e2e921",
+    "models": {
+      "GenD PE-L/14 (WACV 2026)": {
+        "slope": 0.5990571700044371,
+        "intercept": -0.2587473410906015,
+        "weight": 0.5206433518929985,
+        "fingerprint": "589a83554d63f63f6602049896aef3d83ff9619c1da18a21cdf887ee838a48a3"
+      },
+      "Community Forensics ViT-S/16 (CVPR 2025)": {
+        "slope": 0.11889895747479697,
+        "intercept": 0.9677292408182147,
+        "weight": 0.0,
+        "fingerprint": "0d4f92839b2a0e9762c34ea564045b48a00ded24436b39c1b7770faa5905ff06"
+      },
+      "GenD CLIP-L/14 (WACV 2026)": {
+        "slope": 1.0322224082001725,
+        "intercept": -0.3872074201932952,
+        "weight": 0.47935664810700146,
+        "fingerprint": "572f2df1d3643aa6ede2db6a167b6aa40a5e4948268e9523f831df36ca34ac98"
+      },
+      "Deep-Fake-Detector-v2 (ViT)": {
+        "slope": 0.3949360179827729,
+        "intercept": 0.35133931581327177,
+        "weight": 0.0,
+        "fingerprint": "b83a343e4083469e82a133ff7b412ba4504b84aaa213e2a1ce3ef23a800b918a"
+      }
+    },
+    "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+    "calibration_samples": 136,
+    "test_samples": 90,
+    "calibration_groups": 68,
+    "test_groups": 45,
+    "fitting_observations": 544,
+    "fitting_variants": [
+      "original",
+      "jpeg_quality_50",
+      "resize_128",
+      "resize_128_jpeg_50"
+    ],
+    "review_policy_version": "face-review-v2",
+    "protocol": {
+      "manifest_sha256": "4c663927ab303ab46b10cbed0901e75820f0432bbf50dc16738d6b55231c76d5",
+      "models": {
+        "GenD PE-L/14 (WACV 2026)": "589a83554d63f63f6602049896aef3d83ff9619c1da18a21cdf887ee838a48a3",
+        "Community Forensics ViT-S/16 (CVPR 2025)": "0d4f92839b2a0e9762c34ea564045b48a00ded24436b39c1b7770faa5905ff06",
+        "GenD CLIP-L/14 (WACV 2026)": "572f2df1d3643aa6ede2db6a167b6aa40a5e4948268e9523f831df36ca34ac98",
+        "Deep-Fake-Detector-v2 (ViT)": "b83a343e4083469e82a133ff7b412ba4504b84aaa213e2a1ce3ef23a800b918a"
+      },
+      "variants": [
+        "original",
+        "jpeg_quality_50",
+        "resize_128",
+        "resize_128_jpeg_50"
+      ],
+      "objective": "equal-condition mean logloss + 0.5 worst-condition logloss + 0.01 L2 equal-weight prior",
+      "threshold": 0.5,
+      "review_band": [
+        0.4,
+        0.6
+      ],
+      "seed": 2027,
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "torch": "2.2.2+cu121",
+      "cuda": "12.1",
+      "precision": "float32; no autocast; TF32 disabled",
+      "batch_size": 2,
+      "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+      "prior_artifact_id": "8b14ac51bc0816a5"
+    },
+    "limitations": [
+      "Community labels and source names are not independently audited.",
+      "Not the official Celeb-DF protocol; source-prefix groups do not ensure identity independence.",
+      "Pretrained detector training-data overlap is unknown.",
+      "Face-only sample and four fixed corruptions cannot establish universal robustness.",
+      "Still experimental. Test results cannot establish universal or production robustness."
+    ],
+    "artifact_id": "a8d9423a36017339",
+    "held_out": {
+      "n": 90,
+      "accuracy": 0.9222222222222223,
+      "precision": 0.975,
+      "recall": 0.8666666666666667,
+      "f1": 0.9176470588235294,
+      "roc_auc": 0.9787654320987654,
+      "brier": 0.05709641788644969,
+      "log_loss": 0.20141316114073307,
+      "confusion_matrix": [
+        [
+          44,
+          1
+        ],
+        [
+          6,
+          39
+        ]
+      ],
+      "auc_95_group_bootstrap": [
+        0.9417283950617283,
+        1.0
+      ]
+    },
+    "held_out_conditions": {
+      "original": {
+        "n": 90,
+        "accuracy": 0.9222222222222223,
+        "precision": 0.975,
+        "recall": 0.8666666666666667,
+        "f1": 0.9176470588235294,
+        "roc_auc": 0.9787654320987654,
+        "brier": 0.05709641788644969,
+        "log_loss": 0.20141316114073307,
+        "confusion_matrix": [
+          [
+            44,
+            1
+          ],
+          [
+            6,
+            39
+          ]
+        ],
+        "auc_95_group_bootstrap": [
+          0.9417283950617283,
+          1.0
+        ]
+      },
+      "jpeg_quality_50": {
+        "n": 90,
+        "accuracy": 0.8444444444444444,
+        "precision": 0.8974358974358975,
+        "recall": 0.7777777777777778,
+        "f1": 0.8333333333333334,
+        "roc_auc": 0.9348148148148148,
+        "brier": 0.10123341437342533,
+        "log_loss": 0.31664574047693517,
+        "confusion_matrix": [
+          [
+            41,
+            4
+          ],
+          [
+            10,
+            35
+          ]
+        ],
+        "auc_95_group_bootstrap": [
+          0.8962469135802469,
+          0.9699012345679012
+        ]
+      },
+      "resize_128": {
+        "n": 90,
+        "accuracy": 0.8888888888888888,
+        "precision": 0.972972972972973,
+        "recall": 0.8,
+        "f1": 0.8780487804878049,
+        "roc_auc": 0.9417283950617285,
+        "brier": 0.09182312393359858,
+        "log_loss": 0.302570753553271,
+        "confusion_matrix": [
+          [
+            44,
+            1
+          ],
+          [
+            9,
+            36
+          ]
+        ],
+        "auc_95_group_bootstrap": [
+          0.8844197530864197,
+          0.9854444444444445
+        ]
+      },
+      "resize_128_jpeg_50": {
+        "n": 90,
+        "accuracy": 0.8111111111111111,
+        "precision": 0.868421052631579,
+        "recall": 0.7333333333333333,
+        "f1": 0.7951807228915663,
+        "roc_auc": 0.8508641975308641,
+        "brier": 0.1461139228825406,
+        "log_loss": 0.44271265226814605,
+        "confusion_matrix": [
+          [
+            40,
+            5
+          ],
+          [
+            12,
+            33
+          ]
+        ],
+        "auc_95_group_bootstrap": [
+          0.7807407407407406,
+          0.9214814814814815
+        ]
+      }
+    }
+  },
+  "production_combined": {
+    "schema_version": 1,
+    "method": "logistic_stack",
+    "dataset": "Public face sources + B-Free viral sources",
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": {
+        "fingerprint": "5ded3e67e95e1f7b9b00bd7d84446a1ec6ddcd509f0a6f14d95247efaf56d572",
+        "coefficient": 0.42200314844592696,
+        "scope": "image"
+      },
+      "DDA DINOv2-L/14 (NeurIPS 2025)": {
+        "fingerprint": "26204bf0263aa64f3fc884b697667d513a80353e105f4db05c69b595efe794aa",
+        "coefficient": 1.1621411100077197,
+        "scope": "image"
+      },
+      "GenD PE-L/14 (WACV 2026)": {
+        "fingerprint": "b54a6f1e785f0b179fdb21ea11b65d495e5ae693587a097e9cf48f6e30a8f840",
+        "coefficient": 0.46492868238842905,
+        "scope": "face"
+      },
+      "GenD CLIP-L/14 (WACV 2026)": {
+        "fingerprint": "1b926cc6e0e2d581beab88b081123c2efe8d7bf2f48680aeeeceb93066153786",
+        "coefficient": 0.41093982862911493,
+        "scope": "face"
+      }
+    },
+    "intercept": -0.1864197243980767,
+    "has_face_coefficient": -0.5763436808873694,
+    "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a",
+    "protocol": {
+      "manifest_sha256": "8b5ba1af6e347e488c3c70ad346a5093556673a1a1463bdde11f93f7df2bbbc6",
+      "models": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": "5ded3e67e95e1f7b9b00bd7d84446a1ec6ddcd509f0a6f14d95247efaf56d572",
+        "DDA DINOv2-L/14 (NeurIPS 2025)": "26204bf0263aa64f3fc884b697667d513a80353e105f4db05c69b595efe794aa",
+        "GenD PE-L/14 (WACV 2026)": "b54a6f1e785f0b179fdb21ea11b65d495e5ae693587a097e9cf48f6e30a8f840",
+        "GenD CLIP-L/14 (WACV 2026)": "1b926cc6e0e2d581beab88b081123c2efe8d7bf2f48680aeeeceb93066153786"
+      },
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "torch": "2.2.2+cu121",
+      "precision": "float32; TF32 disabled",
+      "seed": 2028,
+      "bfree_identical_view_reuse": true,
+      "protocol": "Nonnegative logistic stack, fixed L2=.002, source/domain-balanced fitting. Whole-image native transforms, largest model score across all faces. Missing face branches are neutral logit features plus a presence indicator. Test labels never enter fitting.",
+      "preprocessing_fingerprint": "276cf9603e1bc7fc23e32516417be6c4b83c85aebc80006594ebc727947f1d2a"
+    },
+    "minimum_image_side": 128,
+    "fit_images": 187,
+    "fit_groups": 88,
+    "limitations": [
+      "Experimental mixed-task stack fitted on a small source-disjoint public sample.",
+      "Existing face and synthetic-probe test sets are reused for development diagnostics, not fresh validation.",
+      "Viral test stories are source-disjoint; only 14 held-out stories with correlated web versions.",
+      "Labels, identity independence and detector training-data overlap are not independently audited.",
+      "No temporal video validation. B-Free has a nonprofit informational/research license."
+    ],
+    "artifact_id": "0223026838783f50",
+    "maximum_jpeg_quantization": 53.53125,
+    "input_scope_note": "Observed fitting-input bounds are scope checks, not correctness guarantees; PNGs may retain invisible prior compression."
+  },
+  "production_edit": {
+    "method": "nonnegative_logistic_local_stack",
+    "features": [
+      "trufor",
+      "sota_top",
+      "fused_opensdi",
+      "fused_sofake"
+    ],
+    "intercept": -0.11708948759801117,
+    "coefficients": {
+      "trufor": 0.0,
+      "sota_top": 0.21634171931410948,
+      "fused_opensdi": 0.06367244834387206,
+      "fused_sofake": 0.14833658191050764
+    },
+    "review_threshold": 0.5,
+    "threshold_policy": "Strictly above max(0.5, per-domain calibration-real 95th higher quantile); test labels never choose the threshold.",
+    "l2": 0.01,
+    "fit_counts": "domain           label\ncocoglide        0        60\n                 1        60\nface             0        68\ngptimage1_audit  1        20\nviral            0        24",
+    "test": {
+      "trufor": {
+        "threshold": 0.8234754800796509,
+        "real_false_alarms": 1,
+        "real": 122,
+        "real_by_domain": {
+          "cocoglide": {
+            "flagged": 1,
+            "total": 60
+          },
+          "face": {
+            "flagged": 0,
+            "total": 45
+          },
+          "viral": {
+            "flagged": 0,
+            "total": 17
+          }
+        },
+        "cocoglide": {
+          "flagged": 12,
+          "total": 60,
+          "auc_against_separate_real_controls": 0.7868852459016393
+        },
+        "gptimage1_audit": {
+          "flagged": 0,
+          "total": 20,
+          "auc_against_separate_real_controls": 0.2389344262295082
+        }
+      },
+      "sota_top": {
+        "threshold": 0.9985744953155518,
+        "real_false_alarms": 1,
+        "real": 122,
+        "real_by_domain": {
+          "cocoglide": {
+            "flagged": 1,
+            "total": 60
+          },
+          "face": {
+            "flagged": 0,
+            "total": 45
+          },
+          "viral": {
+            "flagged": 0,
+            "total": 17
+          }
+        },
+        "cocoglide": {
+          "flagged": 7,
+          "total": 60,
+          "auc_against_separate_real_controls": 0.6800546448087432
+        },
+        "gptimage1_audit": {
+          "flagged": 1,
+          "total": 20,
+          "auc_against_separate_real_controls": 0.6598360655737705
+        }
+      },
+      "fused_opensdi": {
+        "threshold": 0.6722779273986816,
+        "real_false_alarms": 4,
+        "real": 122,
+        "real_by_domain": {
+          "cocoglide": {
+            "flagged": 1,
+            "total": 60
+          },
+          "face": {
+            "flagged": 0,
+            "total": 45
+          },
+          "viral": {
+            "flagged": 3,
+            "total": 17
+          }
+        },
+        "cocoglide": {
+          "flagged": 17,
+          "total": 60,
+          "auc_against_separate_real_controls": 0.7959699453551913
+        },
+        "gptimage1_audit": {
+          "flagged": 0,
+          "total": 20,
+          "auc_against_separate_real_controls": 0.355327868852459
+        }
+      },
+      "fused_sofake": {
+        "threshold": 0.9999829530715942,
+        "real_false_alarms": 3,
+        "real": 122,
+        "real_by_domain": {
+          "cocoglide": {
+            "flagged": 0,
+            "total": 60
+          },
+          "face": {
+            "flagged": 3,
+            "total": 45
+          },
+          "viral": {
+            "flagged": 0,
+            "total": 17
+          }
+        },
+        "cocoglide": {
+          "flagged": 0,
+          "total": 60,
+          "auc_against_separate_real_controls": 0.6960382513661202
+        },
+        "gptimage1_audit": {
+          "flagged": 11,
+          "total": 20,
+          "auc_against_separate_real_controls": 0.887704918032787
+        }
+      },
+      "local_stack": {
+        "threshold": 0.7917664147908194,
+        "real_false_alarms": 4,
+        "real": 122,
+        "real_by_domain": {
+          "cocoglide": {
+            "flagged": 0,
+            "total": 60
+          },
+          "face": {
+            "flagged": 4,
+            "total": 45
+          },
+          "viral": {
+            "flagged": 0,
+            "total": 17
+          }
+        },
+        "cocoglide": {
+          "flagged": 22,
+          "total": 60,
+          "auc_against_separate_real_controls": 0.7707650273224044
+        },
+        "gptimage1_audit": {
+          "flagged": 6,
+          "total": 20,
+          "auc_against_separate_real_controls": 0.855327868852459
+        }
+      },
+      "specialist_union": {
+        "real_false_alarms": 5,
+        "real": 122,
+        "cocoglide": {
+          "flagged": 22,
+          "total": 60
+        },
+        "gptimage1_audit": {
+          "flagged": 11,
+          "total": 20
+        }
+      }
+    },
+    "runtime_fingerprint": "53aefba9ebdc4749a3abc41f4ba22806967d798dfbb0fc4e349013f460544537",
+    "fused_releases": {
+      "opensdi": [
+        "fused_opensdi.pth",
+        "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+      ],
+      "sofake": [
+        "fused_sofake.pth",
+        "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+      ]
+    },
+    "semantic_sha256": "1ddf6dbc7f0753fc4dfec5db5fa474acfd1ac6f67f466d6a976780c30b3a1b23",
+    "fused_metadata": {
+      "id2label": {
+        "0": "pristine",
+        "1": "manipulated"
+      },
+      "mask_positive_index": 1,
+      "label_source": "Official inference.py computes cls_logits.softmax(-1)[0,1] and logits.sigmoid for tampered masks. Config preserves these explicit release semantics.",
+      "source_revision": "e8580ebad33decf0787a96133af4fafee640e024",
+      "weights_revision": "b7dfe0cb2d2f8fc8fd9e6ebea5f7185cfa8e1af7",
+      "semantic_revision": "f25f8c3fd36fa4dc604e47abbd204d815e50a0b9"
+    },
+    "detectivesam_metadata": {
+      "id2label": {
+        "0": "pristine",
+        "1": "manipulated"
+      },
+      "positive_logit_index": 1,
+      "label_source": "DetectiveSAM native runtime: sigmoid(mask_logits) is the predicted forged-region mask; binary ground-truth foreground is the edited region.",
+      "source_revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+      "weights_revision": "a90e147e985ef8f532d3b38d9319e494275201a9",
+      "sam2_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+    },
+    "trufor_profile": "2a0d7ee6b275795c",
+    "precision": "FUSED FP16 conv/linear weights with float32 normalization and CUDA autocast; So-Fake channels-last, OpenSDID contiguous. DetectiveSAM float32 weights with CUDA autocast, TruFor float32. TF32 off.",
+    "manifest_sha256": "345a6d96c522802faa5a81f6d480829779db5d92a82e769be2ca2a6c4f7db1bf",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "peak_allocated_gb": 1.9084906578063965,
+    "limitations": [
+      "Small development study comparing multiple candidates; unknown pretrained training overlap.",
+      "GPT-Image-1 audit outputs are a selected older-model editing probe, not current ChatGPT accuracy.",
+      "Source audit inputs may be synthetic, so only outputs are positive examples; authentic negatives are separate controls.",
+      "Clothes/background/skin changes in the user's actual photos remain unverified; no universal detector claim.",
+      "Specialist OR policy was selected after candidate comparison on this development probe; no new blind test. Union may flag more real images than either branch alone."
+    ],
+    "review_policy": "specialist_union_v1",
+    "stack_review_threshold": 0.7917664147908194,
+    "specialist_cutoffs": {
+      "fused_sofake": 0.9999829530715942
+    },
+    "review_strength_note": "sigmoid(max branch logit(score)-logit(calibration-real cutoff)); a normalized review margin, not an AI probability",
+    "profile_id": "51298b2258ec8ac6"
+  },
+  "tasks": {
+    "origin": "whole-image synthetic vs camera, consumed synthetic_probe",
+    "image_integrity": "local edit vs paired source",
+    "facial_integrity": "face manipulation vs source, grouped by recorded ID",
+    "spatial": "edit mask overlap and benign regions per image",
+    "provenance": "credential verification evidence only; no probabilistic label"
+  }
+}

@@ -1,0 +1,2182 @@
+[
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "identity",
+      "semantics": "forecast",
+      "range": [
+        0.0034637714840996727,
+        0.9929854413671141
+      ]
+    },
+    "cutoffs": [
+      0.006064082689346493,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "identity",
+    "status": "development",
+    "fit_manifest": "6236c3751cefdd4f5de3a9493496639dd7e0fbe921ba442bf5aa102702ccc584",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.5960594145581126,
+        0.4776776910597619,
+        0.5,
+        0.2921331811696291,
+        0.16056578717580122
+      ],
+      "scale": [
+        0.300805717448439,
+        0.4524976756153984,
+        0.5,
+        0.35527774476774465,
+        0.3334658272031665
+      ],
+      "coef": [
+        1.6195408745221818,
+        1.6818008974246033,
+        -0.1472817987333589,
+        0.876355111105194,
+        0.09336673237485536
+      ],
+      "intercept": -0.24400936461837752,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "096debfd7fadf40aeb1d1a1998219a6d72792dd96de801cf3a30cde192e436a4",
+        "09de313e46606d2f21b42a2b6185e0c4b126f5cb22e69771b0f523570f8660be",
+        "0c98a4cf18436b1dca6c4a4bd3fac86a7500730ab396d03949b5391d5e5c59a8",
+        "0f8156cebd46d63167b4f60a6ca7e21c5df66326cc4932a379abd6ed37ef8e15",
+        "1be0af16479e845ded042324e87b4c43183f101bc37403c08c3f345e1c23f5b5",
+        "204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056",
+        "244f32d29b9a7c4feb2a0bf3d120f8c1a4dfe53efc3cb1ce664fb950ed1512f6",
+        "249a6ccbbb7afe8749f549dd94e6336a91f0127d3749139031d3a6af370e40f9",
+        "2828a53f40db99542ee0e3fbbea4268b11f3aa6c8c7390c172a4eee10385d207",
+        "2a17191d826a1106f0ae320cbaca69cabe5a4bcb89e085c72623fe936c1fe1f2",
+        "2a9140efc5863d9818e392e36940779ef6c669e2fde40636d07e2884494380f6",
+        "2bb9999c7e20716cf2438dfcbdcdd1da4adf4b65133b471846357012f1ae3efb",
+        "2e612a4aa551e658b1565b28a14ba73e5b2e15864b82b6a405faafba4b184622",
+        "2efcda29379ebf33f97105548ec0189361a07af63730c45739961199253a99cf",
+        "3a53f03e7b587cbe2c6986d1dab426a34c56752ede3aa9001d8923d36cb4a37c",
+        "471e1be53ba23fb8c5eeca05bca14fc92f43222f079993480fe08af2d3f4420e",
+        "5f0e33e94c431f9620edcfa57e8143f2ac0552a9540b3dbcfad42227ef1ed912",
+        "5f4f72839520efa8a39ca91630789a36772817d9587ccee13bbc833366f812dd",
+        "615aebb94b0c3514df6eff3a640782484e42c21b128196e5b79265b6609ec2be",
+        "637db4af4faab19450c0921943df63007b3a9164e764d41d6f9f295fba49051e",
+        "6a137d185717d0220680e4e5969cc71c675ca0a8c43652f2f675946773d5b042",
+        "6b4310c76c53f42eec20621805286f74eff4f9754e5812b17d94dea5637ad124",
+        "6d5eb0fc8a4bcd28da352883dd66ad94f478818c310d3a5975d35fef7363bc23",
+        "778d66a42cc9cd22a0a4ad2f6a66926c5f9dbe68dd20952771600a6ac26d7579",
+        "7c741d903914dcb336175d54cfc6376e58ec53604442525cf8934cb2aab4d478",
+        "7d31c1d0073522291969fc3166fba47fde5bb76ffe588e0ab68c8242ae52e64b",
+        "9d0e222cb3728fc69fb0dd5d3077362569923ff81727920246aef2e8fb944880",
+        "a06d465c033e0ad2ad45697bf38a57a283744aea8e31c5b48b570f403aed2980",
+        "a2033fb8650e4083f63b302e45e906ae5e4b6538d449958c1ed327f34e2c6bcd",
+        "b76abe03b67a96c3f0367619ef24561a69c1beeed0d8fd7f484261dc2685732d",
+        "c84deef27d3e8a7e4cf2f13e8e23485f7da63bce4129ce7df734fb2f001d61a8",
+        "d230f018d498efcd8224fbfd40d62ba05ea21610dfd1fce411b4d4345f5a013c",
+        "d8811807745021a7bc12e007ff8a8484348cc8f2f9d6adf3aa57197930dd64f6",
+        "e21cfda495610463a0242b4a8d3e6dac844b249d9c077fb753e2872da7428b85",
+        "e4fc1659e5d0d935c6db5f92e02afe983c83b18bb028ac9f69262d10efbf6493",
+        "eac0aa3eae334c441c6fcfb6772ef998f32ca6e9ac0441e5018c80765668142b",
+        "effd3e455dcf0dc1848531271463739b20bed8eb96eb038f49fa7b6f02d4fa12",
+        "f328cbcd1732c8113d0a81e68086c4db879076d1b59185fb8b2a17a068eb7ba3",
+        "f5253a397352395873cde1ea19ca91a404e59c1a7113b2b1db014b511559b330",
+        "f8bafb1d1261fdf5d79ae2c09cc7a9d94bbef55c0dff3067bb3c1223a30a9462"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "8454febe9ed17094dd4e335821e1738ff68685faa2469acf8394dc11ea47d0f5",
+    "id": "b25e496f2f6f94034f52aa3cf73fbea370e56eabe20a12b6f54ac9c552aa26d8"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "forecast",
+      "range": [
+        0.0034637714840996727,
+        0.9929854413671141
+      ],
+      "w": [
+        4.550442823127084,
+        -1.7551171994801331
+      ]
+    },
+    "cutoffs": [
+      0.1509046974433012,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "6236c3751cefdd4f5de3a9493496639dd7e0fbe921ba442bf5aa102702ccc584",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.5960594145581126,
+        0.4776776910597619,
+        0.5,
+        0.2921331811696291,
+        0.16056578717580122
+      ],
+      "scale": [
+        0.300805717448439,
+        0.4524976756153984,
+        0.5,
+        0.35527774476774465,
+        0.3334658272031665
+      ],
+      "coef": [
+        1.6195408745221818,
+        1.6818008974246033,
+        -0.1472817987333589,
+        0.876355111105194,
+        0.09336673237485536
+      ],
+      "intercept": -0.24400936461837752,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "096debfd7fadf40aeb1d1a1998219a6d72792dd96de801cf3a30cde192e436a4",
+        "09de313e46606d2f21b42a2b6185e0c4b126f5cb22e69771b0f523570f8660be",
+        "0c98a4cf18436b1dca6c4a4bd3fac86a7500730ab396d03949b5391d5e5c59a8",
+        "0f8156cebd46d63167b4f60a6ca7e21c5df66326cc4932a379abd6ed37ef8e15",
+        "1be0af16479e845ded042324e87b4c43183f101bc37403c08c3f345e1c23f5b5",
+        "204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056",
+        "244f32d29b9a7c4feb2a0bf3d120f8c1a4dfe53efc3cb1ce664fb950ed1512f6",
+        "249a6ccbbb7afe8749f549dd94e6336a91f0127d3749139031d3a6af370e40f9",
+        "2828a53f40db99542ee0e3fbbea4268b11f3aa6c8c7390c172a4eee10385d207",
+        "2a17191d826a1106f0ae320cbaca69cabe5a4bcb89e085c72623fe936c1fe1f2",
+        "2a9140efc5863d9818e392e36940779ef6c669e2fde40636d07e2884494380f6",
+        "2bb9999c7e20716cf2438dfcbdcdd1da4adf4b65133b471846357012f1ae3efb",
+        "2e612a4aa551e658b1565b28a14ba73e5b2e15864b82b6a405faafba4b184622",
+        "2efcda29379ebf33f97105548ec0189361a07af63730c45739961199253a99cf",
+        "3a53f03e7b587cbe2c6986d1dab426a34c56752ede3aa9001d8923d36cb4a37c",
+        "471e1be53ba23fb8c5eeca05bca14fc92f43222f079993480fe08af2d3f4420e",
+        "5f0e33e94c431f9620edcfa57e8143f2ac0552a9540b3dbcfad42227ef1ed912",
+        "5f4f72839520efa8a39ca91630789a36772817d9587ccee13bbc833366f812dd",
+        "615aebb94b0c3514df6eff3a640782484e42c21b128196e5b79265b6609ec2be",
+        "637db4af4faab19450c0921943df63007b3a9164e764d41d6f9f295fba49051e",
+        "6a137d185717d0220680e4e5969cc71c675ca0a8c43652f2f675946773d5b042",
+        "6b4310c76c53f42eec20621805286f74eff4f9754e5812b17d94dea5637ad124",
+        "6d5eb0fc8a4bcd28da352883dd66ad94f478818c310d3a5975d35fef7363bc23",
+        "778d66a42cc9cd22a0a4ad2f6a66926c5f9dbe68dd20952771600a6ac26d7579",
+        "7c741d903914dcb336175d54cfc6376e58ec53604442525cf8934cb2aab4d478",
+        "7d31c1d0073522291969fc3166fba47fde5bb76ffe588e0ab68c8242ae52e64b",
+        "9d0e222cb3728fc69fb0dd5d3077362569923ff81727920246aef2e8fb944880",
+        "a06d465c033e0ad2ad45697bf38a57a283744aea8e31c5b48b570f403aed2980",
+        "a2033fb8650e4083f63b302e45e906ae5e4b6538d449958c1ed327f34e2c6bcd",
+        "b76abe03b67a96c3f0367619ef24561a69c1beeed0d8fd7f484261dc2685732d",
+        "c84deef27d3e8a7e4cf2f13e8e23485f7da63bce4129ce7df734fb2f001d61a8",
+        "d230f018d498efcd8224fbfd40d62ba05ea21610dfd1fce411b4d4345f5a013c",
+        "d8811807745021a7bc12e007ff8a8484348cc8f2f9d6adf3aa57197930dd64f6",
+        "e21cfda495610463a0242b4a8d3e6dac844b249d9c077fb753e2872da7428b85",
+        "e4fc1659e5d0d935c6db5f92e02afe983c83b18bb028ac9f69262d10efbf6493",
+        "eac0aa3eae334c441c6fcfb6772ef998f32ca6e9ac0441e5018c80765668142b",
+        "effd3e455dcf0dc1848531271463739b20bed8eb96eb038f49fa7b6f02d4fa12",
+        "f328cbcd1732c8113d0a81e68086c4db879076d1b59185fb8b2a17a068eb7ba3",
+        "f5253a397352395873cde1ea19ca91a404e59c1a7113b2b1db014b511559b330",
+        "f8bafb1d1261fdf5d79ae2c09cc7a9d94bbef55c0dff3067bb3c1223a30a9462"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "8454febe9ed17094dd4e335821e1738ff68685faa2469acf8394dc11ea47d0f5",
+    "id": "e68e4de9a3ba9794e359f00515b2ed03fec0d3af5ef7644b1d35c98dbcf71e35"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.03317659720778465,
+        0.9946645498275757
+      ],
+      "w": [
+        3.955353000321744,
+        -1.6104833604629312
+      ]
+    },
+    "cutoffs": [
+      0.2510101577383714,
+      0.7311642455124159
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "6236c3751cefdd4f5de3a9493496639dd7e0fbe921ba442bf5aa102702ccc584",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "8454febe9ed17094dd4e335821e1738ff68685faa2469acf8394dc11ea47d0f5",
+    "id": "21822e0ae7fd05450a06d17880315c6e025cbe66c986340e9cec9a8c62e5f46a"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "JPEG",
+      "formats": [
+        "JPEG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.03946242108941078,
+        0.9625703692436218
+      ],
+      "w": [
+        3.6717437281311947,
+        -1.4693934815955025
+      ]
+    },
+    "cutoffs": [
+      0.2710641098977597,
+      0.7220012558544052
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "c89a02fb055234e6dd448f1976402acc366344369f1bbba17fc163c0b525ff54",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "9e790f77480f88e6d5a2621e64b02097c00c11a29e9ded4fffe76b30d0abd193",
+    "id": "0be02710825fe573de3b4af097b1447800863dd32ec15bf56e555aba966dc328"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "PNG",
+      "formats": [
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.03317659720778465,
+        0.9946645498275757
+      ],
+      "w": [
+        4.261153782830225,
+        -1.7658277961634254
+      ]
+    },
+    "cutoffs": [
+      0.4146162771142386,
+      0.7103427286916253
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "32d4ba4cd6aa1a1752a3d2caa93ea5584a28b939d4407d3dd82a820f2e11088f",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "a86cdaf6f5ab9652b5d4c1793e8ef1b2f66e9038d59fb727c7a609bed13e94cd",
+    "id": "1a7904da46b9a4d245fe1bc8756e2be2a5bf86ec889c56392bc72e4c8619ac3f"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "fused_sofake",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.0016974096652120352,
+        0.9999963045120239
+      ],
+      "w": [
+        3.2801884442312756,
+        -1.7417791145212542
+      ]
+    },
+    "cutoffs": [
+      0.150373880929387,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "6236c3751cefdd4f5de3a9493496639dd7e0fbe921ba442bf5aa102702ccc584",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "8454febe9ed17094dd4e335821e1738ff68685faa2469acf8394dc11ea47d0f5",
+    "id": "7774903314d2a4ce85aebfa88e8cea6d22208c92e926a3db2d33d869877510be"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "margin",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "sota_top": [
+          "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+          "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf"
+        ],
+        "fused_opensdi": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.04775703437462284,
+        0.8808808857569771
+      ],
+      "w": [
+        3.8884228606242264,
+        -1.4963959668067843
+      ]
+    },
+    "cutoffs": [
+      0.26257251333176196,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "6236c3751cefdd4f5de3a9493496639dd7e0fbe921ba442bf5aa102702ccc584",
+    "family_digest": "907d89c5e8d1ef831523a09f825f783690be12c78faf4ca8dfe05fc382d5756b",
+    "fold": 0,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "8454febe9ed17094dd4e335821e1738ff68685faa2469acf8394dc11ea47d0f5",
+    "id": "80a3531c4509ee7bd58666edd164d1d37c40135d4ffbf08e4cd5564b4cb6c19b"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "identity",
+      "semantics": "forecast",
+      "range": [
+        0.023318249903450276,
+        0.9958437369083556
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8503701465394655
+    ],
+    "conformal_q": 1.0,
+    "method": "identity",
+    "status": "development",
+    "fit_manifest": "443c2a7b1a0ae14800fd51157fb160197abbb159d894bc5d7da406e9718d8678",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.42610914050601423,
+        0.5236335995177797,
+        0.5,
+        0.2091040025698021,
+        0.2012783721438609
+      ],
+      "scale": [
+        0.3339772952939651,
+        0.4490952992825844,
+        0.5,
+        0.31444469872764536,
+        0.36820789450594116
+      ],
+      "coef": [
+        1.3430346312320551,
+        1.5040570363226498,
+        -0.03267702976389888,
+        0.5703615348562106,
+        0.6772842121752767
+      ],
+      "intercept": 0.019316565808718506,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+        "18efc79576436ff5e92f586b7558e6d3d2de7fbd144048657e3f1a8463667cb3",
+        "190aa5fafcac5ffb2df6f84f90c76454dc361e741f07fca283fe3e4e34a93e44",
+        "328543f32d86cedcebdedd56f44daa5468d9e93f8db65c9d53680d97f4f4dffb",
+        "35ae7f50cfe22b240a092a3b3f1a71ff0ed631bfe4094fbd6790ed0bd16c4850",
+        "36abcd8529665cec611d35ca0b9d19ce3e32a57d15e895bbfe7607685f2fb473",
+        "49466f5263e69c0123eda24562e3a0069836d8f33969f2b0d0c666f40a1747d9",
+        "5b6719bb7f2d7d038db81ab90579e77d1828cbda22a545d03ad17dd3ef2384dd",
+        "6435a6475dbe3a2e048012a05bb872385fd6a58f01ef35497d17c8a92b9636ff",
+        "6c4dbaea6b3fb8c9f0b34f7f5b15e618eec96a64b58f843ac260342e5047dbdf",
+        "6fd1c06b6d9ced1e9f1d177908fbbd73f1dc459c068f726658bb5ebf17215eeb",
+        "70c29afb4b8d771889bbe32c1168226606e2426d7c92d839facfb47fcdf872f7",
+        "7e545770dfdeaaf29bde3fcace86b995b888788909fab0a129c2d76c333c17e2",
+        "88b2be4ee9554f8743b292c9741f93171ff72cccae195a1acdd793dee0ed63aa",
+        "97243b5ac4ae4e836f21e2594506031b3dcd09716655fe4d98585ae7bc737213",
+        "a25080e0f30af336aa3f0ccff6b4f4aaf93896fe089583ae48aefe5bd164f224",
+        "a8e69c23ec41d9075ebf81f74bd7306a48d535266331a8b245e8794d208ce9ea",
+        "bc25b8add4d8b6a57152413a677a177218bb36f11f4f62b18c85579b67d56a5b",
+        "c5a0b42ae53480a1d8d87338eb64136f497f57fe2151be4700ee535d1d4e86a4",
+        "c9db96c8cb2b07cc0ad5fe5915fd701d636cfc0f2a121697c898581a0074b196",
+        "cfaf0c9eebc1be8798f7033d55cd1d256b0b3cf42d24803c2b5ff434cfa39942",
+        "d07ffaf7bee398ecc0828e64614827137d7da7ded869755098125d6f25a2655e",
+        "d2aaa813bb8116ae87fa9a9a2ea32707e003497ceb6fb2dc5144cab6947e9ca5",
+        "d4787d5e04780fc83cfe100c9d4732dc530627cce73e6840ad7737d9dfb26e12",
+        "d7fbbb7a04bb4721024ddb50e96ac14a890b57d8b663b565f746ca0ba54c2ecf",
+        "e2087ecd0564a605791ceafedbe758a3d4d92fa60391e544c1437156a9b1e466",
+        "e7e0e03ee2ce42917d544eda241cffbef76f0b037a6f332d834238af65579f91",
+        "eb0dc193760fd426559683b4b602eb5a6aa323b65f59a7b72ec82b5c297e0987",
+        "eb2513d29f3ef2f539e5212183ef041f8cf19a56d7514b5e1b2c24f0eff1530e",
+        "f235469461650581798d279ff7ce19e81ace6c0f84d573240af99c9eecead47e",
+        "f447cb14714dc38076e0b67640dee0d1f322e6b61e66a79e2ef5fd10d01f9fec",
+        "fadad055d05ef462674f46aa4d4b6920be5f887113f17163cb24435550ea615b"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "66db352ef38e65e1c7fb0d0b517ad8566b7eae8dd7ae63aa0adfb9a29ae07075",
+    "id": "cbac42e0dec942951f76439e8ea5d94a598da12317058b9fef03b391923299f5"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "forecast",
+      "range": [
+        0.023318249903450276,
+        0.9958437369083556
+      ],
+      "w": [
+        4.246742427557894,
+        -1.685108072634696
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8728276552388782
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "443c2a7b1a0ae14800fd51157fb160197abbb159d894bc5d7da406e9718d8678",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.42610914050601423,
+        0.5236335995177797,
+        0.5,
+        0.2091040025698021,
+        0.2012783721438609
+      ],
+      "scale": [
+        0.3339772952939651,
+        0.4490952992825844,
+        0.5,
+        0.31444469872764536,
+        0.36820789450594116
+      ],
+      "coef": [
+        1.3430346312320551,
+        1.5040570363226498,
+        -0.03267702976389888,
+        0.5703615348562106,
+        0.6772842121752767
+      ],
+      "intercept": 0.019316565808718506,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+        "18efc79576436ff5e92f586b7558e6d3d2de7fbd144048657e3f1a8463667cb3",
+        "190aa5fafcac5ffb2df6f84f90c76454dc361e741f07fca283fe3e4e34a93e44",
+        "328543f32d86cedcebdedd56f44daa5468d9e93f8db65c9d53680d97f4f4dffb",
+        "35ae7f50cfe22b240a092a3b3f1a71ff0ed631bfe4094fbd6790ed0bd16c4850",
+        "36abcd8529665cec611d35ca0b9d19ce3e32a57d15e895bbfe7607685f2fb473",
+        "49466f5263e69c0123eda24562e3a0069836d8f33969f2b0d0c666f40a1747d9",
+        "5b6719bb7f2d7d038db81ab90579e77d1828cbda22a545d03ad17dd3ef2384dd",
+        "6435a6475dbe3a2e048012a05bb872385fd6a58f01ef35497d17c8a92b9636ff",
+        "6c4dbaea6b3fb8c9f0b34f7f5b15e618eec96a64b58f843ac260342e5047dbdf",
+        "6fd1c06b6d9ced1e9f1d177908fbbd73f1dc459c068f726658bb5ebf17215eeb",
+        "70c29afb4b8d771889bbe32c1168226606e2426d7c92d839facfb47fcdf872f7",
+        "7e545770dfdeaaf29bde3fcace86b995b888788909fab0a129c2d76c333c17e2",
+        "88b2be4ee9554f8743b292c9741f93171ff72cccae195a1acdd793dee0ed63aa",
+        "97243b5ac4ae4e836f21e2594506031b3dcd09716655fe4d98585ae7bc737213",
+        "a25080e0f30af336aa3f0ccff6b4f4aaf93896fe089583ae48aefe5bd164f224",
+        "a8e69c23ec41d9075ebf81f74bd7306a48d535266331a8b245e8794d208ce9ea",
+        "bc25b8add4d8b6a57152413a677a177218bb36f11f4f62b18c85579b67d56a5b",
+        "c5a0b42ae53480a1d8d87338eb64136f497f57fe2151be4700ee535d1d4e86a4",
+        "c9db96c8cb2b07cc0ad5fe5915fd701d636cfc0f2a121697c898581a0074b196",
+        "cfaf0c9eebc1be8798f7033d55cd1d256b0b3cf42d24803c2b5ff434cfa39942",
+        "d07ffaf7bee398ecc0828e64614827137d7da7ded869755098125d6f25a2655e",
+        "d2aaa813bb8116ae87fa9a9a2ea32707e003497ceb6fb2dc5144cab6947e9ca5",
+        "d4787d5e04780fc83cfe100c9d4732dc530627cce73e6840ad7737d9dfb26e12",
+        "d7fbbb7a04bb4721024ddb50e96ac14a890b57d8b663b565f746ca0ba54c2ecf",
+        "e2087ecd0564a605791ceafedbe758a3d4d92fa60391e544c1437156a9b1e466",
+        "e7e0e03ee2ce42917d544eda241cffbef76f0b037a6f332d834238af65579f91",
+        "eb0dc193760fd426559683b4b602eb5a6aa323b65f59a7b72ec82b5c297e0987",
+        "eb2513d29f3ef2f539e5212183ef041f8cf19a56d7514b5e1b2c24f0eff1530e",
+        "f235469461650581798d279ff7ce19e81ace6c0f84d573240af99c9eecead47e",
+        "f447cb14714dc38076e0b67640dee0d1f322e6b61e66a79e2ef5fd10d01f9fec",
+        "fadad055d05ef462674f46aa4d4b6920be5f887113f17163cb24435550ea615b"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "66db352ef38e65e1c7fb0d0b517ad8566b7eae8dd7ae63aa0adfb9a29ae07075",
+    "id": "b908bafecb5afadc6165d251afd0037e60d0878eea27990153d6fbea1085ae18"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.07666271924972534,
+        0.9864891171455383
+      ],
+      "w": [
+        2.955165533423882,
+        -1.1647730335609072
+      ]
+    },
+    "cutoffs": [
+      0.48904615630126086,
+      0.5300863674081955
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "443c2a7b1a0ae14800fd51157fb160197abbb159d894bc5d7da406e9718d8678",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "66db352ef38e65e1c7fb0d0b517ad8566b7eae8dd7ae63aa0adfb9a29ae07075",
+    "id": "2ca53f27ba8e705f60673681837691b6faa48c898c732ebfc3bee19a262921ad"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "JPEG",
+      "formats": [
+        "JPEG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.07666271924972534,
+        0.8799682259559631
+      ],
+      "w": [
+        2.6248876471447056,
+        -0.9382441707611144
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "0e89588842a515b8906ee50e32c15f379f79807a249167c32067c9c70482bb82",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "114e77bf52a07ca8e5b4a55d594a5aa4b5050f8ad1711222b8c0a52247346fff",
+    "id": "9ed36e1db2301073ec48c2c22fdfda5da543027df2768f13f6f563a7b29c2e88"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "PNG",
+      "formats": [
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.08035233616828918,
+        0.9864891171455383
+      ],
+      "w": [
+        3.4147092537869463,
+        -1.4698749513223175
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.5038135286612078
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "a376a3a035c25a6e2c3421fad1dc0ef1db770fb1363d43cc98f0122ca1477008",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "2d862417a966deb3acd96e5a834c94c4ffe7d79ade7c51dfce60d0d231514f2b",
+    "id": "98c0f2d7095bba46c9cde60eebc25035cbb9ad7b01ce1791d039c8953cbc01c0"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "fused_sofake",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.0004994205082766712,
+        0.9999918937683105
+      ],
+      "w": [
+        3.820912881481183,
+        -1.37737006376276
+      ]
+    },
+    "cutoffs": [
+      0.3380600426024327,
+      0.9111861617429454
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "443c2a7b1a0ae14800fd51157fb160197abbb159d894bc5d7da406e9718d8678",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "66db352ef38e65e1c7fb0d0b517ad8566b7eae8dd7ae63aa0adfb9a29ae07075",
+    "id": "35b9b39fa9832d7762d14730c72c416f9c163edb0372415d5ed2fbc3793f3691"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "margin",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "sota_top": [
+          "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+          "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf"
+        ],
+        "fused_opensdi": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.03925163352130803,
+        0.7758881349045522
+      ],
+      "w": [
+        3.879837599662539,
+        -1.2145511718744915
+      ]
+    },
+    "cutoffs": [
+      0.4456022394508432,
+      0.8039797771102991
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "443c2a7b1a0ae14800fd51157fb160197abbb159d894bc5d7da406e9718d8678",
+    "family_digest": "4f620b8e95d1edbb97435792e1cf26fa707e5c3649c51096fee9ca5e30b264de",
+    "fold": 1,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "66db352ef38e65e1c7fb0d0b517ad8566b7eae8dd7ae63aa0adfb9a29ae07075",
+    "id": "7bb839c3d27f9ed3ee52951479626276a7c9713cc5fde4e8de483426cf675a72"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "identity",
+      "semantics": "forecast",
+      "range": [
+        0.0654047569463531,
+        0.9977963308673682
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.9621614055182774
+    ],
+    "conformal_q": 1.0,
+    "method": "identity",
+    "status": "development",
+    "fit_manifest": "a8541f424e7675d52784a39a63938f9d90028e06fad72235074e8effc41bd132",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.40103171579539776,
+        0.41049197617394384,
+        0.5,
+        0.18259973381645977,
+        0.15176254877405881
+      ],
+      "scale": [
+        0.2699694355892094,
+        0.45684007419548633,
+        0.5,
+        0.2679034833329716,
+        0.3217827260057025
+      ],
+      "coef": [
+        0.5974136256709999,
+        1.844923378970874,
+        0.274769201413614,
+        0.33162445033185595,
+        0.5318692864055082
+      ],
+      "intercept": 0.33170723740338076,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0a889bdb3e4754bab7a4b3d9f1b8d837c7fa212915dd35ceef47cfad264ad9d3",
+        "1e408808a218b58d8b447afe6d48a67d0cdc0dbdf72f9cade78de591edc25312",
+        "2ccf36061b3c9912da7f317a8d6299ccb49af77f3b92d0c6373bfb165ff08dd3",
+        "2d13bba7f147f6594fb0419be0134da19bd1c9b53587e7b62dca6e9d3139e9f4",
+        "3033664b4aa8441366fc126cce6d8289909397a3da77ffc5021eb26a09219c3d",
+        "329b5f38ecb6e53c3edfdffd546384f0b589464e694947680b2f4c32bf66b2b6",
+        "4458512e5e88851573be6816c60f292e8bc9aad19207fbfc6bc53231648e8c0e",
+        "44cb4f3198e7395508b371f1aceeff477f08f85c9fa0b03ed2e4cb85575ac952",
+        "4ab9ef304462ba36df6b957167987c28f3b28448e5ac48d3dd64cc0587187fa6",
+        "59bbde6d8ef348c031fbc9e5ae43362b097820d7abf51513d1d6a2434c3e6536",
+        "5d9dbf899cbca6a0142ce4e3fbc6016c981e568977cbf84a32a61ff25afbbed9",
+        "66682685cf4bca612cdec16807f7bca5800299f30ab42612127b76b1e63d4480",
+        "66dc637711914b51e6c74f1199d4aebac4b408353ab016b5ffa86ba670fa3ce3",
+        "71c917a8a6ad351569795d6b55b1c37a3dc0617926be2ddab6e4375acc79951f",
+        "789c0207d4f1d762f49888482fb6407bbc6c6c8ae810dcebe69cf396c461879a",
+        "7eb7e6e9682fd3a2cfe778074432a99f5e77b6532d3acf6a7efd6c1a8b6508cb",
+        "7ef3943784acee78de4c162fc7c844775ffc80c510185f846113debe8b792511",
+        "96d50465dd1df43fe25fb49f65d11c3b8a9b5f072d317e8e77d5c414a5d3e55e",
+        "9974fb9e8a250181d0f3590747a8b023231e8e1cd903e7537b4612a73797e5df",
+        "9fed4452a26cf59f92b76cc3d1dc216d4d299473d2c27521d527c5d60c77dcb6",
+        "a2e2fd7a76c366c40594cbc081a7e1c4ac6f9813d096f8b5c1ecc6b5f6dc6495",
+        "a7713a50b790c302eaf06c7100e92e94d6fcaf70ff4b1b6bd9bf97fbb8897812",
+        "a88b52db44f4200e0340e52892dbd5722139e060f539bf69c11acecab750a562",
+        "a8fa75eb4c3cde7e8cedfd93dfb532647368dfe751e5a178f6014d45611124a0",
+        "a92103d4229fbe22d75811dc87b4ceef8f0df2cbf6c332474e6e7fed1ea13ebb",
+        "c7648947e6798d77cd89aa69fd36ec249ad25ff4a5d56c8e6d8d76fd991ef722",
+        "cb34de7a87d2ad32d225b52aa409f000000891a743aaaff3b04e504cc84ffb7d",
+        "cf5cf94a009641c57e2096fd9444a5254bf19fd34e85416027bfdf6e735b4e67",
+        "d7a4f09e7c005c72d9a2e728fd9b8b1bd46c3c7924049ee4c6e3dd5662763d82",
+        "e0174d145412428c0adbf86b387420296e4399b33c149d72e1552399153a263f",
+        "e77de5f6830529736ee86b9b716339c78cfa5ca878e6124cf507c378dc768207",
+        "ea90b2d7b1bc1914a72001c47da253b35ffc9ee2b15e86aec3b4b47bc941bb67"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "eb7d198d0d17c9acc80d929e2e4d167c792d34d6bce00347d39d6da57ddbedce",
+    "id": "bae4955fec9b67c3f162e98f25a172de9f8eb5731e87c5bc3b536e703cdf61f0"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "forecast",
+      "range": [
+        0.0654047569463531,
+        0.9977963308673682
+      ],
+      "w": [
+        4.397349899389045,
+        -2.694131715605078
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8230032303832939
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "a8541f424e7675d52784a39a63938f9d90028e06fad72235074e8effc41bd132",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.40103171579539776,
+        0.41049197617394384,
+        0.5,
+        0.18259973381645977,
+        0.15176254877405881
+      ],
+      "scale": [
+        0.2699694355892094,
+        0.45684007419548633,
+        0.5,
+        0.2679034833329716,
+        0.3217827260057025
+      ],
+      "coef": [
+        0.5974136256709999,
+        1.844923378970874,
+        0.274769201413614,
+        0.33162445033185595,
+        0.5318692864055082
+      ],
+      "intercept": 0.33170723740338076,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0a889bdb3e4754bab7a4b3d9f1b8d837c7fa212915dd35ceef47cfad264ad9d3",
+        "1e408808a218b58d8b447afe6d48a67d0cdc0dbdf72f9cade78de591edc25312",
+        "2ccf36061b3c9912da7f317a8d6299ccb49af77f3b92d0c6373bfb165ff08dd3",
+        "2d13bba7f147f6594fb0419be0134da19bd1c9b53587e7b62dca6e9d3139e9f4",
+        "3033664b4aa8441366fc126cce6d8289909397a3da77ffc5021eb26a09219c3d",
+        "329b5f38ecb6e53c3edfdffd546384f0b589464e694947680b2f4c32bf66b2b6",
+        "4458512e5e88851573be6816c60f292e8bc9aad19207fbfc6bc53231648e8c0e",
+        "44cb4f3198e7395508b371f1aceeff477f08f85c9fa0b03ed2e4cb85575ac952",
+        "4ab9ef304462ba36df6b957167987c28f3b28448e5ac48d3dd64cc0587187fa6",
+        "59bbde6d8ef348c031fbc9e5ae43362b097820d7abf51513d1d6a2434c3e6536",
+        "5d9dbf899cbca6a0142ce4e3fbc6016c981e568977cbf84a32a61ff25afbbed9",
+        "66682685cf4bca612cdec16807f7bca5800299f30ab42612127b76b1e63d4480",
+        "66dc637711914b51e6c74f1199d4aebac4b408353ab016b5ffa86ba670fa3ce3",
+        "71c917a8a6ad351569795d6b55b1c37a3dc0617926be2ddab6e4375acc79951f",
+        "789c0207d4f1d762f49888482fb6407bbc6c6c8ae810dcebe69cf396c461879a",
+        "7eb7e6e9682fd3a2cfe778074432a99f5e77b6532d3acf6a7efd6c1a8b6508cb",
+        "7ef3943784acee78de4c162fc7c844775ffc80c510185f846113debe8b792511",
+        "96d50465dd1df43fe25fb49f65d11c3b8a9b5f072d317e8e77d5c414a5d3e55e",
+        "9974fb9e8a250181d0f3590747a8b023231e8e1cd903e7537b4612a73797e5df",
+        "9fed4452a26cf59f92b76cc3d1dc216d4d299473d2c27521d527c5d60c77dcb6",
+        "a2e2fd7a76c366c40594cbc081a7e1c4ac6f9813d096f8b5c1ecc6b5f6dc6495",
+        "a7713a50b790c302eaf06c7100e92e94d6fcaf70ff4b1b6bd9bf97fbb8897812",
+        "a88b52db44f4200e0340e52892dbd5722139e060f539bf69c11acecab750a562",
+        "a8fa75eb4c3cde7e8cedfd93dfb532647368dfe751e5a178f6014d45611124a0",
+        "a92103d4229fbe22d75811dc87b4ceef8f0df2cbf6c332474e6e7fed1ea13ebb",
+        "c7648947e6798d77cd89aa69fd36ec249ad25ff4a5d56c8e6d8d76fd991ef722",
+        "cb34de7a87d2ad32d225b52aa409f000000891a743aaaff3b04e504cc84ffb7d",
+        "cf5cf94a009641c57e2096fd9444a5254bf19fd34e85416027bfdf6e735b4e67",
+        "d7a4f09e7c005c72d9a2e728fd9b8b1bd46c3c7924049ee4c6e3dd5662763d82",
+        "e0174d145412428c0adbf86b387420296e4399b33c149d72e1552399153a263f",
+        "e77de5f6830529736ee86b9b716339c78cfa5ca878e6124cf507c378dc768207",
+        "ea90b2d7b1bc1914a72001c47da253b35ffc9ee2b15e86aec3b4b47bc941bb67"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "eb7d198d0d17c9acc80d929e2e4d167c792d34d6bce00347d39d6da57ddbedce",
+    "id": "bac609ccba17aa38260b51f69acb1f12bafd3a6d9699da75aa25b2a7f7f27b3b"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.027445001527667046,
+        0.9909192323684692
+      ],
+      "w": [
+        4.470408635819986,
+        -1.8601729083803347
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8944039973493578
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "a8541f424e7675d52784a39a63938f9d90028e06fad72235074e8effc41bd132",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "eb7d198d0d17c9acc80d929e2e4d167c792d34d6bce00347d39d6da57ddbedce",
+    "id": "8e1eaa000eafa3107cb0500c0c1c59cb8dbab23293080111a76f713cc57d253b"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "JPEG",
+      "formats": [
+        "JPEG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.027445001527667046,
+        0.9721644520759583
+      ],
+      "w": [
+        4.39732809409205,
+        -1.5926080671763656
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8219037257650957
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "66b24c00dfcfbfb174dec30bf4e67e11054ff5e08a80171f15a161bdcfc32fac",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "95dad8e0cfb246e54870910bf3c2282956adf5f7c535d27fadf436b42363c644",
+    "id": "d81e89d2268854228a86df4240db83f2f94a74b9210a11744aab0e21c52ebb9a"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "PNG",
+      "formats": [
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.047016441822052,
+        0.9909192323684692
+      ],
+      "w": [
+        4.73634580221104,
+        -2.2718405510095945
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.8768169765786523
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "7e11dba13dc9012c21f86cc25ce4ed840e7d4c0898658dbbfcc375ae88cbd081",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 8,
+    "negative": 8,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "cbdc464a794bd071f008af4fcb851b36999b199975679ff6fc678944a5e0f9d3",
+    "id": "7f94b49036553a3b45b378363276b6be2dd57b505fc80b6b38890ab5b7a3b7f9"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "fused_sofake",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.00016124540707096457,
+        0.9999966621398926
+      ],
+      "w": [
+        3.62961641016486,
+        -1.9424789222887233
+      ]
+    },
+    "cutoffs": [
+      0.13826696362934718,
+      0.8032991227805982
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "a8541f424e7675d52784a39a63938f9d90028e06fad72235074e8effc41bd132",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "eb7d198d0d17c9acc80d929e2e4d167c792d34d6bce00347d39d6da57ddbedce",
+    "id": "e168c3fd2d61e83999d6c73adb756e64efa60cf482c4637d99a7b06b3e44382a"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "margin",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "sota_top": [
+          "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+          "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf"
+        ],
+        "fused_opensdi": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.05497169577670746,
+        0.8937945214580493
+      ],
+      "w": [
+        3.7345868700142115,
+        -1.5770186158770296
+      ]
+    },
+    "cutoffs": [
+      0.2838678961922546,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "a8541f424e7675d52784a39a63938f9d90028e06fad72235074e8effc41bd132",
+    "family_digest": "ba20b4a7b9b21b859a66d30a96ef3550d2856c576b10ac194a9e9f5601256d82",
+    "fold": 2,
+    "positive": 16,
+    "negative": 16,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "eb7d198d0d17c9acc80d929e2e4d167c792d34d6bce00347d39d6da57ddbedce",
+    "id": "34851c81f36f021036531a17474db7c494d31a1c6e7a0411155afacd391eb2ee"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "identity",
+      "semantics": "forecast",
+      "range": [
+        0.029138163417152443,
+        0.996626184383593
+      ]
+    },
+    "cutoffs": [
+      0.5,
+      0.5830402884737951
+    ],
+    "conformal_q": 1.0,
+    "method": "identity",
+    "status": "development",
+    "fit_manifest": "757c2c09ecd4784b92d6607c25522a0334a12c495751a7ce10f63e30cfa00ba1",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 20,
+    "negative": 20,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.4407128604943864,
+        0.5331400437480625,
+        0.5,
+        0.19545371452113613,
+        0.2347704369076382
+      ],
+      "scale": [
+        0.32583971919420623,
+        0.43417214399302634,
+        0.5,
+        0.2867762508740137,
+        0.38381315407212524
+      ],
+      "coef": [
+        1.635860601447648,
+        1.2155118608017288,
+        -0.07772890869698529,
+        0.7842438930212322,
+        0.1601061868937107
+      ],
+      "intercept": 0.11713974081273552,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0977b2eca5eb86fe461e94c131a35485183a945301450a38fa2e51974fa9e699",
+        "1de87a157fedc9aeed20e8f5fedec9d49b4eac9fb234d14bc2f9b485af48a3ee",
+        "42905b2140a572fadd1b407ac3cbc93a8c58caaac92d92851a3d2302060d99ba",
+        "4dba9648acf312d3eac3ef5df2c2d19ecf9119a1e7804204aea0edf4b4379fc8",
+        "64b2a84a2bc17695ba8aef55f298d89a20da990531a0967fe6574c52f6a4915a",
+        "655606497323605a4785c9ef7590dacede0851da068959d472ba88b256e7e21e",
+        "6739a5b13f6afb307c8110d4a40726dbb51ca7052a490ecc71a133402d0d2bd1",
+        "67c5d5d5cd5b90dcfdc21fb4871d02e98d04a6182710f48a1a4160f8faf20f03",
+        "78d5a55bde3f10a7e19f967e647c28cd510bd3691b89bed9569eee6d291742d9",
+        "7c906a5d03193fd46ec12b83641ceea18693e30b24b9eb0e1c0d6ec05cd0b98b",
+        "7fb4c0e825daa2a5f4f82d57fd824d38dca3ee8fb2fb88e9b607c7ac6eedf6c9",
+        "80ae6ce0eed1b17c4aa63d0f3eb4ae82fc61cc80017c330ae67109c5c59678ca",
+        "855163f0718ad805ee43d975017256379a98a633cadff74ecd796e5b3c20f9ed",
+        "87d5b1541f15c3b3fcd7e2dc12e0b3e3b0bb755282cf1c9b8b3249aaa5c07f13",
+        "895ddf7004855892ce7a4a4bd95b7996b1fffead737ec8ae796ee6be87d8351c",
+        "899192fdf17e4c4fc325370e66d86966dc6e9ae36fcf679d850bdba9b907b92d",
+        "8d6b34603a43b6f4d07d7a92011dd082c2ac593e27b4088ee591d9260767e232",
+        "977b281980214dc646f6c807732a29a5adf481b202b53e67d7c8d1443844a85f",
+        "a0646aef28cb3c2308527b15b1b11e436868d5162c8870465d20d59a952cf8f4",
+        "a138a3a16e9111b68f7276e7d6c878db17a1e92398e24c4cb96f1d747f6fc04d",
+        "a444930fc20c0ba0788399acc69cdc81c918e1385315ea631b85747d0a8aae48",
+        "a6f48f7126d2e8b4608c0ceb58dcf3c1fe79c966a51a485eec2c9df0c8148884",
+        "ac654a612b8c26afd2cf4c390eaef015c7cb887096d26c295bb6104e3a1828c9",
+        "b99840a418edc6f8d61f762ad5b8aa6239f35faa22c673efc1b40e7b91f59f21",
+        "c53d3557039ba0413a78adb7e7155b89bc6998349e58fc5b0f63ea094798d320",
+        "ca9ac8ace05fcb0a6b50be19e4dfb1dcac301c0428195002e1b9ca23940cdea0",
+        "cc628048ac4210022ea6b55aaab90965ff98f5eabe17a9e7a7fd85d916f5a2ff",
+        "ce86c26f50a9d69df31301a99eef82a050bde7238a9c246d76c54dcd40a59c76",
+        "d71767d5787ec3c3235341c4c66086002428ed86cf5c221012e923d88cad435b",
+        "e5116ee50c769b1bd4f3f5e1a060dd0d86f0bbcb93866d58d85d7c0860d884f6",
+        "f2329e7b2362ae5ddf5fa7bbd17b45bbd54aaa2ae492b7e07d1b03a309d8d4cb",
+        "f39dac20885ca372b68de75ec0a6f7a25694302d767a455b1beaeb622cd8cd5a"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "79980978119c5b5ecb421f19debfe570f51915130f2e334e39bbd7fbb2a11245",
+    "id": "82c43eb716f07c5c1e77e4084ebce74da591f4f6c624ac0c7dfd6513590e4909"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "two_plus_jpeg",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "forecast",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "forecast",
+      "range": [
+        0.029138163417152443,
+        0.996626184383593
+      ],
+      "w": [
+        4.469905590184374,
+        -2.8759712122614434
+      ]
+    },
+    "cutoffs": [
+      0.3958685792866433,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "757c2c09ecd4784b92d6607c25522a0334a12c495751a7ce10f63e30cfa00ba1",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 20,
+    "negative": 20,
+    "prevalence": 0.5,
+    "base": {
+      "mean": [
+        0.4407128604943864,
+        0.5331400437480625,
+        0.5,
+        0.19545371452113613,
+        0.2347704369076382
+      ],
+      "scale": [
+        0.32583971919420623,
+        0.43417214399302634,
+        0.5,
+        0.2867762508740137,
+        0.38381315407212524
+      ],
+      "coef": [
+        1.635860601447648,
+        1.2155118608017288,
+        -0.07772890869698529,
+        0.7842438930212322,
+        0.1601061868937107
+      ],
+      "intercept": 0.11713974081273552,
+      "features": [
+        "trufor",
+        "fused_sofake",
+        "jpeg",
+        "jpeg*trufor",
+        "jpeg*fused_sofake"
+      ],
+      "fit_keys": [
+        "0977b2eca5eb86fe461e94c131a35485183a945301450a38fa2e51974fa9e699",
+        "1de87a157fedc9aeed20e8f5fedec9d49b4eac9fb234d14bc2f9b485af48a3ee",
+        "42905b2140a572fadd1b407ac3cbc93a8c58caaac92d92851a3d2302060d99ba",
+        "4dba9648acf312d3eac3ef5df2c2d19ecf9119a1e7804204aea0edf4b4379fc8",
+        "64b2a84a2bc17695ba8aef55f298d89a20da990531a0967fe6574c52f6a4915a",
+        "655606497323605a4785c9ef7590dacede0851da068959d472ba88b256e7e21e",
+        "6739a5b13f6afb307c8110d4a40726dbb51ca7052a490ecc71a133402d0d2bd1",
+        "67c5d5d5cd5b90dcfdc21fb4871d02e98d04a6182710f48a1a4160f8faf20f03",
+        "78d5a55bde3f10a7e19f967e647c28cd510bd3691b89bed9569eee6d291742d9",
+        "7c906a5d03193fd46ec12b83641ceea18693e30b24b9eb0e1c0d6ec05cd0b98b",
+        "7fb4c0e825daa2a5f4f82d57fd824d38dca3ee8fb2fb88e9b607c7ac6eedf6c9",
+        "80ae6ce0eed1b17c4aa63d0f3eb4ae82fc61cc80017c330ae67109c5c59678ca",
+        "855163f0718ad805ee43d975017256379a98a633cadff74ecd796e5b3c20f9ed",
+        "87d5b1541f15c3b3fcd7e2dc12e0b3e3b0bb755282cf1c9b8b3249aaa5c07f13",
+        "895ddf7004855892ce7a4a4bd95b7996b1fffead737ec8ae796ee6be87d8351c",
+        "899192fdf17e4c4fc325370e66d86966dc6e9ae36fcf679d850bdba9b907b92d",
+        "8d6b34603a43b6f4d07d7a92011dd082c2ac593e27b4088ee591d9260767e232",
+        "977b281980214dc646f6c807732a29a5adf481b202b53e67d7c8d1443844a85f",
+        "a0646aef28cb3c2308527b15b1b11e436868d5162c8870465d20d59a952cf8f4",
+        "a138a3a16e9111b68f7276e7d6c878db17a1e92398e24c4cb96f1d747f6fc04d",
+        "a444930fc20c0ba0788399acc69cdc81c918e1385315ea631b85747d0a8aae48",
+        "a6f48f7126d2e8b4608c0ceb58dcf3c1fe79c966a51a485eec2c9df0c8148884",
+        "ac654a612b8c26afd2cf4c390eaef015c7cb887096d26c295bb6104e3a1828c9",
+        "b99840a418edc6f8d61f762ad5b8aa6239f35faa22c673efc1b40e7b91f59f21",
+        "c53d3557039ba0413a78adb7e7155b89bc6998349e58fc5b0f63ea094798d320",
+        "ca9ac8ace05fcb0a6b50be19e4dfb1dcac301c0428195002e1b9ca23940cdea0",
+        "cc628048ac4210022ea6b55aaab90965ff98f5eabe17a9e7a7fd85d916f5a2ff",
+        "ce86c26f50a9d69df31301a99eef82a050bde7238a9c246d76c54dcd40a59c76",
+        "d71767d5787ec3c3235341c4c66086002428ed86cf5c221012e923d88cad435b",
+        "e5116ee50c769b1bd4f3f5e1a060dd0d86f0bbcb93866d58d85d7c0860d884f6",
+        "f2329e7b2362ae5ddf5fa7bbd17b45bbd54aaa2ae492b7e07d1b03a309d8d4cb",
+        "f39dac20885ca372b68de75ec0a6f7a25694302d767a455b1beaeb622cd8cd5a"
+      ]
+    },
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "79980978119c5b5ecb421f19debfe570f51915130f2e334e39bbd7fbb2a11245",
+    "id": "948fa203215638a1fd5a23046438e3c508dfeb19f0a922e05143e85d98f90898"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.08310339599847794,
+        0.9940935969352722
+      ],
+      "w": [
+        3.9101946255061963,
+        -2.3488268577809026
+      ]
+    },
+    "cutoffs": [
+      0.20429810685536848,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "757c2c09ecd4784b92d6607c25522a0334a12c495751a7ce10f63e30cfa00ba1",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 20,
+    "negative": 20,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "79980978119c5b5ecb421f19debfe570f51915130f2e334e39bbd7fbb2a11245",
+    "id": "73b67985241926088557ed4175273a14a9524a8224164eb3c169fc5617f3c5ad"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "JPEG",
+      "formats": [
+        "JPEG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.14419183135032654,
+        0.9432694315910339
+      ],
+      "w": [
+        4.180392886987852,
+        -2.4657350717094277
+      ]
+    },
+    "cutoffs": [
+      0.19651825874764686,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "dfc8784560870fb8b77e38582e298b50ba6fce8840575604b9026454b22406ce",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 10,
+    "negative": 10,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "01157ecc17d6223363a61e59a13aa5e15194fd9dda8f3200b6ee6f36edd5d5fb",
+    "id": "f8c92a7aae59dff6be007c8f6f4ce00e38b26731341fbfa94fae96b6467cd84e"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "trufor",
+      "domain": "PNG",
+      "formats": [
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.08310339599847794,
+        0.9940935969352722
+      ],
+      "w": [
+        3.6691050712419333,
+        -2.2463117166162303
+      ]
+    },
+    "cutoffs": [
+      0.28981138183801397,
+      0.5
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "98a136f4a9384670c743d2274d82f53641a1056be8b7b5f351822ea0944594fb",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 10,
+    "negative": 10,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "fe5ead2094e65f20d9b80b1285214e9041bb28f8cc5f2c102c9eb49f9a22603a",
+    "id": "6200ad31c3e75e768595fb0e1d49ce84172775a4e180bb7d65065613c9d4dfe1"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "fused_sofake",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.00010741837468231097,
+        0.9999960660934448
+      ],
+      "w": [
+        2.7630118842722595,
+        -1.2974017021369706
+      ]
+    },
+    "cutoffs": [
+      0.2413263665923315,
+      0.7063777553853398
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "757c2c09ecd4784b92d6607c25522a0334a12c495751a7ce10f63e30cfa00ba1",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 20,
+    "negative": 20,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "79980978119c5b5ecb421f19debfe570f51915130f2e334e39bbd7fbb2a11245",
+    "id": "8b87c7c532f430e5d3ba1a01ce2ce98f56d5575d9a82a67155047b03e59704e1"
+  },
+  {
+    "context": {
+      "schema": 1,
+      "task": "image_integrity",
+      "signal": "margin",
+      "domain": "pooled",
+      "formats": [
+        "JPEG",
+        "PNG"
+      ],
+      "scope": "MagicBrush matched 500/1024 development arms",
+      "engine": "9d44c9779e8dde76f3de37416bddfc93b7ca4e7b2e53d015eb858d0011b1e56b",
+      "checkpoints": {
+        "trufor": [
+          "ae54475df6f41a491d7615100feb19263dec13f7",
+          "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e"
+        ],
+        "sota_top": [
+          "2ca86f12f6bab76ed693ddf105f7baa23f10b991",
+          "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf"
+        ],
+        "fused_opensdi": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c"
+        ],
+        "fused_sofake": [
+          "e8580ebad33decf0787a96133af4fafee640e024",
+          "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3"
+        ]
+      },
+      "semantics": "bounded_score",
+      "positive": "local edit"
+    },
+    "fit": {
+      "method": "platt",
+      "semantics": "bounded_score",
+      "range": [
+        0.025267777293286903,
+        0.9093018199988433
+      ],
+      "w": [
+        4.052745217989076,
+        -1.453096388823375
+      ]
+    },
+    "cutoffs": [
+      0.3438660002726365,
+      0.5415665218996796
+    ],
+    "conformal_q": 1.0,
+    "method": "platt",
+    "status": "development",
+    "fit_manifest": "757c2c09ecd4784b92d6607c25522a0334a12c495751a7ce10f63e30cfa00ba1",
+    "family_digest": "538b2758ff10f75d5698c65bcba7bfd6e80d2bde0a1ed07538aca2b8fa1fe4d3",
+    "fold": 3,
+    "positive": 20,
+    "negative": 20,
+    "prevalence": 0.5,
+    "base": null,
+    "fit_utc": "2026-12-13T17:33:02.553465+00:00",
+    "seed": 2028,
+    "software": [
+      "3.12.1",
+      "1.5.2"
+    ],
+    "configuration": "aeaf9098b76d4cfbc8776d5e5947e389685280de11f7eea8a4c66cba1f2c26d5",
+    "selection_manifest": "79980978119c5b5ecb421f19debfe570f51915130f2e334e39bbd7fbb2a11245",
+    "id": "1de28f35e1a812c6050ab443aae7f0bafb3c0043e4c18c665bfca0db81f69f2d"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "family": "cocoglide:104612",
+    "threshold": null,
+    "iou": null,
+    "control_area": null
+  },
+  {
+    "family": "cocoglide:107554",
+    "threshold": null,
+    "iou": null,
+    "control_area": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "threshold": null,
+    "iou": null,
+    "control_area": null
+  },
+  {
+    "family": "cocoglide:125062",
+    "threshold": null,
+    "iou": null,
+    "control_area": null
+  },
+  {
+    "family": "cocoglide:129054",
+    "threshold": null,
+    "iou": null,
+    "control_area": null
+  },
+  {
+    "family": "cocoglide:131938",
+    "threshold": 0.6,
+    "iou": 0.4833857992305002,
+    "control_area": 0.071380615234375
+  }
+]

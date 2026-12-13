@@ -1,0 +1,13 @@
+{
+  "zero_fp_families": {
+    "0.01": 299,
+    "0.02": 149,
+    "0.05": 59
+  },
+  "sensitivity_wilson_worst_case_halfwidth_0_10": 97,
+  "independent_fit": 0,
+  "independent_threshold": 0,
+  "independent_validation": 0,
+  "final_provisioned": false,
+  "paired_iou": "Requires independent pilot variance and target difference"
+}

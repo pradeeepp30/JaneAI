@@ -1,0 +1,40 @@
+[
+  {
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/grass.png",
+    "publisher": "scikit-image",
+    "upstream": "linolafett / DeviantArt Grass-01-434853879",
+    "license": "CC0",
+    "family": "grass",
+    "donor": null,
+    "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+    "phash": "12f2e18ba30b770d",
+    "path": "data/phase5b5-intake/grass.png",
+    "category": "benign processed texture",
+    "upstream_original_digest": null,
+    "mask": null,
+    "label_provenance": "publisher texture description; no independently reviewed edit labels",
+    "upstream_training": "unknown",
+    "partition": "quarantine",
+    "history_screened": 232,
+    "candidates": []
+  },
+  {
+    "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/gravel.png",
+    "publisher": "scikit-image",
+    "upstream": "CC0Textures Gravel04",
+    "license": "CC0",
+    "family": "gravel",
+    "donor": null,
+    "sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+    "phash": "46771cbe3d2424a6",
+    "path": "data/phase5b5-intake/gravel.png",
+    "category": "benign processed texture",
+    "upstream_original_digest": null,
+    "mask": null,
+    "label_provenance": "publisher texture description; no independently reviewed edit labels",
+    "upstream_training": "unknown",
+    "partition": "quarantine",
+    "history_screened": 232,
+    "candidates": []
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "delta_brier_platt_minus_identity": {
+    "n": 17,
+    "mean_diff": 0.013143078866538607,
+    "ci_low": 0.00407229378981505,
+    "ci_high": 0.021998137605122772
+  },
+  "temperature_cases": 64,
+  "temperature_families": 4,
+  "softmax_replay_max_error": 6.252364181946746e-08,
+  "temperature_brier": 0.16258540646760727,
+  "unscaled_softmax_brier": 0.21781571022182705,
+  "prior_prevalence": 0.5,
+  "deployment_prevalence": null
+}

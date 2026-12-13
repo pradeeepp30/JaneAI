@@ -1,0 +1,7 @@
+{
+  "origin": "whole-image synthetic vs camera, consumed synthetic_probe",
+  "image_integrity": "local edit vs paired source",
+  "facial_integrity": "face manipulation vs source, grouped by recorded ID",
+  "spatial": "edit mask overlap and benign regions per image",
+  "provenance": "credential verification evidence only; no probabilistic label"
+}
