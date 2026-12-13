@@ -1,0 +1,1804 @@
+{
+  "89a55fb68e0d63c23fd0fb36b0cff54453bb5bb65b3cd06a0bebebc6438acc9c": {
+    "key": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "3971620450c3360a0f763a16b0d497172f639f1811fd97ed323b874bb17490ad"
+  },
+  "8e10fab267cdb774c3de36c8ea1bb9e62205ce6b1b3282fb70249b1847dac31a": {
+    "key": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "d154cafefd0db62a659ef0eaca8d830aa30900d3ad94f672bf6eb5991c7770fe"
+  },
+  "fbca14eb199828d90bdbc281cbd8fa51bfc7b07226e40abb740afc8b17e895ea": {
+    "key": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "db25fcf363b512978456e4d8b96a36ce65c8a667237a61946476315ab8149e20"
+  },
+  "e086b03515e98c67b726f9cbeaf95ad375d71f9060ec867051a926de43b0b53c": {
+    "key": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "25f4fe0d0b96180810775b0d4c677592d5052fda393fdc8e1fa94d311e145e1e"
+  },
+  "ec9a32c9737fce778abe1acddbdf68dfaf33a32079c3dc273026725f8ea9416a": {
+    "key": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "32021cf7dfab9df32ffb13496a3c01fb4d2ec83006c6ac51f5c72a18e07a3c92"
+  },
+  "268a6761b3d05e21ad699a54db97abba4393c08d8a438738a709c5942f37ec71": {
+    "key": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "e24d101e7d3067eaef13ed0d3f9d797c71765eb20f02bfd5472bdeff90da6611"
+  },
+  "2b40cb3a5d6621a10b32dfdd1bd255a4cf98ed626d80c166ca2f5c937d6cf38f": {
+    "key": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "b263168e0f0a54b5b09dfbd6b2b5b68df11a76b779d30f4cd864234e9fd0ba6e"
+  },
+  "ed21cf0485e3546ee429581d7f8301cbace6f2b4d22b0f1a232ef6f77ed93c9b": {
+    "key": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "4b7e97a9966646a6539fd5697cf7ed8d9184e60a35a36ac7372082e152f79604"
+  },
+  "0b1f456a424699252012cb8168a27e46bac18afc456f4338aa5ad1fc197f4f33": {
+    "key": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "2a0a94cae1c38573104e66eca99573edc5454d144382dabc24fd16ce9e21660d"
+  },
+  "6da6646209467afa0eca57149c5e8a612acb49625228d076f15cff6f5f5d2607": {
+    "key": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "ff1b6c11b0ce9a560d3b2239d53bacd3d5725162e1fc49cbef9808a46b891e2d"
+  },
+  "63b0107ffd054171e3cb2bd42388d67c069714854d284b1bb7e93d38f76401fe": {
+    "key": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "214f3f16590a1c16b9a9012e11728bf19eb416bebb3058d22c91431c2e6c0dac"
+  },
+  "50c1fa1a78239acc1edacf4d65468f27e697d41d691ca093fc1036cf276b6b77": {
+    "key": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      256
+    ],
+    "encoded": [
+      256,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "9ac9092dd0201e937b4526bf74a7b4cfd26aec81f1e101c30bb50172e547bb42"
+  },
+  "7ddaf6a99688b4d3a9d981a62140a55a8196d3c96981d53c85c1f3760d83097f": {
+    "key": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      600,
+      400
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      600,
+      400
+    ],
+    "encoded": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "a4d1fefc1c121c01638549ab695852235a14b444ae32d10e8d67608b0b3a3b24"
+  },
+  "57e967d99084e63bcecbc2568c0a1fa7f5d073562d604271aeeda988e3147f5f": {
+    "key": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      451,
+      300
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      451,
+      300
+    ],
+    "encoded": [
+      451,
+      300
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "5aa69a3e9bb457add6f2dfa4f387cad8f6da8e8cacae18f36a214497dfca1484"
+  },
+  "ca30c6de3eb9ae47df96fdad8d5f3a60654ed444db56abbf54fb0e16dfe53cc7": {
+    "key": "a5254ec66d09502f8a5d21496e8b9ba5015dbeff67467d5b6ee0873cf6934a92",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      600,
+      400
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      600,
+      400
+    ],
+    "encoded": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "7ec0eb99657e2d21ecda6cc91a46058f971ede25e42b0892bd304951cddaa62d"
+  },
+  "03dd6075c97fd0eb6109c5a7b4885ccf3e80c7057e6cf5f8fd01d22369da96b1": {
+    "key": "0e1742903cb323e2e38537895e8ad3396ac5e4235ed847fccf880a252cd4c1b0",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      600,
+      400
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      600,
+      400
+    ],
+    "encoded": [
+      600,
+      400
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "7ad5e27f3bc1337368c4f5eaadf7034167230e7d90df8b9a8783b014afa9bcfd"
+  },
+  "f0b09baa2a51fa6199d18f129ab2f4933bc3090d22248696eb56423cc5579eac": {
+    "key": "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      1024,
+      768
+    ],
+    "encoded": [
+      1024,
+      768
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          1024,
+          768
+        ],
+        "logit_size": [
+          256,
+          192
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 12288,
+      "quantization_table": [
+        [
+          8,
+          6,
+          5,
+          8,
+          12,
+          20,
+          26,
+          31
+        ],
+        [
+          6,
+          6,
+          7,
+          10,
+          13,
+          29,
+          30,
+          28
+        ],
+        [
+          7,
+          7,
+          8,
+          12,
+          20,
+          29,
+          35,
+          28
+        ],
+        [
+          7,
+          9,
+          11,
+          15,
+          26,
+          44,
+          40,
+          31
+        ],
+        [
+          9,
+          11,
+          19,
+          28,
+          34,
+          55,
+          52,
+          39
+        ],
+        [
+          12,
+          18,
+          28,
+          32,
+          41,
+          52,
+          57,
+          46
+        ],
+        [
+          25,
+          32,
+          39,
+          44,
+          52,
+          61,
+          60,
+          51
+        ],
+        [
+          36,
+          46,
+          48,
+          49,
+          56,
+          50,
+          52,
+          50
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.28628911416997355
+    },
+    "seconds": 4.539206300000842,
+    "load_s": null,
+    "input_size": [
+      1024,
+      768
+    ],
+    "response_size": [
+      1024,
+      768
+    ],
+    "allocated": 1048300032,
+    "reserved": 1178599424,
+    "rss": 1507377152,
+    "path": "results/phase5b4/native/f0b09baa2a51fa6199d18f129ab2f4933bc3090d22248696eb56423cc5579eac.npz",
+    "sha256": "4f579f7a57c1e310680c1ae4d1960731f7c171f15a0cf9cdeb6859661881c3c9",
+    "status": "completed",
+    "digest": "03dd5443d4e8a1fd09e1a31d09d9af0fcbaa682fe8429afbdf223397d65b69f5"
+  },
+  "929b20211351964bf06c009c755e05b248de18124ae0481150bad9164894ffa5": {
+    "key": "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      384
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      384
+    ],
+    "encoded": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          256,
+          384
+        ],
+        "logit_size": [
+          64,
+          96
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1536,
+      "quantization_table": [
+        [
+          8,
+          6,
+          5,
+          8,
+          12,
+          20,
+          26,
+          31
+        ],
+        [
+          6,
+          6,
+          7,
+          10,
+          13,
+          29,
+          30,
+          28
+        ],
+        [
+          7,
+          7,
+          8,
+          12,
+          20,
+          29,
+          35,
+          28
+        ],
+        [
+          7,
+          9,
+          11,
+          15,
+          26,
+          44,
+          40,
+          31
+        ],
+        [
+          9,
+          11,
+          19,
+          28,
+          34,
+          55,
+          52,
+          39
+        ],
+        [
+          12,
+          18,
+          28,
+          32,
+          41,
+          52,
+          57,
+          46
+        ],
+        [
+          25,
+          32,
+          39,
+          44,
+          52,
+          61,
+          60,
+          51
+        ],
+        [
+          36,
+          46,
+          48,
+          49,
+          56,
+          50,
+          52,
+          50
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.19408275462962962
+    },
+    "seconds": 1.0462244999998802,
+    "load_s": null,
+    "input_size": [
+      256,
+      384
+    ],
+    "response_size": [
+      256,
+      384
+    ],
+    "allocated": 540494336,
+    "reserved": 603979776,
+    "rss": 1577934848,
+    "path": "results/phase5b4/native/929b20211351964bf06c009c755e05b248de18124ae0481150bad9164894ffa5.npz",
+    "sha256": "ecc397680ebdcc74de2cd771e94d611c7b103a0dfdc41ff150b05a35ac6b6320",
+    "status": "completed",
+    "digest": "6e67e0d8cbae44d3efc62db1435e7f6fa095b83838523c914fe6ed0201d20999"
+  },
+  "64103dc3e43bc78ba5efb6c405b63780dc93491b4374e46418d0afa61f9ef982": {
+    "key": "9f8ba69c099a6db8c0d28d4054b72d2c23ecf5d1ebb9980d17986aaadf8a2292",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      384
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      384
+    ],
+    "encoded": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          256,
+          384
+        ],
+        "logit_size": [
+          64,
+          96
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1536,
+      "quantization_table": [
+        [
+          5,
+          3,
+          3,
+          5,
+          7,
+          12,
+          15,
+          18
+        ],
+        [
+          4,
+          4,
+          4,
+          6,
+          8,
+          17,
+          18,
+          17
+        ],
+        [
+          4,
+          4,
+          5,
+          7,
+          12,
+          17,
+          21,
+          17
+        ],
+        [
+          4,
+          5,
+          7,
+          9,
+          15,
+          26,
+          24,
+          19
+        ],
+        [
+          5,
+          7,
+          11,
+          17,
+          20,
+          33,
+          31,
+          23
+        ],
+        [
+          7,
+          11,
+          17,
+          19,
+          24,
+          31,
+          34,
+          28
+        ],
+        [
+          15,
+          19,
+          23,
+          26,
+          31,
+          36,
+          36,
+          30
+        ],
+        [
+          22,
+          28,
+          29,
+          29,
+          34,
+          30,
+          31,
+          30
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.19409308862433863
+    },
+    "seconds": 0.9952897000002849,
+    "load_s": null,
+    "input_size": [
+      256,
+      384
+    ],
+    "response_size": [
+      256,
+      384
+    ],
+    "allocated": 540461568,
+    "reserved": 612368384,
+    "rss": 1578319872,
+    "path": "results/phase5b4/native/64103dc3e43bc78ba5efb6c405b63780dc93491b4374e46418d0afa61f9ef982.npz",
+    "sha256": "ac226a1053b9a7c7338498c601c4d6092168c982cc648bd33883ebfb3ab5685d",
+    "status": "completed",
+    "digest": "dd774197fd417ff9ee8e5e079dc2f82fa4992bf486cefcda996bd1168f52be91"
+  },
+  "75c67413fedcb648f82a8b8b654d2a30d4fc5c81ff9f270357706ca2c222e1d0": {
+    "key": "9cf8206ace2406850ffa07e1e3d1a26b2f35806ae2af9c4dbabbd8d19de17f30",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      256,
+      384
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      256,
+      384
+    ],
+    "encoded": [
+      256,
+      384
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          256,
+          384
+        ],
+        "logit_size": [
+          64,
+          96
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1536,
+      "quantization_table": [
+        [
+          16,
+          11,
+          10,
+          16,
+          24,
+          40,
+          51,
+          61
+        ],
+        [
+          12,
+          12,
+          14,
+          19,
+          26,
+          58,
+          60,
+          55
+        ],
+        [
+          14,
+          13,
+          16,
+          24,
+          40,
+          57,
+          69,
+          56
+        ],
+        [
+          14,
+          17,
+          22,
+          29,
+          51,
+          87,
+          80,
+          62
+        ],
+        [
+          18,
+          22,
+          37,
+          56,
+          68,
+          109,
+          103,
+          77
+        ],
+        [
+          24,
+          35,
+          55,
+          64,
+          81,
+          104,
+          113,
+          92
+        ],
+        [
+          49,
+          64,
+          78,
+          87,
+          103,
+          121,
+          120,
+          101
+        ],
+        [
+          72,
+          92,
+          95,
+          98,
+          112,
+          100,
+          103,
+          99
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.16622230489417988
+    },
+    "seconds": 1.4166772999997193,
+    "load_s": null,
+    "input_size": [
+      256,
+      384
+    ],
+    "response_size": [
+      256,
+      384
+    ],
+    "allocated": 540461568,
+    "reserved": 612368384,
+    "rss": 1579462656,
+    "path": "results/phase5b4/native/75c67413fedcb648f82a8b8b654d2a30d4fc5c81ff9f270357706ca2c222e1d0.npz",
+    "sha256": "88583df014931c1205637196d854eed16760a6649040c7527dce93d206f2694d",
+    "status": "completed",
+    "digest": "63262144775487f5c6b433302f3a00a20f5edd8f18ff38f88d67643ae49f3567"
+  },
+  "f11aa7ac55f20b7c8dea8b4ccf3312de88e4842e772ab7321af0daa1e3623b47": {
+    "key": "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      340,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      340,
+      256
+    ],
+    "encoded": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      4,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          344,
+          256
+        ],
+        "logit_size": [
+          86,
+          64
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1376,
+      "quantization_table": [
+        [
+          8,
+          6,
+          5,
+          8,
+          12,
+          20,
+          26,
+          31
+        ],
+        [
+          6,
+          6,
+          7,
+          10,
+          13,
+          29,
+          30,
+          28
+        ],
+        [
+          7,
+          7,
+          8,
+          12,
+          20,
+          29,
+          35,
+          28
+        ],
+        [
+          7,
+          9,
+          11,
+          15,
+          26,
+          44,
+          40,
+          31
+        ],
+        [
+          9,
+          11,
+          19,
+          28,
+          34,
+          55,
+          52,
+          39
+        ],
+        [
+          12,
+          18,
+          28,
+          32,
+          41,
+          52,
+          57,
+          46
+        ],
+        [
+          25,
+          32,
+          39,
+          44,
+          52,
+          61,
+          60,
+          51
+        ],
+        [
+          36,
+          46,
+          48,
+          49,
+          56,
+          50,
+          52,
+          50
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.11187246216315984
+    },
+    "seconds": 1.538266499999736,
+    "load_s": null,
+    "input_size": [
+      344,
+      256
+    ],
+    "response_size": [
+      340,
+      256
+    ],
+    "allocated": 534002176,
+    "reserved": 591396864,
+    "rss": 1587273728,
+    "path": "results/phase5b4/native/f11aa7ac55f20b7c8dea8b4ccf3312de88e4842e772ab7321af0daa1e3623b47.npz",
+    "sha256": "7d0339054f0a44c881d31992add3545336de91adfc0493d1a89243d98b6f2f3a",
+    "status": "completed",
+    "digest": "eaf38c37b66258cb1eb1c131154552db750b87d389c89ae08b8cae493a74a625"
+  },
+  "e8fa1431b2b62be3df29e0aefac6c34eb250e57cd6457b81e476aeb695ae86b4": {
+    "key": "8eda4a0103d3a7dcd2e05d8f07494f32fdad2ef23fb2a74517856195730491c3",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      340,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      340,
+      256
+    ],
+    "encoded": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      4,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          344,
+          256
+        ],
+        "logit_size": [
+          86,
+          64
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1376,
+      "quantization_table": [
+        [
+          5,
+          3,
+          3,
+          5,
+          7,
+          12,
+          15,
+          18
+        ],
+        [
+          4,
+          4,
+          4,
+          6,
+          8,
+          17,
+          18,
+          17
+        ],
+        [
+          4,
+          4,
+          5,
+          7,
+          12,
+          17,
+          21,
+          17
+        ],
+        [
+          4,
+          5,
+          7,
+          9,
+          15,
+          26,
+          24,
+          19
+        ],
+        [
+          5,
+          7,
+          11,
+          17,
+          20,
+          33,
+          31,
+          23
+        ],
+        [
+          7,
+          11,
+          17,
+          19,
+          24,
+          31,
+          34,
+          28
+        ],
+        [
+          15,
+          19,
+          23,
+          26,
+          31,
+          36,
+          36,
+          30
+        ],
+        [
+          22,
+          28,
+          29,
+          29,
+          34,
+          30,
+          31,
+          30
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.11208010335917312
+    },
+    "seconds": 1.1763020999997025,
+    "load_s": null,
+    "input_size": [
+      344,
+      256
+    ],
+    "response_size": [
+      340,
+      256
+    ],
+    "allocated": 534002176,
+    "reserved": 591396864,
+    "rss": 1581084672,
+    "path": "results/phase5b4/native/e8fa1431b2b62be3df29e0aefac6c34eb250e57cd6457b81e476aeb695ae86b4.npz",
+    "sha256": "d266bc086c32e391d19402b98977913c8b0a84004c663eb63be2d1c5b1178db2",
+    "status": "completed",
+    "digest": "57df03ce4c845dc54b74790434465db1c8ac1aa9f7106762e0e816ed888c5a45"
+  },
+  "af89bb3450de826fd0dd3d5374dff9459d3dd45b0f135ebc6d3bf92a6c03feee": {
+    "key": "fc68311d8d383653eedb9896cfbe7062826d4d822f851ef28376dfda2cc9151e",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      340,
+      256
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      340,
+      256
+    ],
+    "encoded": [
+      340,
+      256
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      4,
+      0
+    ],
+    "windows": [
+      {
+        "origin": [
+          0,
+          0
+        ],
+        "input_size": [
+          344,
+          256
+        ],
+        "logit_size": [
+          86,
+          64
+        ]
+      }
+    ],
+    "jpeg": {
+      "luminance_blocks": 1376,
+      "quantization_table": [
+        [
+          16,
+          11,
+          10,
+          16,
+          24,
+          40,
+          51,
+          61
+        ],
+        [
+          12,
+          12,
+          14,
+          19,
+          26,
+          58,
+          60,
+          55
+        ],
+        [
+          14,
+          13,
+          16,
+          24,
+          40,
+          57,
+          69,
+          56
+        ],
+        [
+          14,
+          17,
+          22,
+          29,
+          51,
+          87,
+          80,
+          62
+        ],
+        [
+          18,
+          22,
+          37,
+          56,
+          68,
+          109,
+          103,
+          77
+        ],
+        [
+          24,
+          35,
+          55,
+          64,
+          81,
+          104,
+          113,
+          92
+        ],
+        [
+          49,
+          64,
+          78,
+          87,
+          103,
+          121,
+          120,
+          101
+        ],
+        [
+          72,
+          92,
+          95,
+          98,
+          112,
+          100,
+          103,
+          99
+        ]
+      ],
+      "nonzero_quantized_ac_fraction": 0.09095837947582133
+    },
+    "seconds": 2.026174599999649,
+    "load_s": null,
+    "input_size": [
+      344,
+      256
+    ],
+    "response_size": [
+      340,
+      256
+    ],
+    "allocated": 534002176,
+    "reserved": 591396864,
+    "rss": 1518858240,
+    "path": "results/phase5b4/native/af89bb3450de826fd0dd3d5374dff9459d3dd45b0f135ebc6d3bf92a6c03feee.npz",
+    "sha256": "4c061d9b804784cecba09bb5ee192ebb69780fe93b514858326693aab51433d4",
+    "status": "completed",
+    "digest": "70989468ee96561469e05555475e71970c0b19e78816296594a0139242c441e0"
+  },
+  "f7549ec603f5fd9705f4453afeda6b4e7dd4c5c4a16cec2f6b9d9510c96c7706": {
+    "key": "ce32863dbdf226d611dc979713791281e23d22dedf25aae72729837345ba693c",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "0f3d0304be56eb4fa0fd05c170473f919d1075bb7597f151f00067b8e8f73cbc"
+  },
+  "73fe3ab2d5db172e5414c786bf896a054863cf1284a7b60faf0d402c3d58c080": {
+    "key": "a37df49a7d8063fcc8e1ed266e390b90baeb818f1960ff9aff98d3415b288f82",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "648240c16ecf12f1035318b3005d743550123abcbdd5426ccd14f0c425ae688d"
+  },
+  "d66c5858f7c01042ebae6528121dcaa86b79ef3484c3fa09825715b8364c575b": {
+    "key": "5df9ff9164c186802bc99a9915749aa5d86b065463a2e38a749fb0ec6d8438fe",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "cb3e642a585df42e78e20f61cf95df81d5d1c66b7bbcaf61991d5cb6227ca5de"
+  },
+  "ef65c3990527119ce74e5b51e6e9ec1a6c250a50ad2dda9f266cfa5419daa00e": {
+    "key": "a30b01e69e16bd7094081cd6f35ff9db37cb2ba6895862d9c397991d18138c60",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "bc2a987e9950e5ee0adc2341269274e97a524a56635865a334df3ebdc1628242"
+  },
+  "c658584f6f6302d3059c26ad356d83138277180efce0774cfa487be9ff17ac75": {
+    "key": "4cd7b8aca2b4c96df56eb0df5cf3f9d27ce8202fab9b33ef88a696ac753fb3cc",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "9a35563fe428795c1830d1be7ccd112a4eb9a5fa7a4553ccd764353711b89480"
+  },
+  "e8d049aba487819ab4de21a553baf3a096448449ff05565228cfad942a91dd11": {
+    "key": "64bd4245e1b048298b799b0d59b270eaa968613f7c48cced6b874c5483ab58bb",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "013a4bcf0b909fd73e846a46235cfb7aa3927ef7bf00197ec84c12fbbf05e6a7"
+  },
+  "a44320554814ed1a7213d050d34d5061c5459e2ef9a8d2840da3bfb6cbdaf4b2": {
+    "key": "c9cc60f19ac0733715e13fe54e38c210bc14ff0506bc77d35b3e3660e2d298b8",
+    "model": "catnet",
+    "scale": "cat_full",
+    "box": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "spec": "faa97db749d59085d80aa2442ea7ef1b6920feb7b2252c53e7e22792221400df",
+    "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a",
+    "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "precision": "published wrapper defaults",
+    "size": [
+      512,
+      512
+    ],
+    "encoded": [
+      512,
+      512
+    ],
+    "orientation": 1,
+    "padding": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "unsupported_format",
+    "reason": "Native JPEG coefficients required",
+    "digest": "7378c9c234f55c93c6accc7f802041d8a1caba0c0109c3fc2ea8562888594f02"
+  }
+}

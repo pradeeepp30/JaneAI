@@ -1,0 +1,22 @@
+{
+  "development": 30,
+  "calibration": 0,
+  "validation": 0,
+  "final_provisioned_by_study": false,
+  "known_png_families": 6,
+  "new_constructed_families": 1,
+  "planned_tiny_families": 97,
+  "verified_independent_natural_tiny_families": 0,
+  "prior_inputs_screened": 225,
+  "source_screen": {
+    "camera": {
+      "exact": false,
+      "perceptual_candidates": []
+    },
+    "brick": {
+      "exact": false,
+      "perceptual_candidates": []
+    }
+  },
+  "limits": "Development-only comparison. Unresolved JPEG family IDs and unknown pretraining membership. Bounded screen cannot prove independence."
+}

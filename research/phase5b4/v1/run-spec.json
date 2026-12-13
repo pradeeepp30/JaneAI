@@ -1,0 +1,55 @@
+{
+  "env": {
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+    "os": "Windows-11-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "opencv": "4.10.0",
+    "pillow": "10.2.0"
+  },
+  "registry": {
+    "version": 1,
+    "side_small": 160,
+    "side_large": 256,
+    "secondary_small": 192,
+    "secondary_large": 384,
+    "overlap": 0.25,
+    "secondary_overlap": 0.5,
+    "max_tiles": 36,
+    "max_pixels": 1048576,
+    "threshold": 0.5,
+    "fine_max_fraction": 0.05,
+    "fine_min_pixels": 4,
+    "fine_peak": 0.85,
+    "fine_mean": 0.65,
+    "fine_reliability": 0.55,
+    "seam_px": 4,
+    "edge_only_fraction": 0.8,
+    "policies": [
+      "full",
+      "lower384",
+      "uniform",
+      "hann",
+      "maximum_tile",
+      "scale_mean",
+      "scale_max",
+      "scale_intersection",
+      "scale_support",
+      "rescue",
+      "rescue_no_reliability",
+      "rescue_cross_detector",
+      "focus_one",
+      "raster_one"
+    ]
+  },
+  "cases": "d6098f5e7c475eceade49f5141b95b2e2027ca10af57849ca3dade7df9ef0bfc",
+  "protocol": "c8d6d98b6fef3ff11552ab9ab59e28f18d27001fad2aeb343ffdc8fba5e8152d",
+  "prior": "3b66a50f4a2644e7cdeb3cb25d922bcaede73ceb48f3f9c4fefaca6e5fc02dc5",
+  "code": {
+    "scripts\\phase5b4_run.py": "627f9cf21a0079c29516f855e191fd6abdde87f1febbdf762197d3ce96fc1b6a",
+    "research\\phase5b4\\geometry.py": "70746c5900b0202f5919f70d6d26637f157eb00e1c4fa156604f6b9bd3e9a56c",
+    "scripts\\phase5b4_inputs.py": "5d40980eee4a197f8c0cd6c5011cc1a47f42dd4a792717b45a2baaeaca02e8c2"
+  }
+}
