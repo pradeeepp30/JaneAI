@@ -1,0 +1,13 @@
+signal,method,domain,gate,n,accepted,coverage,risk
+two_plus_jpeg,identity,pooled,dual,136,102,0.75,0.0392156862745098
+two_plus_jpeg,identity,pooled,0.0,136,136,1.0,0.0661764705882353
+two_plus_jpeg,identity,pooled,0.2,136,129,0.9485294117647058,0.0465116279069767
+two_plus_jpeg,identity,pooled,0.4,136,119,0.875,0.042016806722689
+two_plus_jpeg,identity,pooled,0.6,136,108,0.7941176470588235,0.0185185185185185
+two_plus_jpeg,identity,pooled,0.8,136,78,0.5735294117647058,0.0128205128205128
+two_plus_jpeg,platt,pooled,dual,136,102,0.75,0.0392156862745098
+two_plus_jpeg,platt,pooled,0.0,136,136,1.0,0.0735294117647058
+two_plus_jpeg,platt,pooled,0.2,136,125,0.9191176470588236,0.048
+two_plus_jpeg,platt,pooled,0.4,136,116,0.8529411764705882,0.0258620689655172
+two_plus_jpeg,platt,pooled,0.6,136,97,0.7132352941176471,0.0309278350515463
+two_plus_jpeg,platt,pooled,0.8,136,41,0.3014705882352941,0.024390243902439

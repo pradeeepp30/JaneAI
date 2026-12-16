@@ -1,0 +1,513 @@
+{
+  "source_revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+  "publisher": "IDLabMedia TGIF",
+  "publisher_license": "CC BY-SA 4.0",
+  "catalog": {
+    "orig_training": {
+      "sha256": "6952597fe883f5907f5dd91ef0f1fea34b86f29efe0de3f51ef4e3b3f33dd05f",
+      "source": "https://raw.githubusercontent.com/IDLabMedia/tgif-dataset/fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea/metadata/orig_training.csv",
+      "rows": 2440,
+      "path": "data/phase5b7-intake/orig_training.csv"
+    },
+    "sd2_training": {
+      "sha256": "cbb5c5db4514c7db02aeab811376681d301e3019ff69b84b8a0cf05943889851",
+      "source": "https://raw.githubusercontent.com/IDLabMedia/tgif-dataset/fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea/metadata/sd2_training.csv",
+      "rows": 14640,
+      "path": "data/phase5b7-intake/sd2_training.csv"
+    }
+  },
+  "known_source_families": 23,
+  "prior_hashes": 235,
+  "training_catalog_families": 1558,
+  "catalog_known_id_overlaps": [
+    104612,
+    116362,
+    125062,
+    131938
+  ],
+  "assets": [
+    {
+      "source_id": 362682,
+      "category": "orig",
+      "member": "training/truck/362682_orig.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "e41bb7a34b04a1124dc24c4f26cc883cad3f7e5b1ad3b5c267b2e8c7f17ee9d1",
+      "size": [
+        1024,
+        683
+      ],
+      "path": "data/phase5b7-intake/e41bb7a34b04a1124dc24c4f26cc883cad3f7e5b1ad3b5c267b2e8c7f17ee9d1.png",
+      "phash": "5c7e82c5042a7e1f",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 191013,
+      "category": "orig",
+      "member": "training/truck/191013_orig.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "3a5ca04dc80089ef7e1fbf2f86179fa52558fd4e4e8cc139398fac9693838996",
+      "size": [
+        758,
+        1024
+      ],
+      "path": "data/phase5b7-intake/3a5ca04dc80089ef7e1fbf2f86179fa52558fd4e4e8cc139398fac9693838996.png",
+      "phash": "48ab27969918f16d",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 229948,
+      "category": "orig",
+      "member": "training/truck/229948_orig_1024.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "e80e7da1429d18026cd5ceda99eecbf8409f5abab4591ace13f2a108de95e4ad",
+      "size": [
+        1024,
+        680
+      ],
+      "path": "data/phase5b7-intake/e80e7da1429d18026cd5ceda99eecbf8409f5abab4591ace13f2a108de95e4ad.png",
+      "phash": "63e3c729089b91e5",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 334006,
+      "category": "orig",
+      "member": "training/truck/334006_orig_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "0c60c016112868a28aad5c5a67e3f54aac8d4909ad1f6aeda8afc4bfc5bc3701",
+      "size": [
+        512,
+        512
+      ],
+      "path": "data/phase5b7-intake/0c60c016112868a28aad5c5a67e3f54aac8d4909ad1f6aeda8afc4bfc5bc3701.png",
+      "phash": "2f0f9539d0354a72",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 555597,
+      "category": "orig",
+      "member": "training/truck/555597_orig.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "df28240fd5293dd272beffffe558864a5e1a7d10cd615e874268b6b1e0ed8249",
+      "size": [
+        1024,
+        827
+      ],
+      "path": "data/phase5b7-intake/df28240fd5293dd272beffffe558864a5e1a7d10cd615e874268b6b1e0ed8249.png",
+      "phash": "7ba1864c70912fe5",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 495146,
+      "category": "orig",
+      "member": "training/truck/495146_orig_1024.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f.png",
+      "phash": "548bf64997e86215",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 245448,
+      "category": "orig",
+      "member": "training/truck/245448_orig_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "abd64e6208bcd3ec2992f4043856df4d6ae7b0c74cfd2dbdd3c73a0a2a2d09b5",
+      "size": [
+        512,
+        512
+      ],
+      "path": "data/phase5b7-intake/abd64e6208bcd3ec2992f4043856df4d6ae7b0c74cfd2dbdd3c73a0a2a2d09b5.png",
+      "phash": "6cf1daeee5d00403",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 495146,
+      "category": "orig",
+      "member": "training/truck/495146_orig.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/orig/orig_training.tar.gz",
+      "key": "8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f.png",
+      "phash": "548bf64997e86215",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 135561,
+      "category": "sd2-sp",
+      "member": "training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "c35442865a97c61c5c319b9e02ec123ad5be0d5748b5b6db18ce36358543b96d",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/c35442865a97c61c5c319b9e02ec123ad5be0d5748b5b6db18ce36358543b96d.png",
+      "phash": "40c63f1de14ec8e3",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 135561,
+      "category": "sd2-sp",
+      "member": "training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "d0c5bdc1eec6cd81018da3181c2c69f3a27d3f8324e02393df7899b90ec4b10a",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/d0c5bdc1eec6cd81018da3181c2c69f3a27d3f8324e02393df7899b90ec4b10a.png",
+      "phash": "40c63f1de04e4ee3",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 173008,
+      "category": "sd2-sp",
+      "member": "training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "25793267901b3ce8bf9260ea9a57b80e70c067938211056c4f7f2123f1332374",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/25793267901b3ce8bf9260ea9a57b80e70c067938211056c4f7f2123f1332374.png",
+      "phash": "528b1bc55d84b06f",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 173008,
+      "category": "sd2-sp",
+      "member": "training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "9851ceea10355dd7813f686f6d9586c568878482fe2686bd91425d4846fdad12",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/9851ceea10355dd7813f686f6d9586c568878482fe2686bd91425d4846fdad12.png",
+      "phash": "528b1bcd5c84f86c",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 135561,
+      "category": "sd2-sp",
+      "member": "training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "5f72f03d67776bf9b1a79937ff581698db5da2c45e5e8242039fe9f587f15df2",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/5f72f03d67776bf9b1a79937ff581698db5da2c45e5e8242039fe9f587f15df2.png",
+      "phash": "40c63f1de04e4ee3",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 173008,
+      "category": "sd2-sp",
+      "member": "training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "087ceae0db0cfc082cacf35fbb1196c674006b3503701e1da5e7cfbbd244871e",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/087ceae0db0cfc082cacf35fbb1196c674006b3503701e1da5e7cfbbd244871e.png",
+      "phash": "528b1bcd5cc4b06d",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 173008,
+      "category": "sd2-sp",
+      "member": "training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "7e3f4c9b2e6e8459a275f23ce95025d9e2cf1556eba8d7fb0283ebfa7da22d5a",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/7e3f4c9b2e6e8459a275f23ce95025d9e2cf1556eba8d7fb0283ebfa7da22d5a.png",
+      "phash": "528b1bc55cc4b06f",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 135561,
+      "category": "sd2-sp",
+      "member": "training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/sd2-sp/sd2-sp_training.tar.gz",
+      "key": "0abc157650cf9160a2584b8fe14014761d46ac0e4aaa14d8761b8457904e1d36",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/0abc157650cf9160a2584b8fe14014761d46ac0e4aaa14d8761b8457904e1d36.png",
+      "phash": "40c63f1de04e4ee3",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 147518,
+      "category": "masks",
+      "member": "training/sink/147518_mask_segm_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "f5b0c17e1fc93ab8fc378f30e95cbf72bd188d36efb4215f34eea67bdd3b6492",
+      "size": [
+        512,
+        512
+      ],
+      "path": "data/phase5b7-intake/f5b0c17e1fc93ab8fc378f30e95cbf72bd188d36efb4215f34eea67bdd3b6492.png",
+      "phash": "2ba5545aa9a5565a",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 306733,
+      "category": "masks",
+      "member": "training/sink/306733_mask_bbox.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "2ebc9d8cda8c735f5d228e2ddc8c3dfcde22d9ccfa090cddda9dd7be22e4f0c0",
+      "size": [
+        800,
+        533
+      ],
+      "path": "data/phase5b7-intake/2ebc9d8cda8c735f5d228e2ddc8c3dfcde22d9ccfa090cddda9dd7be22e4f0c0.png",
+      "phash": "4c33cc33cc33cc33",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 181859,
+      "category": "masks",
+      "member": "training/sink/181859_mask_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "4023f26d596232fdfbbc9ab38e5fdab0b5b8b9312b605390e739b77004142b06",
+      "size": [
+        681,
+        1024
+      ],
+      "path": "data/phase5b7-intake/4023f26d596232fdfbbc9ab38e5fdab0b5b8b9312b605390e739b77004142b06.png",
+      "phash": "502f2fd085d02f2f",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 397327,
+      "category": "masks",
+      "member": "training/sink/397327_mask_1024.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "3d04e427e0b24f9627530522ccad1a1f669d6422e374bad937871451dee1a665",
+      "size": [
+        1000,
+        667
+      ],
+      "path": "data/phase5b7-intake/3d04e427e0b24f9627530522ccad1a1f669d6422e374bad937871451dee1a665.png",
+      "phash": "0080008000800080",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 34873,
+      "category": "masks",
+      "member": "training/sink/34873_mask_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "b187cbeff6b8016dcfe8fa57aff049570cda788e9b8347e927bc85fb446266fa",
+      "size": [
+        1024,
+        768
+      ],
+      "path": "data/phase5b7-intake/b187cbeff6b8016dcfe8fa57aff049570cda788e9b8347e927bc85fb446266fa.png",
+      "phash": "4837376437c837c8",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 262682,
+      "category": "masks",
+      "member": "training/sink/262682_mask_1024.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "49324101f7610d43d6611ab3abd0d679ed75756d80ab6f20efbad4a48d8666be",
+      "size": [
+        683,
+        1024
+      ],
+      "path": "data/phase5b7-intake/49324101f7610d43d6611ab3abd0d679ed75756d80ab6f20efbad4a48d8666be.png",
+      "phash": "0000000000000000",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 331352,
+      "category": "masks",
+      "member": "training/sink/331352_mask_bbox_512.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "1aba72d1b07453e7dc872e9a6c492002f05dc2a8e3d57b626dfc964a1224b1b3",
+      "size": [
+        512,
+        512
+      ],
+      "path": "data/phase5b7-intake/1aba72d1b07453e7dc872e9a6c492002f05dc2a8e3d57b626dfc964a1224b1b3.png",
+      "phash": "00807f7f8180ffd5",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    },
+    {
+      "source_id": 187513,
+      "category": "masks",
+      "member": "training/sink/187513_mask_segm_1024.png",
+      "archive": "https://cloud.ilabt.imec.be/public.php/dav/files/xEeAzrY7ES9KA8o/masks/masks_training.tar.gz",
+      "key": "64438851b489ef5ed8294a6a7e99c1896aa20b26e18ad2e94ef4388599396904",
+      "size": [
+        680,
+        1024
+      ],
+      "path": "data/phase5b7-intake/64438851b489ef5ed8294a6a7e99c1896aa20b26e18ad2e94ef4388599396904.png",
+      "phash": "601ff0e01fe01ff0",
+      "catalog_match": true,
+      "prior_id": false,
+      "prior_hash_candidates": []
+    }
+  ],
+  "edit_mask_links": [
+    {
+      "edit": "c35442865a97c61c5c319b9e02ec123ad5be0d5748b5b6db18ce36358543b96d",
+      "mask": "936dc4edd42caa84b4b9e84f7f05b5f1a8e329f0cb4f1d67a89f178af179de15",
+      "mask_member": "training/toaster/135561_mask_segm.png_ps_mask.png",
+      "source_id": 135561,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "d0c5bdc1eec6cd81018da3181c2c69f3a27d3f8324e02393df7899b90ec4b10a",
+      "mask": "c68ca8d0b01ad69484531e49b16289917b23d241491d7835bb6c58df5dc384b4",
+      "mask_member": "training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+      "source_id": 135561,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "25793267901b3ce8bf9260ea9a57b80e70c067938211056c4f7f2123f1332374",
+      "mask": "5d761992113ccfa4240bbe56f0f58c8e7f1620aacd4ea22b19090657278acab0",
+      "mask_member": "training/toaster/173008_mask_segm.png_ps_mask.png",
+      "source_id": 173008,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "9851ceea10355dd7813f686f6d9586c568878482fe2686bd91425d4846fdad12",
+      "mask": "dc9db979e3f93c7a40d85fd7b637f4b4e46c1bae23c1b70eafaab7923fedb1f7",
+      "mask_member": "training/toaster/173008_mask_bbox.png_ps_mask.png",
+      "source_id": 173008,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "5f72f03d67776bf9b1a79937ff581698db5da2c45e5e8242039fe9f587f15df2",
+      "mask": "c68ca8d0b01ad69484531e49b16289917b23d241491d7835bb6c58df5dc384b4",
+      "mask_member": "training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+      "source_id": 135561,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "087ceae0db0cfc082cacf35fbb1196c674006b3503701e1da5e7cfbbd244871e",
+      "mask": "dc9db979e3f93c7a40d85fd7b637f4b4e46c1bae23c1b70eafaab7923fedb1f7",
+      "mask_member": "training/toaster/173008_mask_bbox.png_ps_mask.png",
+      "source_id": 173008,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "7e3f4c9b2e6e8459a275f23ce95025d9e2cf1556eba8d7fb0283ebfa7da22d5a",
+      "mask": "5d761992113ccfa4240bbe56f0f58c8e7f1620aacd4ea22b19090657278acab0",
+      "mask_member": "training/toaster/173008_mask_segm.png_ps_mask.png",
+      "source_id": 173008,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    },
+    {
+      "edit": "0abc157650cf9160a2584b8fe14014761d46ac0e4aaa14d8761b8457904e1d36",
+      "mask": "936dc4edd42caa84b4b9e84f7f05b5f1a8e329f0cb4f1d67a89f178af179de15",
+      "mask_member": "training/toaster/135561_mask_segm.png_ps_mask.png",
+      "source_id": 135561,
+      "same_dimensions": true,
+      "mask_size": [
+        1024,
+        768
+      ]
+    }
+  ],
+  "bounded_read_errors": [],
+  "partition": "quarantine",
+  "admitted": 0,
+  "blockers": [
+    "per-original attribution and camera lineage",
+    "aligned image/mask review",
+    "donor-connected grouping and upstream training overlap",
+    "independent role allocation"
+  ]
+}

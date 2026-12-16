@@ -1,0 +1,84 @@
+{
+  "challengers": [
+    "integrity/single_fused",
+    "integrity/dual"
+  ],
+  "development_coefficients": "upstream profiles pinned solely for development replay",
+  "eligibility": "separate native task, format, geometry, model availability and provenance status; fail closed on missing evidence",
+  "final_access": false,
+  "fitting": "see pinned Phase 5C protocol; new fit, threshold, validation and final roles",
+  "fusion_features": [
+    "trufor",
+    "fused_sofake",
+    "jpeg",
+    "jpeg*trufor",
+    "jpeg*fused_sofake"
+  ],
+  "independent_fit": null,
+  "numerical_thresholds": null,
+  "pins": {
+    "PHASE_5C_EVALUATION_PROTOCOL.md": "dd87fa2ecca9ed1060720f737cb0543b32ae753272c3297fb49697b4bf7b2fb3",
+    "config/advanced_edits.json": "682581720457bf0466b44a993c65c6e66e36095b4f95def9884def9494a225ed",
+    "config/checkpoint_manifest.json": "dadfede612fe7cd690c570106460f9af6bd263208bf9c1348197bc2aca26ed26",
+    "config/combined.json": "0db8d93f7b818498c2df10aa3c71692ba1de56b9119ef46c2ca433f661baec13",
+    "config/ensemble.json": "eab90ccbcc42de2a77145cb2f39256ce3b328a1db7136da498465f3796b98627",
+    "config/input_scope.json": "a015fc70e4f149cecd8c8b2a2baf40e6c8ddce3d14f15f4e5e451613f5532f3f",
+    "config/local_edits.json": "a3970ca4ddd355289f4eb7259fedf7bbc11c7ee87478e3fa4425fd88d3268e0d",
+    "config/model_configs/bfree.json": "9c4eeedf42be05b771ab5b2927b3b3f05515666e90340432782f1d1bd2e646ca",
+    "config/model_configs/dda.json": "edffa69348c8d7357f7d0d78ad845fae06374a45dcfffec53f10aff090182198",
+    "config/model_configs/detectivesam.json": "654524e136e8d53d2e1623e66d8d8d773887ea5d1b33011015f70c7fb568474c",
+    "config/model_configs/fused.json": "a82abcf58091dde1c6c9cd5c5c230c428eb9aa1aa588b188d914cf4b7053a6be",
+    "config/model_configs/trufor.json": "11c50679ad33829a2cb401988241a48ab150b2aedd214b4e33485451dd6e2005",
+    "config/models.yaml": "353fadf04b4f0ba17446c2927092b8e295b5f14b61cea5e2abe6f1969b756873",
+    "research/phase5b3/spatial_fusion.py": "98e987003d0a475e0f23b1d6a41282a508b1e8dad9d932c1146b035377e7f7fc",
+    "research/phase5b3/v1/candidate-registry.json": "42298215d701b6ea23d7feb7f1a1e58873961f897286e6f1e60a41379bd0d9e4",
+    "research/phase5b4/geometry.py": "70746c5900b0202f5919f70d6d26637f157eb00e1c4fa156604f6b9bd3e9a56c",
+    "research/phase5b4/v1/registry.json": "67fddf9e1d12ebcb5fcd1385a46ea1c60bc8aec977705498bc9335f14b9a892a",
+    "research/phase5b5/calibration.py": "afc542d932c59f87c9c9f995045b13f877fe964c7da72f7bc4226791ef5f8018",
+    "research/phase5b5/v1/profiles.json": "97811f516532a00305d0053314098c6dfb2b92b37c98c5cc01d38fa303223869",
+    "research/phase5b6/routing.py": "94abafd9ad058c959331df6cbfaa8323f723f2490d0b24d6eeb2bf1e0c5f7b94",
+    "research/phase5b6/spatial.py": "396a1d1ff474b3e155b160819fdef842cf26ec36e5044a08a51c100b68ca3cb3",
+    "research/phase5b6/study.py": "53dcb469167472264dfa2203dcb88dbfbb7052383b030ae2474f375f3c8ab568",
+    "research/phase5b6/v1/action-registry.json": "e12277aba340c4741501ab9be8b941164ba102761b6b9951d911df1f9c68acff",
+    "research/phase5b6/v1/policies.json": "4aa07c50b5b31b95af295c09171d98c357fc088faf8c3d16cd04975ff436ae35",
+    "research/phase5b7/v1/SELECTION_PROTOCOL.md": "62cc9f5d3a41d11f79776caebfc87b4677b071a919eeff970f549c4dc5ba429a",
+    "research/phase5b7/v1/budget-screens.json": "7aa409baa912ddf8208070bbc94a96b7dbd10269d089722cdc88ec60181ba4a1",
+    "research/phase5b7/v1/decisions.json": "ae641f18a38a85fd1f80d0e2b77f35bbde020ef1ef9ef6dbe68d45351d870dcf",
+    "research/phase5b7/v1/precision.json": "b660c17b145e6ffcd3e8d64f93048061278cb0562b64cd7b2dbce4b4b3d45697",
+    "research/phase5b7/v1/registry.json": "c78c09ee50ac17a45717d62d2e54d478f64c73bcda7500a607144fcee0eb3692",
+    "scripts/phase5b2_policies.py": "eb6b688b8c35bcbd1fce4e96b5a4fbbf5c6b9ab33cfdba88c3e843834abb8c75",
+    "scripts/phase5b3_evaluate.py": "d4c8598d202a46f2517485284ad95e00b2c3f7dd19c302d189724290b4f4718e",
+    "scripts/phase5b4_score.py": "a9efe65a075b394edbcbd09b26fc85b507d9cd6e6dff7987ec925371d6f0b150",
+    "scripts/phase5b5_study.py": "eff50b62743f97b2409aa538350aba88829aec41fed39f4bd94990dc33770386"
+  },
+  "schema": 1,
+  "software": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pillow": "10.2.0",
+    "python": "3.12.1",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "torch": "2.2.2+cu121",
+    "transformers": "4.51.3"
+  },
+  "source_base_commit": "37acc9f05b1678f7632791d42882571b5949f987",
+  "status": "architecture and procedures frozen for independent evaluation",
+  "tracks": {
+    "face": "face/frozen",
+    "integrity": "integrity/always_two",
+    "jpeg": [
+      "jpeg/trufor",
+      "jpeg/cand_c_high_only",
+      "jpeg/intersection"
+    ],
+    "origin": "origin/frozen",
+    "png": [
+      "png/fused_full",
+      "png/fused_intersection",
+      "png/trufor_hann"
+    ],
+    "provenance": "provenance/frozen",
+    "uncertainty": "uncertainty/dual"
+  }
+}

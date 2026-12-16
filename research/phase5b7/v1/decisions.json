@@ -1,0 +1,166 @@
+{
+  "face/beta": {
+    "reason": "task-specific calibration only, independent replacement evidence absent",
+    "status": "diagnostic"
+  },
+  "face/frozen": {
+    "reason": "existing independent task policy; no matched replacement evidence",
+    "status": "reference"
+  },
+  "face/isotonic": {
+    "reason": "task-specific calibration only, independent replacement evidence absent",
+    "status": "diagnostic"
+  },
+  "face/platt": {
+    "reason": "task-specific calibration only, independent replacement evidence absent",
+    "status": "diagnostic"
+  },
+  "integrity/always_two": {
+    "reason": "lowest issued risk among the matched low-FPR contenders",
+    "status": "reference"
+  },
+  "integrity/budget": {
+    "reason": "reproduces single-head decisions, cost prior overestimates measured warm pair cost",
+    "status": "reject"
+  },
+  "integrity/disagreement": {
+    "reason": "10 false positives out of 68 controls",
+    "status": "reject"
+  },
+  "integrity/dual": {
+    "reason": "greater coverage, exceeds the 5% image FPR screen",
+    "status": "challenger"
+  },
+  "integrity/format": {
+    "reason": "ten false positives exceed 5%",
+    "status": "reject"
+  },
+  "integrity/four": {
+    "reason": "dominated on the Stage 6 matched objectives",
+    "status": "reject"
+  },
+  "integrity/margin": {
+    "reason": "six false positives exceed 5%",
+    "status": "reject"
+  },
+  "integrity/production_local": {
+    "reason": "frozen local branch",
+    "status": "comparator"
+  },
+  "integrity/single": {
+    "reason": "individual TruFor stream",
+    "status": "comparator"
+  },
+  "integrity/single_fused": {
+    "reason": "one specialist, same two false positives, higher selective risk",
+    "status": "comparator"
+  },
+  "integrity/stage2_two": {
+    "reason": "separate LOFO feature ablation",
+    "status": "historical"
+  },
+  "integrity/stage2_two_plus_jpeg": {
+    "reason": "separate LOFO fit, no common independent threshold",
+    "status": "historical"
+  },
+  "integrity/worker_reference": {
+    "reason": "complete production worker on 68 matched inputs",
+    "status": "comparator"
+  },
+  "jpeg/cand_c_high_only": {
+    "reason": "higher IoU under 5% mean ceiling; exceeds 2% and individual ceilings",
+    "status": "challenger"
+  },
+  "jpeg/catnet": {
+    "reason": "individual JPEG stream; 8.80% benign area",
+    "status": "comparator"
+  },
+  "jpeg/intersection": {
+    "reason": "conservative 1% mean alternative; low edit recall",
+    "status": "comparator"
+  },
+  "jpeg/selective": {
+    "reason": "lower IoU and higher benign area than fixed strict",
+    "status": "reject"
+  },
+  "jpeg/supported_components": {
+    "reason": "isolates component support; exceeds 2% mean ceiling",
+    "status": "ablation"
+  },
+  "jpeg/trufor": {
+    "reason": "standalone comparator under 2% mean budget",
+    "status": "reference"
+  },
+  "jpeg/union": {
+    "reason": "10.13% mean area",
+    "status": "reject"
+  },
+  "origin/frozen": {
+    "reason": "existing independent task policy; no matched replacement evidence",
+    "status": "reference"
+  },
+  "origin/platt": {
+    "reason": "task-specific calibration only, independent replacement evidence absent",
+    "status": "diagnostic"
+  },
+  "png/focus": {
+    "reason": "8.75% mean highlighted area",
+    "status": "reject"
+  },
+  "png/fused_full": {
+    "reason": "ordinary FUSED comparator",
+    "status": "reference"
+  },
+  "png/fused_intersection": {
+    "reason": "replicate under mean 5%; per-image failures",
+    "status": "challenger"
+  },
+  "png/fused_support": {
+    "reason": "higher observed IoU but 5.62% mean area exceeds 5%",
+    "status": "reject"
+  },
+  "png/selective": {
+    "reason": "6.41% mean area exceeds 5%",
+    "status": "reject"
+  },
+  "png/trufor_full": {
+    "reason": "individual full-frame stream",
+    "status": "comparator"
+  },
+  "png/trufor_hann": {
+    "reason": "conservative 1% mean alternative with weak IoU",
+    "status": "comparator"
+  },
+  "png/trufor_max": {
+    "reason": "within 2% mean budget; weak IoU",
+    "status": "ablation"
+  },
+  "provenance/frozen": {
+    "reason": "existing independent task policy; no matched replacement evidence",
+    "status": "reference"
+  },
+  "uncertainty/disagreement": {
+    "reason": "false-positive burden after extension",
+    "status": "reject"
+  },
+  "uncertainty/dual": {
+    "reason": "retain uncertainty band",
+    "status": "reference"
+  },
+  "uncertainty/identity": {
+    "reason": "simpler stack link",
+    "status": "reference"
+  },
+  "uncertainty/margin": {
+    "reason": "risk/coverage points on repeatedly used observations",
+    "status": "ablation"
+  },
+  "uncertainty/platt": {
+    "reason": "higher matched Brier and log loss",
+    "status": "reject"
+  },
+  "uncertainty/temperature": {
+    "reason": "raw-logit signal on four compression families only",
+    "status": "challenger"
+  }
+}

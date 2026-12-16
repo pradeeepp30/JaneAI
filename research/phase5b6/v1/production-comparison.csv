@@ -1,0 +1,13 @@
+arm,y,finding,pair,n
+1024_png,0,No manipulation detected,negative,13
+500_jpeg,0,No manipulation detected,negative,13
+1024_png,1,Suspected manipulation,positive,11
+500_jpeg,1,No manipulation detected,positive,7
+1024_png,1,Suspected manipulation,inconclusive,6
+500_jpeg,1,No manipulation detected,inconclusive,6
+1024_png,0,No manipulation detected,inconclusive,4
+500_jpeg,0,No manipulation detected,inconclusive,3
+500_jpeg,1,Suspected manipulation,positive,2
+500_jpeg,0,No manipulation detected,positive,1
+500_jpeg,1,No manipulation detected,negative,1
+500_jpeg,1,Suspected manipulation,inconclusive,1

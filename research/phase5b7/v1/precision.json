@@ -1,0 +1,62 @@
+{
+  "alpha": 0.05,
+  "fit": {
+    "min_negative": 120,
+    "min_positive": 120,
+    "reason": "design floor for five base features, not a power guarantee"
+  },
+  "primary_fpr": {
+    "design_rate": 0.01,
+    "max_events": 3,
+    "n": 153,
+    "null": 0.05,
+    "power": 0.931492652662822
+  },
+  "secondary_fpr": [
+    {
+      "design_rate": 0.005,
+      "max_events": 4,
+      "n": 456,
+      "null": 0.02,
+      "power": 0.9190668746549479
+    },
+    {
+      "design_rate": 0.002,
+      "max_events": 3,
+      "n": 773,
+      "null": 0.01,
+      "power": 0.9286430594934447
+    }
+  ],
+  "sensitivity": {
+    "conservative_n": 171,
+    "design_rate": 0.8,
+    "halfwidth": 0.075,
+    "method": "normal approximation; Wilson interval for reporting",
+    "n": 110
+  },
+  "spatial_method": "paired mean IoU, two-sided 5% alpha, 80% power under planning SD",
+  "spatial_power": [
+    {
+      "delta": 0.03,
+      "n": 88,
+      "sd": 0.1
+    },
+    {
+      "delta": 0.03,
+      "n": 349,
+      "sd": 0.2
+    }
+  ],
+  "threshold": {
+    "min_negative": 120,
+    "min_positive": 120,
+    "reason": "disjoint operating search only; fixed-policy bounds do not apply here"
+  },
+  "unit": "independent connected family",
+  "zero_event_one_sided": {
+    "0.01": 299,
+    "0.02": 149,
+    "0.05": 59
+  }
+}
