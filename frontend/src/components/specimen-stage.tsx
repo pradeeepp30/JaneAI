@@ -141,7 +141,7 @@ export function Filmstrip({result,selected,onFrame}:{result:Result;selected?:num
    const whole=result.faces.findIndex(face=>face.frame===item.frame && face.full_image);
    const index=whole>=0?whole:result.faces.findIndex(face=>face.frame===item.frame);
    return <li key={item.frame}><button disabled={index<0} aria-pressed={item.frame===selected} onClick={()=>onFrame(index)} aria-label={`Frame at ${item.time.toFixed(2)} seconds, ${item.score==null?'no score':`${(item.score*100).toFixed(1)} percent`}`}>
-    {index>=0?<img src={result.faces[index].image} alt=""/>:<span className="missing-frame">No region</span>}
+    {index>=0?<img src={result.faces[index].image} loading="lazy" decoding="async" alt=""/>:<span className="missing-frame">No region</span>}
     <span className="frame-tick" data-tone={item.score==null?'missing':item.score<result.options.uncertain_low?'low':item.score>result.options.uncertain_high&&item.score>=result.options.threshold?'high':'review'} style={{width:`${(item.score??0)*100}%`}}/>
     <time>{item.time.toFixed(2)} s</time>
    </button></li>;
@@ -150,12 +150,10 @@ export function Filmstrip({result,selected,onFrame}:{result:Result;selected?:num
 }
 
 export function RunningSpecimen({job, preview, video}:{job:Job;preview?:string|null;video:boolean}) {
- const check = job.events.findLast(item=>/^(Running|Loading|Decoding|Checking|Tracing|Measuring|Collecting)/i.test(item.message));
  return <section aria-label="Specimen being analyzed">
   <div className="section-label"><h2>Specimen</h2><span>{job.status}</span></div>
   <div className="specimen-frame running-frame">
    {preview ? video?<video src={preview} muted playsInline preload="metadata"/>:<img src={preview} alt="Specimen being analyzed"/> : <p>Examining {job.filename}</p>}
-   <span key={check?.time ?? job.created} className="scan-line" aria-hidden="true"/>
   </div>
   <p className="run-message mono" role="status">{job.events.at(-1)?.message ?? 'Waiting to start'} · {Math.round(job.progress*100)}%</p>
  </section>;

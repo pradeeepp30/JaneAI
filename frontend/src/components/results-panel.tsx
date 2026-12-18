@@ -1,5 +1,5 @@
-
 'use client';
+import { InspectorSummary } from './evidence-desk';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { CaseSummary } from '@/components/case-summary';
 import { ForensicEvidence } from '@/components/forensic-evidence';
@@ -142,7 +142,7 @@ export function ResultsPanel(p:Props) {
    </details>
   </div>
   <section className="case-file">
-   <div className="section-label"><h2>Case file</h2><button className="quiet" onClick={()=>p.exportReport()}>Export JSON</button></div>
+   <InspectorSummary job={p.job}/><div className="section-label"><h2>Analysis findings</h2><button className="quiet" onClick={()=>p.exportReport()}>Export JSON</button></div>
    <nav className="tabs" aria-label="Case views">
     {['Overview','Explanation',...(isVideo?['Timeline']:[]),'Details'].map(tab=><button key={tab} aria-pressed={p.tab===tab} className={p.tab===tab?'active':''} onClick={()=>p.setTab(tab)}>{tab}</button>)}
    </nav>

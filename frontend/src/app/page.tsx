@@ -1,18 +1,22 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { Cpu, FileImage, Search, Trash2, X } from 'lucide-react';
+import { Upload, ScanLine, SlidersHorizontal, ImagePlus, Cpu, FileImage, Search, Trash2, X } from 'lucide-react';
 import { DetectorScorecard } from '@/components/detector-scorecard';
 import { BenchmarkView, CasesView, CheckpointManager, ComparisonView, InspectorView, ReportsView } from '@/components/investigation-tools';
 import { ResultsPanel } from '@/components/results-panel';
 import { RunningSpecimen } from '@/components/specimen-stage';
 import { api, ApiError, defaults, download, reportCsv, explanationModels, type Job, type Model, type Settings } from '@/lib/api';
 
+import { WorkstationShell, useAppearance, AppearanceSelector } from '@/components/workstation-shell';
+import { InspectorSummary, EvidenceDesk } from '@/components/evidence-desk';
+import { SessionRuns, RecentCases } from '@/components/session-runs';
+
 const navigation = [
   ['Overview','Overview'], ['Workspace','Image Analysis'],
   ['Comparison','Image Comparison'], ['Inspector','Forensic Inspector'],
-  ['Cases','Investigation Cases'], ['History','Batch Analysis'],
-  ['Models','Model Manager'], ['Benchmarks','Benchmarks'],
+  ['Cases','Investigation Cases'], ['Batch','Batch Analysis'], ['History','Analysis History'],
+  ['Models','Model Manager'], ['Benchmarks','Research'],
   ['Reports','Reports'], ['Settings','Settings'],
 ] as const;
 type LocalModel={name:string;feature:string;available:boolean;source:string;coefficient:number|null;selected:boolean;description:string};
@@ -34,19 +38,8 @@ export default function Workspace(){
   };
   const closeModal=()=>setModal(null);
   const [autoAnalyze,setAutoAnalyze]=useState(true);
-  const [theme,setTheme]=useState<'light'|'dark'>('light');
-  useEffect(()=>{
-    const saved=window.localStorage.getItem('jane-theme');
-    const value=saved==='dark'||saved==='light'?saved:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    document.documentElement.dataset.theme=value;
-    setTheme(value);
-  },[]);
-  const toggleTheme=()=>{
-    const value=theme==='dark'?'light':'dark';
-    document.documentElement.dataset.theme=value;
-    window.localStorage.setItem('jane-theme',value);
-    setTheme(value);
-  };
+  const {theme,mode:appearanceMode,change:changeTheme}=useAppearance();
+  const toggleTheme=()=>changeTheme(appearanceMode==='dark'?'light':'dark');
   const [combined,setCombined]=useState(false);
   const [retention,setRetention]=useState(30);
   const [runtime,setRuntime]=useState<{gpu_name?:string;gpu_vram_gb?:number;versions?:Record<string,string>}>({});
@@ -138,10 +131,10 @@ export default function Workspace(){
   useEffect(()=>{
     if(activeMedia&&!jobs.some(item=>item.id===activeMedia.id&&active(item)))setActiveMedia(null);
   },[activeMedia,jobs]);
-  const addFiles=(incoming:File[])=>{setError('');const valid=incoming.filter(f=>/\.(png|jpe?g|webp|bmp|mp4|mov|avi|mkv|webm)$/i.test(f.name)&&f.size<=100*1024*1024);if(valid.length!==incoming.length)setError('Some files were skipped. Use supported images or videos under 100 MB.');setFiles(prev=>[...prev,...valid].slice(0,8));if(valid.length){setSelected(null);setTab('Overview');}setView('Workspace');};
+  const addFiles=(incoming:File[])=>{setError('');const valid=incoming.filter(f=>/\.(png|jpe?g|webp|bmp|mp4|mov|avi|mkv|webm)$/i.test(f.name)&&f.size<=100*1024*1024);if(valid.length!==incoming.length)setError('Some files were skipped. Use supported images or videos under 100 MB.');setFiles(prev=>[...prev,...valid].slice(0,8));if(valid.length){setSelected(null);setTab('Overview');}setView(v=>v==='Batch'?'Batch':'Workspace');};
   const analyze=async(batch:File[]=files)=>{
     if(submitting.current||!batch.length)return;
-    submitting.current=true;setSending(true);setError('');setTab('Overview');setView('Workspace');
+    submitting.current=true;setSending(true);setError('');setTab('Overview');setView(v=>v==='Batch'?'Batch':'Workspace');
     try{
       if(!settings.models.length)throw new Error('Select at least one model in Pipeline settings.');
       for(const [index,file] of batch.entries()){
@@ -172,40 +165,41 @@ export default function Workspace(){
   };
   const navigate=(target:string)=>{if(target==='Settings')openModal('settings');else setView(target);};
   const section=navigation.find(([key])=>key===view)?.[1]??'Methods';
+  useEffect(()=>{document.title=(modal==='settings'?'Settings':section)+' | JANE AI';},[section,modal]);
   const commands=[...navigation.map(([key,label])=>({label,detail:'Workspace',action:()=>navigate(key)})),{label:'New analysis',detail:'Upload images or video',action:()=>fileInput.current?.click()},{label:'Inspect models',detail:'Models and label mappings',action:()=>setView('Models')},{label:'Analysis settings',detail:'Fusion, thresholds, sampling',action:()=>openModal('settings')},{label:'Export JSON report',detail:'Current investigation',action:()=>exportReport()},{label:'View history',detail:'Session results',action:()=>setView('History')}].filter(c=>c.label.toLowerCase().includes(query.toLowerCase()));
   return <MotionConfig reducedMotion="user"><div className="app-shell">
     <div className="main-shell" inert={hasModal}>
-    <header className="topbar"><div className="masthead">
-      <a className="brand" href="/" onClick={event=>{event.preventDefault();navigate('Workspace');}}>JANE AI</a>
-      <span className="masthead-tag">Image forensics</span>
-      <div className="masthead-actions"><button className="quiet" onClick={()=>navigate('Settings')}>Settings</button><button className="quiet" onClick={toggleTheme}>{theme==='dark'?'Light mode':'Dark mode'}</button></div>
-    </div></header>
-    <main>
-    {view!=='Workspace'&&<div className="page-heading"><h1>{section}</h1><button className="secondary" onClick={()=>navigate('Workspace')}>Back to case</button></div>}
+    <WorkstationShell view={view} title={section} online={online} device={device} theme={appearanceMode} onTheme={toggleTheme} go={navigate} commands={()=>openModal('commands')}/>
+    <main id="work-area"><div className="station-heading"><div><h1>{section}</h1>{view==='Workspace'&&<p>Inspect image origin, local edits and provenance.</p>}</div>
+    {view==='Workspace'&&<button className="secondary" onClick={()=>openModal('settings')}><SlidersHorizontal size={15}/>Pipeline settings</button>}</div>
     <input ref={fileInput} type="file" multiple accept=".png,.jpg,.jpeg,.webp,.bmp,.mp4,.mov,.avi,.mkv,.webm" className="hidden" onChange={event=>{addFiles(Array.from(event.target.files||[]));event.target.value='';}}/>
     {!online&&device!=='Connecting'&&<div className="notice" role="status"><div><strong>Backend unavailable</strong><p>Start the local API on port 8000, then reconnect.</p></div><button className="secondary" onClick={()=>void connect()}>Reconnect</button></div>}
     {error&&<div className="notice" role="alert"><span>{error}</span><button className="icon-button" aria-label="Dismiss error" onClick={()=>setError('')}><X size={17}/></button></div>}
     {view==='Workspace'&&<>
-      <div className="case-toolbar"><span>{job?.filename??'New case'}</span>
-{(job||files.length>0)&&<button className="quiet" onClick={()=>fileInput.current?.click()}>Add files</button>}</div>
+      <div className="analysis-toolbar"><div className="mode-control" aria-label="Scan mode">{(['quick','deep','forensic'] as const).map((mode,i)=><button key={mode} aria-pressed={(settings.scan_mode??'deep')===mode} disabled={mode==='quick'&&(!combined||!models.some(m=>m.architecture==='bfree'&&m.available))} onClick={()=>chooseMode(mode)}>{['Quick Scan','Deep Scan','Forensic Investigation'][i]}</button>)}</div>
+      <button className="quiet" onClick={()=>openModal('settings')}><Cpu size={15}/>{settings.models.length} detectors</button>
+      <button className="primary" onClick={()=>fileInput.current?.click()}><Upload size={15}/>{job||files.length?'Select new evidence':'Upload evidence'}</button></div>
       <div className={`workspace-content ${result?'':'pending-layout'} ${drag?'dragging':''}`}
        onDragOver={event=>{if(event.dataTransfer.types.includes('Files')){event.preventDefault();setDrag(true);}}}
        onDragLeave={event=>{if(!(event.relatedTarget instanceof Node)||!event.currentTarget.contains(event.relatedTarget))setDrag(false);}}
        onDrop={event=>{event.preventDefault();setDrag(false);addFiles(Array.from(event.dataTransfer.files));}}>
       {currentRun&&<RunningSpecimen job={currentRun} preview={preview} video={!!previewFile&&/\.(mp4|mov|avi|mkv|webm)$/i.test(previewFile.name)}/>}
       {!currentRun&&(!result||files.length>0)&&<section className="upload-panel">
-       <div className="section-label"><h2>Specimen</h2><span>Up to 100 MB / file</span></div>
+       <div className="section-label"><h2><ScanLine size={16}/> Image viewer</h2><span>Original</span></div>
        <button className="dropzone" onClick={()=>fileInput.current?.click()}>
-        <strong>Drop an image or short video to examine.</strong>
-        <span>Choose files</span><small>JPG, PNG, WEBP, BMP / MP4, MOV, AVI, MKV, WEBM</small>
+        <i className="upload-target"><ImagePlus size={35}/></i><strong>{files[0]?.name??'Drop evidence here'}</strong>
+        <small>Images and short videos · Up to 100 MiB per file</small><span><Upload size={14}/> Browse files</span>
        </button>
        {files.length>0&&<div className="file-queue">{files.map((file,index)=><div className="queued-file" key={file.name+index}>{index===0&&preview&&file.type.startsWith('image/')?<img src={preview} alt="Upload preview"/>:<FileImage size={16}/>}<div><strong>{file.name}</strong><span>{(file.size/1024/1024).toFixed(2)} MB</span></div><button className="icon-button" aria-label={`Remove ${file.name}`} onClick={()=>setFiles(previous=>previous.filter((_,position)=>position!==index))}><X size={16}/></button></div>)}</div>}
-       <div className="upload-footer"><label className="checkbox-label"><input type="checkbox" checked={autoAnalyze} onChange={event=>setAutoAnalyze(event.target.checked)}/>Analyze automatically on upload</label><button className="primary" disabled={!files.length||!online||sending||!settings.models.length} onClick={()=>void analyze()}>{sending?'Uploading?':'Analyze'}</button></div>
+       <div className="upload-footer"><label className="checkbox-label"><input type="checkbox" checked={autoAnalyze} onChange={event=>setAutoAnalyze(event.target.checked)}/>Analyze automatically on upload</label><button className="primary" disabled={!files.length||!online||sending||!settings.models.length} onClick={()=>void analyze()}>{sending?'Uploading…':'Analyze'}</button></div>
       </section>}
-      <ResultsPanel originalUrl={originalUrl} currentEditProfile={localProfile} job={job} device={device} tab={tab} setTab={setTab} face={face} setFace={setFace} model={explainModel} setModel={setExplainModel} method={method} setMethod={setMethod} opacity={opacity} setOpacity={setOpacity} overlay={overlay} resetOverlay={()=>setOverlay(null)} explaining={explaining} explain={()=>void explain()} exportReport={exportReport} cancel={()=>{if(job)void api<Job>(`/jobs/${job.id}/cancel`,{method:'POST'}).then(updated=>setJobs(prev=>prev.map(item=>item.id===updated.id?updated:item))).catch(e=>setError(e.message));}}/>
+      {!result&&!currentRun&&!job?.error&&job?.status!=='cancelled'&&<InspectorSummary job={job}/>}
+      {(result||currentRun||job?.error||job?.status==='cancelled')&&<ResultsPanel originalUrl={originalUrl} currentEditProfile={localProfile} job={job} device={device} tab={tab} setTab={setTab} face={face} setFace={setFace} model={explainModel} setModel={setExplainModel} method={method} setMethod={setMethod} opacity={opacity} setOpacity={setOpacity} overlay={overlay} resetOverlay={()=>setOverlay(null)} explaining={explaining} explain={()=>void explain()} exportReport={exportReport} cancel={()=>{if(job)void api<Job>(`/jobs/${job.id}/cancel`,{method:'POST'}).then(updated=>setJobs(prev=>prev.map(item=>item.id===updated.id?updated:item))).catch(e=>setError(e.message));}}/>}
       </div>
+      <EvidenceDesk job={job}/>
+      <div className="tool-links"><button className="quiet" onClick={()=>navigate('Comparison')}>Compare reference image</button><button className="quiet" onClick={()=>navigate('Inspector')}>Open region inspector</button></div>
       {job&&<details className="processing-log"><summary>Processing log</summary>
-       <dl className="run-summary"><div><dt>Fusion</dt><dd>{runSettings.fusion==='combined_vote'?'Image + face checks':runSettings.fusion==='calibrated_vote'?'Fitted face ensemble':runSettings.fusion.replaceAll('_',' ')}</dd></div><div><dt>Selected detectors</dt><dd>{runSettings.models.length}</dd></div><div><dt>Threshold</dt><dd>{runSettings.threshold.toFixed(2)}</dd></div><div><dt>Review band</dt><dd>{runSettings.uncertain_low.toFixed(2)} ? {runSettings.uncertain_high.toFixed(2)}</dd></div></dl>
+       <dl className="run-summary"><div><dt>Fusion</dt><dd>{runSettings.fusion==='combined_vote'?'Image + face checks':runSettings.fusion==='calibrated_vote'?'Fitted face ensemble':runSettings.fusion.replaceAll('_',' ')}</dd></div><div><dt>Selected detectors</dt><dd>{runSettings.models.length}</dd></div><div><dt>Threshold</dt><dd>{runSettings.threshold.toFixed(2)}</dd></div><div><dt>Review band</dt><dd>{runSettings.uncertain_low.toFixed(2)} – {runSettings.uncertain_high.toFixed(2)}</dd></div></dl>
        <div className="event-feed">{job.events.map((event,index)=><div className={`event ${event.level}`} key={index}><time>{new Date(event.time*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</time><p>{event.message}</p></div>)}</div>
       </details>}
     </>}
@@ -218,31 +212,20 @@ export default function Workspace(){
     {view==='Inspector'&&<InspectorView evidence={result}/>}
     {view==='Cases'&&<CasesView jobs={jobs} settings={settings} models={models}/>}
     {view==='Reports'&&<ReportsView jobs={jobs} select={id=>{setSelected(id);setTab('Overview');navigate('Workspace');}}/>}
-    {view==='Benchmarks'&&<BenchmarkView models={models}/>}
+    {view==='Benchmarks'&&<><div className='research-status'><strong>Development evidence</strong><p>Independent calibration and validation are pending. Stage 5C.1B recorded zero admitted independent families.</p><small>Source · Phase 5C.1B enrollment dashboard</small></div><BenchmarkView models={models}/></>}
     {view==='Models'&&<CheckpointManager models={models}/>}
     {(view==='Models'||view==='Benchmarks')&&<DetectorScorecard/>}
-    {view==='Models'&&<div className="model-grid">{models.map(model=><section className="panel model-card" key={model.name}><div className="model-card-heading"><Cpu size={20}/><label className="checkbox-label"><input type="checkbox" disabled={!model.available} checked={settings.models.includes(model.name)} onChange={()=>setSettings(previous=>({...previous,models:previous.models.includes(model.name)?previous.models.filter(name=>name!==model.name):[...previous.models,model.name]}))}/>{settings.models.includes(model.name)?'Selected':'Off'}</label></div><h2>{model.name}</h2><p>{model.description||(model.available?'Local image classifier. Performance depends on the input domain.':'Local checkpoint not installed.')}</p><code>{model.source}</code>{model.paper_url&&<a className="model-paper" href={model.paper_url} target="_blank" rel="noreferrer">Paper and implementation</a>}<div className="model-status">{model.loaded?'Loaded':model.cached?'Weights cached':model.available?'Loads on first use':'Not available'}{model.parameters!=null?' ? '+model.parameters.toLocaleString()+' parameters':''}</div></section>)}</div>}
+    {view==='Models'&&<div className="model-grid">{models.map(model=><section className="panel model-card" key={model.name}><div className="model-card-heading"><Cpu size={20}/><label className="checkbox-label"><input type="checkbox" disabled={!model.available} checked={settings.models.includes(model.name)} onChange={()=>setSettings(previous=>({...previous,models:previous.models.includes(model.name)?previous.models.filter(name=>name!==model.name):[...previous.models,model.name]}))}/>{settings.models.includes(model.name)?'Selected':'Off'}</label></div><h2>{model.name}</h2><p>{model.description||(model.available?'Local image classifier. Performance depends on the input domain.':'Local checkpoint not installed.')}</p><code>{model.source}</code>{model.paper_url&&<a className="model-paper" href={model.paper_url} target="_blank" rel="noreferrer">Paper and implementation</a>}<div className="model-status">{model.loaded?'Loaded':model.cached?'Weights cached':model.available?'Loads on first use':'Not available'}{model.parameters!=null?' · '+model.parameters.toLocaleString()+' parameters':''}</div></section>)}</div>}
     {view==='Models'&&<section className="panel local-edit-evidence"><div className="panel-heading"><h2>Local editing models</h2><span>Still images</span></div><div className="panel-body"><p className="footnote">Separate from the synthesis/face ensemble. Fitted coefficients determine which models contribute; zero coefficients are excluded. Installed files are checksum-checked when loaded.</p>{localModelError&&<p className="notice-text">{localModelError}</p>}<div className="table-scroll"><table><thead><tr><th>Detector</th><th>Use</th><th>Coefficient</th><th>Weights</th></tr></thead><tbody>{localModels.map(m=><tr key={m.feature}><td><a href={m.source} target="_blank" rel="noreferrer">{m.name}</a><p className="footnote">{m.description}</p></td><td>{m.selected?'Automatic check':'Excluded from fitted score'}</td><td>{m.coefficient==null?'Independent':m.coefficient.toFixed(3)}</td><td>{m.available?'Installed':'Missing'}</td></tr>)}</tbody></table></div></div></section>}
-    {view==='History'&&<div className='button-row'><button className='primary' onClick={()=>{navigate('Workspace');fileInput.current?.click();}}>Add batch files</button></div>}
-    {view==='History'&&<section className="panel"><div className="panel-heading"><h2>Session results</h2><span className="muted">{jobs.length} files</span></div>{jobs.length?<div className="table-scroll"><table><thead><tr><th>File</th><th>Status</th><th>Score</th><th>Clear</th></tr></thead><tbody>{jobs.map(item=><tr key={item.id}><td><button className="table-link" onClick={()=>{setSelected(item.id);setView('Workspace');}}>{item.filename}</button></td><td>{item.result?.verdict||item.status}</td><td>{item.result?pct(item.result.p_fake):'--'}</td><td><button className="icon-button" aria-label={`Clear ${item.filename}`} onClick={()=>void clear(item.id)}><Trash2 size={16}/></button></td></tr>)}</tbody></table></div>:<div className="empty-result compact"><h3>No history</h3><p>Completed and failed runs will appear here.</p></div>}</section>}
+    {(view==='History'||view==='Batch'||view==='Overview')&&<>
+     {view==='Overview'&&<RecentCases open={()=>navigate('Cases')}/>}
+     {view==='Batch'&&<section className="tool-surface"><h2>Batch queue</h2><p>Queue up to eight images or short videos at a time. Each file produces its own analysis run.</p><div className="button-row"><button className="secondary" onClick={()=>fileInput.current?.click()}>Add batch files</button><button className="primary" disabled={!online||!files.length||sending||!settings.models.length} onClick={()=>void analyze()}>Run queued files ({files.length})</button></div>{files.map((f,i)=><p key={i}>{f.name} · Queued <button onClick={()=>setFiles(old=>old.filter((_,n)=>n!==i))}>Remove</button></p>)}</section>}
+     <SessionRuns jobs={jobs} open={id=>{setSelected(id);setView('Workspace');}} clear={clear}/></>}
     {view==='About'&&<div className="method-grid">{[{title:'Detection',text:'Whole-image detectors check synthesis while MTCNN locates faces for separate manipulation checks. Images without faces retain the whole-image check. Videos use individual sampled frames.'},{title:'Local editing',text:'Still images receive independent local editing checks with actual manipulation maps. Each detector is shown with its fitted coefficient. Only TruFor supplies a reliability map. Strong evidence requires review without changing the ensemble score. It can miss clothes/background changes and skin retouching, and cannot identify whether AI was used.'},{title:'Ensemble',text:'A fitted stack combines whole-image and face evidence using separate public fitting and test sources. The study is experimental; performance varies by generator, compression and content.'},{title:'Review policy',text:'Near-boundary scores, missing required models, unsupported input quality, and strong local editing signals require review. Videos have no video-level validation. A confident model score does not establish authenticity.'},{title:'Explanations and privacy',text:'Grad-CAM, attention rollout, and SHAP describe model behavior. They are not forensic proof. Uploaded media stays local, temporary video files are deleted, and in-memory results expire after 30 minutes.'}].map(item=><section className="panel method-card" key={item.title}><h2>{item.title}</h2><p>{item.text}</p></section>)}</div>}
     </main>
-    <footer className="site-footer">
-     <p>Indicators are probabilistic. An absence of indicators does not establish authenticity.</p>
-     <div className="footer-links"><nav aria-label="Workspace">
-      <button aria-label="Analysis" onClick={()=>setView('Workspace')}>Case file</button>
-      <button onClick={()=>setView('History')}>History</button>
-      <button onClick={()=>setView('Models')}>Models</button>
-      <button onClick={()=>setView('About')}>Method</button>
-      <button onClick={()=>openModal('commands')}>Commands <kbd>Ctrl K</kbd></button>
-     </nav><span className="connection">{online?`Connected / ${device.toUpperCase()}`:'Backend offline'}</span></div>
-     <details className="footer-tools"><summary>Investigation tools</summary>
-      <nav aria-label="Investigation tools">{navigation.filter(([id])=>!['Workspace','History','Models','Settings'].includes(id)).map(([id,label])=><button className="quiet" key={id} aria-current={view===id?'page':undefined} onClick={()=>navigate(id)}>{label}</button>)}</nav>
-     </details>
-     <p className="retention">Local processing. Results expire after {retention} minutes unless attached to a case.</p>
-    </footer></div>
+    <footer className="station-footer"><span>Local processing · Session retention · {retention} min</span><nav aria-label="Workspace"><button className="quiet" onClick={()=>setView('History')}>History</button><button className="quiet" onClick={()=>setView('Models')}>Models</button><button className="quiet" onClick={()=>setView('Reports')}>Reports</button><button className="quiet" onClick={()=>setView('About')}>Method</button></nav></footer></div>
 
-    <AnimatePresence>{modal==='settings'&&<div className="modal-backdrop" onClick={()=>closeModal()}><motion.aside ref={settingsDialog} className="settings-drawer" initial={{x:30,opacity:0}} animate={{x:0,opacity:1}} exit={{x:30,opacity:0}} transition={{duration:.15}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Analysis settings"><div className="drawer-heading"><h2>Analysis settings</h2><button className="icon-button" aria-label="Close settings" onClick={()=>closeModal()}><X size={19}/></button></div><p className="muted">Changes apply to the next run. Compute device and offline model access are configured on the local server.</p><p className="footnote">Selected detectors: {settings.models.join(', ')||'None'}.</p><p className="footnote">Still images also receive an independent local editing check. Strong manipulation evidence requires review; the synthesis/face score stays separate.</p><label>Scan mode<select value={settings.scan_mode??'deep'} onChange={event=>chooseMode(event.target.value as NonNullable<Settings['scan_mode']>)}>
+    <AnimatePresence>{modal==='settings'&&<div className="modal-backdrop" onClick={()=>closeModal()}><motion.aside ref={settingsDialog} className="settings-drawer" initial={{x:30,opacity:0}} animate={{x:0,opacity:1}} exit={{x:30,opacity:0}} transition={{duration:.15}} onClick={event=>event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Analysis settings"><div className="drawer-heading"><h2>Settings</h2><button className="icon-button" aria-label="Close settings" onClick={()=>closeModal()}><X size={19}/></button></div><AppearanceSelector theme={theme} change={changeTheme}/><button className="secondary" onClick={()=>{closeModal();navigate('Models');}}>Models and availability</button><p className="muted">Changes apply to the next run. Compute device and offline model access are configured on the local server.</p><p className="footnote">Selected detectors: {settings.models.join(', ')||'None'}.</p><p className="footnote">Still images also receive an independent local editing check. Strong manipulation evidence requires review; the synthesis/face score stays separate.</p><label>Scan mode<select value={settings.scan_mode??'deep'} onChange={event=>chooseMode(event.target.value as NonNullable<Settings['scan_mode']>)}>
        <option value="quick" disabled={!combined||!models.some(model=>model.architecture==='bfree'&&model.available)}>Quick Scan</option><option value="deep">Deep Scan</option><option value="forensic">Forensic Investigation</option>
       </select></label><h3>Detectors</h3>{models.map(model=><label className="model-check" key={model.name}><input type="checkbox" disabled={!model.available} checked={settings.models.includes(model.name)} onChange={()=>setSettings(previous=>({...previous,models:previous.models.includes(model.name)?previous.models.filter(name=>name!==model.name):[...previous.models,model.name]}))}/><span>{model.name}<small>{model.available?model.architecture.replaceAll('_',' '):'Checkpoint not installed'}</small></span></label>)}<label>Fusion<select value={settings.fusion} onChange={event=>setSettings(previous=>({...previous,fusion:event.target.value}))}>{combined&&<option value="combined_vote">Whole image + faces (experimental)</option>}{calibrated&&<option value="calibrated_vote">Fitted ensemble (exploratory)</option>}<option value="weighted_vote">Configured weighted mean</option><option value="soft_vote">Equal-weight mean</option>{stacking&&<option value="stacking">Stacking</option>}</select></label>{[{key:'threshold',label:'Decision threshold',min:0,max:1,step:.01},{key:'uncertain_low',label:'Review band minimum',min:0,max:settings.uncertain_high,step:.01},{key:'uncertain_high',label:'Review band maximum',min:settings.uncertain_low,max:1,step:.01},{key:'frames',label:'Sampled video frames',min:4,max:48,step:2}].map(control=><label className="range-label" key={control.key}>{control.label}<span>{settings[control.key as 'frames']}</span><input type="range" min={control.min} max={control.max} step={control.step} value={settings[control.key as 'frames']} onChange={event=>setSettings(previous=>({...previous,[control.key]:+event.target.value}))}/></label>)}<label>Video aggregation<select value={settings.aggregation} onChange={event=>setSettings(previous=>({...previous,aggregation:event.target.value}))}><option value="mean">Frame mean</option><option value="topk_mean">Top 25% frame mean</option></select></label>{settings.fusion!=='combined_vote'&&<label className="model-check"><input type="checkbox" checked={settings.full_image} onChange={event=>setSettings(previous=>({...previous,full_image:event.target.checked}))}/><span>Full-image fallback<small>Return scores when no face is found; the decision will require review.</small></span></label>}{settings.fusion==='combined_vote'&&<p className="footnote">The whole image is checked for synthesis, even when no face is detected. Detected faces receive separate manipulation checks.</p>}<h3>Additional image evidence</h3>
        {settings.scan_mode!=='quick'&&<label>Raw region display threshold<input type="number" min={0.01} max={0.99} step={0.01} value={settings.localization_threshold??0.5} onChange={e=>{const n=+e.target.value;if(n>0&&n<1)setSettings(s=>({...s,localization_threshold:n}));}}/></label>}

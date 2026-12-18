@@ -1,0 +1,13 @@
+'use client';
+import { useState,useEffect } from 'react';
+import { api,type Job } from '@/lib/api';
+export function RecentCases({open}:{open:()=>void}){
+ const [rows,setRows]=useState<{case_id:string;title:string;status?:string}[]>(),[error,setError]=useState('');
+ useEffect(()=>{const ctrl=new AbortController();api<NonNullable<typeof rows>>('/cases?sort=modified',{signal:ctrl.signal}).then(setRows).catch(e=>{if(!ctrl.signal.aborted)setError(e.message);});return()=>ctrl.abort();},[]);
+ return <section className="tool-surface"><h2>Recent investigations</h2>{error?<p role="alert">{error}</p>:rows?.length?rows.slice(0,5).map(r=><p key={r.case_id}>{r.title} · {r.status??'Saved'}</p>):<p>{rows?'No saved investigations.':'Loading cases…'}</p>}<button className="secondary" onClick={open}>Manage investigations</button></section>;
+}
+export function SessionRuns({jobs,open,clear}:{jobs:Job[];open:(id:string)=>void;clear:(id:string)=>void}){
+ const [q,setQ]=useState(''),[mode,setMode]=useState(''),[date,setDate]=useState(''),[outcome,setOutcome]=useState('');
+ const rows=jobs.filter(j=>(j.filename+' '+j.id).toLowerCase().includes(q.toLowerCase())&&(!mode||(j.result?.options??j.options)?.scan_mode===mode)&&(!outcome||(j.result?.verdict??j.status)===outcome)&&(!date||new Date(j.created*1000).toLocaleDateString('en-CA')===date));
+ return <section className="tool-surface"><h2>Session runs</h2><div className="session-filters"><input aria-label="Search runs" placeholder="Search filename or run ID" value={q} onChange={e=>setQ(e.target.value)}/><select aria-label="Filter scan mode" value={mode} onChange={e=>setMode(e.target.value)}><option value="">All modes</option>{['quick','deep','forensic'].map(m=><option key={m}>{m}</option>)}</select><select aria-label="Filter finding" value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">All findings</option>{[...new Set(jobs.map(j=>j.result?.verdict??j.status))].map(v=><option key={v}>{v}</option>)}</select><input aria-label="Run date" type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>{rows.length?<div className="table-scroll"><table><thead><tr>{['File','Mode','Status','Finding','Created',''].map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.map(j=><tr key={j.id}><td><button className="table-link" onClick={()=>open(j.id)}>{j.filename}</button></td><td>{(j.result?.options??j.options)?.scan_mode??'Unreported'}</td><td>{j.status}</td><td>{j.result?.verdict??'—'}</td><td>{new Date(j.created*1000).toLocaleString()}</td><td><button disabled={['queued','running'].includes(j.status)} onClick={()=>clear(j.id)}>Clear</button></td></tr>)}</tbody></table></div>:<p>{jobs.length?'No runs match these filters.':'No analyses in this session.'}</p>}</section>;
+}

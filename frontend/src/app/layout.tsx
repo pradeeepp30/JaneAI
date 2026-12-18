@@ -1,10 +1,20 @@
 import type { Metadata } from 'next';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import './theme.css';
 import './globals.css';
-export const metadata: Metadata = { title: 'JANE AI', description: 'Local image authenticity and digital forensics investigation.' };
+import './workstation.css';
+import './industrial.css';
+const title = 'JANE AI | Digital Forensics Workstation';
+const description = 'Inspect image origin, local editing evidence and provenance in a local forensic workstation.';
+export const metadata: Metadata = {
+  title, description,
+  metadataBase: new URL('http://localhost:3000'),
+  robots: { index:false, follow:false, noarchive:true },
+  openGraph: { title, description, type:'website' },
+  twitter: { card:'summary_large_image', title, description },
+};
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
   return <html lang="en" suppressHydrationWarning><body>{children}</body></html>;
 }

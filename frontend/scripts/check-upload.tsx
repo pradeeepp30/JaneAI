@@ -48,6 +48,19 @@ async function main() {
     const image=new File([await readFile(imagePath)],basename(imagePath),{type:'image/png'});
     Object.defineProperty(input,'files',{configurable:true,value:[image]});
     await act(async()=>{input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+    const settingsButton=dom.window.document.querySelector<HTMLButtonElement>('button[aria-label="Settings"]')!;
+    await act(async()=>settingsButton.click());
+    const choices=Array.from(dom.window.document.querySelectorAll<HTMLInputElement>('input[name="workstation-appearance"]'));
+    assert.equal(choices.length,3);
+    for(const choice of choices){
+      await act(async()=>choice.click());
+      assert.equal(dom.window.localStorage.getItem('jane-theme'),choice.value);
+      const {theme}=dom.window.document.documentElement.dataset;
+      assert.equal(theme,choice.value==='system'?'dark':choice.value);
+      assert.equal(dom.window.document.querySelector('input[type="file"]'),input);
+      assert.equal(input.files?.[0],image);
+    }
+    await act(async()=>dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
     await waitFor(()=>!!dom.window.document.querySelector('[data-testid="analysis-result"]'),'real result displayed after upload');
     assert.equal(created.length,1,'A file selection must submit exactly one job, including in StrictMode');
     const response=await originalFetch(`${base}/api/jobs/${created[0]}`);
