@@ -1,0 +1,61 @@
+policy,intent,edit,n,families,rate
+boost,appearance or action,False,16,4,0.0
+boost,appearance or action,True,16,4,0.9375
+boost,background or scene,False,8,2,0.25
+boost,background or scene,True,8,2,1.0
+boost,insertion or scene interaction,False,16,4,0.0
+boost,insertion or scene interaction,True,16,4,0.75
+boost,removal,False,4,1,0.0
+boost,removal,True,4,1,1.0
+boost,replacement,False,24,6,0.041666666666666664
+boost,replacement,True,24,6,0.9166666666666666
+extended,appearance or action,False,16,4,0.0
+extended,appearance or action,True,16,4,0.8125
+extended,background or scene,False,8,2,0.125
+extended,background or scene,True,8,2,1.0
+extended,insertion or scene interaction,False,16,4,0.0625
+extended,insertion or scene interaction,True,16,4,0.75
+extended,removal,False,4,1,0.0
+extended,removal,True,4,1,1.0
+extended,replacement,False,24,6,0.041666666666666664
+extended,replacement,True,24,6,0.875
+l1,appearance or action,False,16,4,0.0
+l1,appearance or action,True,16,4,1.0
+l1,background or scene,False,8,2,0.125
+l1,background or scene,True,8,2,1.0
+l1,insertion or scene interaction,False,16,4,0.0625
+l1,insertion or scene interaction,True,16,4,0.8125
+l1,removal,False,4,1,0.0
+l1,removal,True,4,1,1.0
+l1,replacement,False,24,6,0.041666666666666664
+l1,replacement,True,24,6,0.9166666666666666
+l2,appearance or action,False,16,4,0.0
+l2,appearance or action,True,16,4,0.6875
+l2,background or scene,False,8,2,0.125
+l2,background or scene,True,8,2,0.875
+l2,insertion or scene interaction,False,16,4,0.0625
+l2,insertion or scene interaction,True,16,4,0.6875
+l2,removal,False,4,1,0.0
+l2,removal,True,4,1,0.75
+l2,replacement,False,24,6,0.0
+l2,replacement,True,24,6,0.8333333333333334
+reference,appearance or action,False,16,4,0.0
+reference,appearance or action,True,16,4,0.75
+reference,background or scene,False,8,2,0.0
+reference,background or scene,True,8,2,0.875
+reference,insertion or scene interaction,False,16,4,0.0
+reference,insertion or scene interaction,True,16,4,0.75
+reference,removal,False,4,1,0.0
+reference,removal,True,4,1,1.0
+reference,replacement,False,24,6,0.041666666666666664
+reference,replacement,True,24,6,0.9583333333333334
+stack,appearance or action,False,16,4,0.0
+stack,appearance or action,True,16,4,0.6875
+stack,background or scene,False,8,2,0.125
+stack,background or scene,True,8,2,0.875
+stack,insertion or scene interaction,False,16,4,0.0
+stack,insertion or scene interaction,True,16,4,0.75
+stack,removal,False,4,1,0.0
+stack,removal,True,4,1,0.75
+stack,replacement,False,24,6,0.041666666666666664
+stack,replacement,True,24,6,0.875

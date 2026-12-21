@@ -1,0 +1,21 @@
+{
+  "family": "b089f56460edf6d3e3a14f0717c104c350ad4561962143b00539186b01d71f64",
+  "role": "development_diagnostic_only",
+  "label_source": "submitter",
+  "reported_regions": [
+    "background",
+    "clothing",
+    "skin retouching"
+  ],
+  "reviewed_mask": null,
+  "reference_status": "unreliable; see reference-comparison.json",
+  "training_families": 17,
+  "training_observations": 136,
+  "policy": "two_plus_jpeg refit on consumed development cohort",
+  "cutoff": 0.8244859684029645,
+  "scores": {
+    "original": 0.5141321542358729,
+    "50": 0.03371268255386321,
+    "95": 0.03811063005146853
+  }
+}

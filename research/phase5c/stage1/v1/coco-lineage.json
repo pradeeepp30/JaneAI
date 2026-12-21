@@ -1,0 +1,47 @@
+[
+  {
+    "coco_metadata": {
+      "coco_url": "http://images.cocodataset.org/val2017/000000135561.jpg",
+      "date_captured": "2013-11-24 12:25:02",
+      "file_name": "000000135561.jpg",
+      "flickr_url": "http://farm1.staticflickr.com/41/123820091_702d1d2750_z.jpg",
+      "height": 480,
+      "id": 135561,
+      "license": 2,
+      "width": 640
+    },
+    "error": "404 Client Error: Not Found for url: https://farm1.staticflickr.com/41/123820091_702d1d2750_b.jpg",
+    "license": {
+      "id": 2,
+      "name": "Attribution-NonCommercial License",
+      "url": "http://creativecommons.org/licenses/by-nc/2.0/"
+    },
+    "photo_url": "https://farm1.staticflickr.com/41/123820091_702d1d2750_b.jpg",
+    "rendition_path": "data/phase5c1/coco/135561-coco.jpg",
+    "rendition_sha256": "9342497f96050e68bfc92be5784941ed405606c0ed2625de1fe251f5a9b80ac0",
+    "source_id": 135561
+  },
+  {
+    "coco_metadata": {
+      "coco_url": "http://images.cocodataset.org/val2017/000000173008.jpg",
+      "date_captured": "2013-11-14 18:06:19",
+      "file_name": "000000173008.jpg",
+      "flickr_url": "http://farm2.staticflickr.com/1162/1157171906_e210cf9a4e_z.jpg",
+      "height": 480,
+      "id": 173008,
+      "license": 5,
+      "width": 640
+    },
+    "license": {
+      "id": 5,
+      "name": "Attribution-ShareAlike License",
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "path": "data/phase5c1/coco/173008-large.jpg",
+    "photo_url": "https://farm2.staticflickr.com/1162/1157171906_e210cf9a4e_b.jpg",
+    "rendition_path": "data/phase5c1/coco/173008-coco.jpg",
+    "rendition_sha256": "57e4391ce5b3b06e3b778342e9c4272a9a4a93e9fbb8ab8270f4d0c4dfd3e5c5",
+    "sha256": "94b0ec6d6039a44a5112f6e19b02d845f6be865d9906a7763897546a4d820ec8",
+    "source_id": 173008
+  }
+]

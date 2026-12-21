@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e",
+    "capture_timestamp_present": true,
+    "device_serial_tag_present": true,
+    "kind": "publisher EXIF",
+    "make": "Canon",
+    "model": "Canon EOS 7D",
+    "unresolved": "metadata corroboration only; confirm device, operator, scene, processing and publication"
+  },
+  {
+    "asset": "540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd",
+    "capture_timestamp_present": true,
+    "device_serial_tag_present": true,
+    "kind": "publisher EXIF",
+    "make": "OLYMPUS IMAGING CORP.  ",
+    "model": "E-P3            ",
+    "unresolved": "metadata corroboration only; confirm device, operator, scene, processing and publication"
+  },
+  {
+    "asset": "c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e",
+    "capture_timestamp_present": true,
+    "device_serial_tag_present": true,
+    "kind": "publisher EXIF",
+    "make": "NIKON CORPORATION",
+    "model": "NIKON D40X",
+    "unresolved": "metadata corroboration only; confirm device, operator, scene, processing and publication"
+  },
+  {
+    "asset": "835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93",
+    "capture_timestamp_present": true,
+    "device_serial_tag_present": false,
+    "kind": "publisher EXIF",
+    "make": "LEICA",
+    "model": "D-LUX (Typ 109)",
+    "unresolved": "metadata corroboration only; confirm device, operator, scene, processing and publication"
+  },
+  {
+    "alignment": false,
+    "kind": "publisher binary mask",
+    "resolution": "requires publisher coordinate transform or independent native retracing",
+    "source": "cg1050:16"
+  },
+  {
+    "alignment": false,
+    "kind": "publisher binary mask",
+    "resolution": "requires publisher coordinate transform or independent native retracing",
+    "source": "cg1050:17"
+  },
+  {
+    "alignment": false,
+    "kind": "publisher binary mask",
+    "resolution": "requires publisher coordinate transform or independent native retracing",
+    "source": "cg1050:18"
+  },
+  {
+    "alignment": false,
+    "kind": "publisher binary mask",
+    "resolution": "requires publisher coordinate transform or independent native retracing",
+    "source": "cg1050:19"
+  }
+]

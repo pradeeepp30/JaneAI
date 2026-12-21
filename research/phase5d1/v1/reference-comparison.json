@@ -1,0 +1,21 @@
+{
+  "reference": {
+    "size": [
+      1000,
+      755
+    ],
+    "sha256": "02d536be829499f0ca82fe04cbf2c5fd4384a97a5f8bfc242bc8cd2d6bfc58e4"
+  },
+  "edited": {
+    "size": [
+      400,
+      400
+    ],
+    "sha256": "b089f56460edf6d3e3a14f0717c104c350ad4561962143b00539186b01d71f64"
+  },
+  "alignment": {
+    "status": "unreliable",
+    "matches": 2,
+    "reason": "Too few consistent feature matches."
+  }
+}

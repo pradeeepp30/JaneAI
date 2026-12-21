@@ -1,0 +1,571 @@
+{
+  "independent_reviews_received": [],
+  "review_queue": [
+    {
+      "asset": "raw.pixls.us/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "e794f896fb46580848ea4603ff6324160e9302baf84e0104c0a7ea411a4e5921",
+      "state": "quarantine"
+    },
+    {
+      "asset": "raw.pixls.us/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "c8a432f39a9bc86b73767aeb4d390f3c01e31bbe2f3fbd8d627ab71bbbf3b60d",
+      "state": "quarantine"
+    },
+    {
+      "asset": "raw.pixls.us/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "68dabe42c6b4dcc2565e1fe60b939e79939c6df933f5589beef1373794636e10",
+      "state": "quarantine"
+    },
+    {
+      "asset": "raw.pixls.us/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "cb2eb1283e6e0eddebc969f750f6e486987d652c117dd8de7767fe0c2acd8059",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Im_16.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "c8fb4fd776be264f5988be5f121ca21a620367335a94d6eb72fc2ad615e3f883",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/T_16/Im16_cm1.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "c8fb4fd776be264f5988be5f121ca21a620367335a94d6eb72fc2ad615e3f883",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Mask16/Mask16_cm1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "c8fb4fd776be264f5988be5f121ca21a620367335a94d6eb72fc2ad615e3f883",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Im_17.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "2b8700eb86e6a2e04be7192d86a5414abdbe9a0273fe280ebe1c36f2e047fd1c",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/T_17/Im17_cm1.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "2b8700eb86e6a2e04be7192d86a5414abdbe9a0273fe280ebe1c36f2e047fd1c",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Mask17/Mask17_cm1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "2b8700eb86e6a2e04be7192d86a5414abdbe9a0273fe280ebe1c36f2e047fd1c",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Im_18.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "c0af708942662d384f42729cb123a54a8c7d6ed784f5c234fc6ea5fef538fa88",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/T_18/Im18_cm1.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "c0af708942662d384f42729cb123a54a8c7d6ed784f5c234fc6ea5fef538fa88",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Mask18/Mask18_cm1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "c0af708942662d384f42729cb123a54a8c7d6ed784f5c234fc6ea5fef538fa88",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Im_19.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "ef25f9af7e5211e5658c68e2a938e611da0cfccfa89beb3b2790e1a645b139ab",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/T_19/Im19_cm1.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility"
+      ],
+      "family": "ef25f9af7e5211e5658c68e2a938e611da0cfccfa89beb3b2790e1a645b139ab",
+      "state": "quarantine"
+    },
+    {
+      "asset": "CG-1050/Mask19/Mask19_cm1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "ef25f9af7e5211e5658c68e2a938e611da0cfccfa89beb3b2790e1a645b139ab",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/362682_orig.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "52dd0a1ae0961526570e45fea7323ab52f67b618bcc493917b5d5c09772db854",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/191013_orig.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "9fc5e00320502731eb1fe5c936587726fbb164b874e2d2714a5e4e175f0af258",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/229948_orig_1024.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "ff91907eec31903d25102ed56717251099b6c2dfb1c5655eb1ee340c972dd5bb",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/334006_orig_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "c5e5aa6b8be7b127036d39b8ca34817ae53677ab0380b23dea020ded92bce7c1",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/555597_orig.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "e61af1d8dc14ff2be51719260624c95e68de251052f961d8580cd078a6a413be",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/495146_orig_1024.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "87ce78e14e53fe07dd37174cf48bfc1f2fcc79e0bf4e5b2bfd02ffd5f7e1cdce",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/245448_orig_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "090f6dba25836ff9c850190870c802a4620e415a025d20877c8385c97dd79a28",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/truck/495146_orig.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "87ce78e14e53fe07dd37174cf48bfc1f2fcc79e0bf4e5b2bfd02ffd5f7e1cdce",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/147518_mask_segm_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "31dd3ac53e3e50a455ebb5e24e1bfe34edefd7c34590cc9a550e28c8b60ac45f",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/306733_mask_bbox.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "200b341657c681fdfae24e464c915fd7c128b04e2d5dd5d3f6d7a5d35c15291d",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/181859_mask_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "fb2b1758a290c26f308bf04431a6787b08a8e21e4853d642d05c9307dc3b3512",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/397327_mask_1024.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "ab9cebf5b9f5ef65cede7bd4ded605aa141a6eab3e10eaf72b583873a6665617",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/34873_mask_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "ea0e88c6a0dc82f9b2444ae859083e785ed7c0178d1a21e683e0c16def9c7bc8",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/262682_mask_1024.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "a21ebdc6f3df19bebd3679b11e36cd02d15da424d8a63bdc5987119e2194b5b5",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/331352_mask_bbox_512.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "a0c13a121922aa53692fe07ab19c6dabec3b2270b95b5c4579af5121de1d3f64",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/sink/187513_mask_segm_1024.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "292ed77008e1a16b9c10df2095b9d7f54987578f3824bd98f6818c39a39d553a",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms",
+        "confirm aligned changed-pixel boundary; blinded second review for tiny or disputed areas"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "COCO/135561-coco.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+      "state": "quarantine"
+    },
+    {
+      "asset": "COCO/173008-coco.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    },
+    {
+      "asset": "COCO/173008-large.jpg",
+      "checks": [
+        "confirm source, donor, subject and scene",
+        "adjudicate perceptual neighbors and upstream exposure",
+        "independently review label and eligibility",
+        "photo owner, attribution and derivative terms"
+      ],
+      "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+      "state": "quarantine"
+    }
+  ],
+  "states": {
+    "CG-1050/Im_16.jpg": "quarantine",
+    "CG-1050/Im_17.jpg": "quarantine",
+    "CG-1050/Im_18.jpg": "quarantine",
+    "CG-1050/Im_19.jpg": "quarantine",
+    "CG-1050/Mask16/Mask16_cm1.png": "quarantine",
+    "CG-1050/Mask17/Mask17_cm1.png": "quarantine",
+    "CG-1050/Mask18/Mask18_cm1.png": "quarantine",
+    "CG-1050/Mask19/Mask19_cm1.png": "quarantine",
+    "CG-1050/T_16/Im16_cm1.jpg": "quarantine",
+    "CG-1050/T_17/Im17_cm1.jpg": "quarantine",
+    "CG-1050/T_18/Im18_cm1.jpg": "quarantine",
+    "CG-1050/T_19/Im19_cm1.jpg": "quarantine",
+    "COCO/135561-coco.jpg": "quarantine",
+    "COCO/173008-coco.jpg": "quarantine",
+    "COCO/173008-large.jpg": "quarantine",
+    "TGIF/training/refrigerator/135561_mask_bbox.png_ps_mask.png": "quarantine",
+    "TGIF/training/sink/147518_mask_segm_512.png": "quarantine",
+    "TGIF/training/sink/181859_mask_512.png": "quarantine",
+    "TGIF/training/sink/187513_mask_segm_1024.png": "quarantine",
+    "TGIF/training/sink/262682_mask_1024.png": "quarantine",
+    "TGIF/training/sink/306733_mask_bbox.png": "quarantine",
+    "TGIF/training/sink/331352_mask_bbox_512.png": "quarantine",
+    "TGIF/training/sink/34873_mask_512.png": "quarantine",
+    "TGIF/training/sink/397327_mask_1024.png": "quarantine",
+    "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png": "quarantine",
+    "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png": "quarantine",
+    "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png": "quarantine",
+    "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png": "quarantine",
+    "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png": "quarantine",
+    "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png": "quarantine",
+    "TGIF/training/truck/191013_orig.png": "quarantine",
+    "TGIF/training/truck/229948_orig_1024.png": "quarantine",
+    "TGIF/training/truck/245448_orig_512.png": "quarantine",
+    "TGIF/training/truck/334006_orig_512.png": "quarantine",
+    "TGIF/training/truck/362682_orig.png": "quarantine",
+    "TGIF/training/truck/495146_orig.png": "quarantine",
+    "TGIF/training/truck/495146_orig_1024.png": "quarantine",
+    "TGIF/training/truck/555597_orig.png": "quarantine",
+    "raw.pixls.us/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e": "quarantine",
+    "raw.pixls.us/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd": "quarantine",
+    "raw.pixls.us/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93": "quarantine",
+    "raw.pixls.us/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e": "quarantine"
+  }
+}

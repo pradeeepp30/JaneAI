@@ -1,0 +1,742 @@
+[
+  {
+    "assets": [
+      "TGIF/training/truck/245448_orig_512.png"
+    ],
+    "family": "090f6dba25836ff9c850190870c802a4620e415a025d20877c8385c97dd79a28",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:245448"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/306733_mask_bbox.png"
+    ],
+    "family": "200b341657c681fdfae24e464c915fd7c128b04e2d5dd5d3f6d7a5d35c15291d",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:306733"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png",
+      "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png",
+      "COCO/173008-coco.jpg",
+      "COCO/173008-large.jpg"
+    ],
+    "family": "281521999c8a1412f30955d4319ffaa25acdbae6b368e2240d877ec7914fc300",
+    "native_reference_candidates": [],
+    "photo_attribution": [
+      {
+        "coco_id": 173008,
+        "credit": null,
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F2LfNTL&format=json",
+        "http_status": 404,
+        "photo_id": "1157171906",
+        "photo_link": "https://flic.kr/p/2LfNTL"
+      }
+    ],
+    "sources": [
+      "coco:173008"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/187513_mask_segm_1024.png"
+    ],
+    "family": "292ed77008e1a16b9c10df2095b9d7f54987578f3824bd98f6818c39a39d553a",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:187513"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "CG-1050/Im_17.jpg",
+      "CG-1050/T_17/Im17_cm1.jpg",
+      "CG-1050/Mask17/Mask17_cm1.png"
+    ],
+    "family": "2b8700eb86e6a2e04be7192d86a5414abdbe9a0273fe280ebe1c36f2e047fd1c",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "cg1050:17"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/147518_mask_segm_512.png"
+    ],
+    "family": "31dd3ac53e3e50a455ebb5e24e1bfe34edefd7c34590cc9a550e28c8b60ac45f",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:147518"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "COCO-CMFD/coco:164420/original",
+      "COCO-CMFD/coco:164420/edit",
+      "COCO-CMFD/coco:164420/mask",
+      "controlled demonstration/coco:164420/original",
+      "controlled demonstration/coco:164420/edit",
+      "controlled demonstration/coco:164420/mask"
+    ],
+    "family": "4c204884ba2767729a7452f56858c0e156b857b7cfa3e777f96c6a9c43f32314",
+    "native_reference_candidates": [
+      "COCO-CMFD/coco:164420/mask"
+    ],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/rusty_clark/",
+        "coco_id": 164420,
+        "credit": "Rusty Clark ~ 100K Photos",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2Fanz2yT&format=json",
+        "photo_id": "6151301295",
+        "photo_link": "https://flic.kr/p/anz2yT",
+        "response_sha256": "4ac2ff2aa7962af12010081c814ec1c8e05cb5e713c472107cce9a889dc2c3e7",
+        "title": "Deerfield MA"
+      }
+    ],
+    "sources": [
+      "coco:164420"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/362682_orig.png"
+    ],
+    "family": "52dd0a1ae0961526570e45fea7323ab52f67b618bcc493917b5d5c09772db854",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:362682"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "raw.pixls.us/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e"
+    ],
+    "family": "68dabe42c6b4dcc2565e1fe60b939e79939c6df933f5589beef1373794636e10",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "raw:c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "COCO-CMFD/coco:397773/original",
+      "COCO-CMFD/coco:397773/edit",
+      "COCO-CMFD/coco:397773/mask"
+    ],
+    "family": "6fa6cb04165200fd59ad067953ae3e924b2c782e9f69458e14e5be7b06704a67",
+    "native_reference_candidates": [
+      "COCO-CMFD/coco:397773/mask"
+    ],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/stevendepolo/",
+        "coco_id": 397773,
+        "credit": "stevendepolo",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FaiY9G8&format=json",
+        "photo_id": "6110546855",
+        "photo_link": "https://flic.kr/p/aiY9G8",
+        "response_sha256": "fee711a9de8e249187575d78e8308c7f9c1fbaa39572266bf91666b7ba891f23",
+        "title": "Little Ears Pasta with Sausage & Broccoli Pietro's Italian Restaurant Dinner August 29, 20113"
+      }
+    ],
+    "sources": [
+      "coco:397773"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/495146_orig_1024.png",
+      "TGIF/training/truck/495146_orig.png"
+    ],
+    "family": "87ce78e14e53fe07dd37174cf48bfc1f2fcc79e0bf4e5b2bfd02ffd5f7e1cdce",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:495146"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/191013_orig.png"
+    ],
+    "family": "9fc5e00320502731eb1fe5c936587726fbb164b874e2d2714a5e4e175f0af258",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:191013"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/331352_mask_bbox_512.png"
+    ],
+    "family": "a0c13a121922aa53692fe07ab19c6dabec3b2270b95b5c4579af5121de1d3f64",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:331352"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/262682_mask_1024.png"
+    ],
+    "family": "a21ebdc6f3df19bebd3679b11e36cd02d15da424d8a63bdc5987119e2194b5b5",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:262682"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png",
+      "TGIF/training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+      "COCO/135561-coco.jpg"
+    ],
+    "family": "a49e427b3ed66a04a822b4d2badd021faf7024973debaa0b321f069e0aa15200",
+    "native_reference_candidates": [],
+    "photo_attribution": [
+      {
+        "coco_id": 135561,
+        "credit": null,
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FbWBpa&format=json",
+        "http_status": 404,
+        "photo_id": "123820091",
+        "photo_link": "https://flic.kr/p/bWBpa"
+      }
+    ],
+    "sources": [
+      "coco:135561"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "COCO-CMFD/coco:519528/original",
+      "COCO-CMFD/coco:519528/edit",
+      "COCO-CMFD/coco:519528/mask"
+    ],
+    "family": "a90a2a2a5bc5294c005c2d3f60fe3477525735d2df880687cf4fe19b748cf6c6",
+    "native_reference_candidates": [
+      "COCO-CMFD/coco:519528/mask"
+    ],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/msvg/",
+        "coco_id": 519528,
+        "credit": "MSVG",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F7Y5ovS&format=json",
+        "photo_id": "4572720572",
+        "photo_link": "https://flic.kr/p/7Y5ovS",
+        "response_sha256": "4591db221c8c1160bdea7230968dba58499745659ddbbf04530688f587fdef86",
+        "title": "Canadian Goose"
+      }
+    ],
+    "sources": [
+      "coco:519528"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/397327_mask_1024.png"
+    ],
+    "family": "ab9cebf5b9f5ef65cede7bd4ded605aa141a6eab3e10eaf72b583873a6665617",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:397327"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "COCO-CMFD/coco:158702/original",
+      "COCO-CMFD/coco:158702/edit",
+      "COCO-CMFD/coco:158702/mask"
+    ],
+    "family": "b1a0424190c6197f8d97c33d324e21c0a4bf9b62692e5e6176a7092d73afb476",
+    "native_reference_candidates": [
+      "COCO-CMFD/coco:158702/mask"
+    ],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/travispachosa/",
+        "coco_id": 158702,
+        "credit": "travispachosa",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FeP9PwN&format=json",
+        "photo_id": "9066234086",
+        "photo_link": "https://flic.kr/p/eP9PwN",
+        "response_sha256": "a32b595cd226a94b182396cfbe8aaf7e0bd3c90e8e675862ab8889e6e8bea160",
+        "title": "Bathroom"
+      }
+    ],
+    "sources": [
+      "coco:158702"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "MagicBrush/coco:435242/original",
+      "MagicBrush/coco:435242/working_source",
+      "MagicBrush/coco:435242/edit",
+      "MagicBrush/coco:435242/mask"
+    ],
+    "family": "b6e825e3c2d14d2da8b7593760badb1708c9644f4a315fa5b121e1d7625232a4",
+    "native_reference_candidates": [],
+    "photo_attribution": [
+      {
+        "coco_id": 435242,
+        "credit": null,
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F29U36U&format=json",
+        "http_status": 404,
+        "photo_id": "757041630",
+        "photo_link": "https://flic.kr/p/29U36U"
+      }
+    ],
+    "sources": [
+      "coco:435242"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "MagicBrush/coco:513551/original",
+      "MagicBrush/coco:513551/working_source",
+      "MagicBrush/coco:513551/edit",
+      "MagicBrush/coco:513551/mask"
+    ],
+    "family": "bd91c43095b0dc99826c269048d360d03426aa85e9e06b98be9cdce480c46a97",
+    "native_reference_candidates": [],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/timcowlishaw/",
+        "coco_id": 513551,
+        "credit": "timcowlishaw",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F3f9ZCM&format=json",
+        "photo_id": "1472899257",
+        "photo_link": "https://flic.kr/p/3f9ZCM",
+        "response_sha256": "336422b9a0b7fa9bf1fd185b6d019447780214be14ff63de82d424b89661d419",
+        "title": "Desk"
+      }
+    ],
+    "sources": [
+      "coco:513551"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "CG-1050/Im_18.jpg",
+      "CG-1050/T_18/Im18_cm1.jpg",
+      "CG-1050/Mask18/Mask18_cm1.png"
+    ],
+    "family": "c0af708942662d384f42729cb123a54a8c7d6ed784f5c234fc6ea5fef538fa88",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "cg1050:18"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "MagicBrush/coco:327726/original",
+      "MagicBrush/coco:327726/working_source",
+      "MagicBrush/coco:327726/edit",
+      "MagicBrush/coco:327726/mask"
+    ],
+    "family": "c3eb88580a983bd5441edf095e1218e44db11020a120f58a227f422e886df615",
+    "native_reference_candidates": [],
+    "photo_attribution": [
+      {
+        "author_url": "https://www.flickr.com/photos/digitalcj/",
+        "coco_id": 327726,
+        "credit": "cj&erson",
+        "endpoint": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FbecaR6&format=json",
+        "photo_id": "6712861483",
+        "photo_link": "https://flic.kr/p/becaR6",
+        "response_sha256": "3bf81d2bcb93f175b93dc3f617ee47fa1cdd6f5399f322c867aa00c1eff3c7fa",
+        "title": "House-6"
+      }
+    ],
+    "sources": [
+      "coco:327726"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/334006_orig_512.png"
+    ],
+    "family": "c5e5aa6b8be7b127036d39b8ca34817ae53677ab0380b23dea020ded92bce7c1",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:334006"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "raw.pixls.us/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd"
+    ],
+    "family": "c8a432f39a9bc86b73767aeb4d390f3c01e31bbe2f3fbd8d627ab71bbbf3b60d",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "raw:540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "CG-1050/Im_16.jpg",
+      "CG-1050/T_16/Im16_cm1.jpg",
+      "CG-1050/Mask16/Mask16_cm1.png"
+    ],
+    "family": "c8fb4fd776be264f5988be5f121ca21a620367335a94d6eb72fc2ad615e3f883",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "cg1050:16"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "raw.pixls.us/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93"
+    ],
+    "family": "cb2eb1283e6e0eddebc969f750f6e486987d652c117dd8de7767fe0c2acd8059",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "raw:835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/555597_orig.png"
+    ],
+    "family": "e61af1d8dc14ff2be51719260624c95e68de251052f961d8580cd078a6a413be",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:555597"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "raw.pixls.us/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e"
+    ],
+    "family": "e794f896fb46580848ea4603ff6324160e9302baf84e0104c0a7ea411a4e5921",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "raw:3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/34873_mask_512.png"
+    ],
+    "family": "ea0e88c6a0dc82f9b2444ae859083e785ed7c0178d1a21e683e0c16def9c7bc8",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:34873"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "CG-1050/Im_19.jpg",
+      "CG-1050/T_19/Im19_cm1.jpg",
+      "CG-1050/Mask19/Mask19_cm1.png"
+    ],
+    "family": "ef25f9af7e5211e5658c68e2a938e611da0cfccfa89beb3b2790e1a645b139ab",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "cg1050:19"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/sink/181859_mask_512.png"
+    ],
+    "family": "fb2b1758a290c26f308bf04431a6787b08a8e21e4853d642d05c9307dc3b3512",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:181859"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label",
+      "review native mask boundaries; blinded second reader for tiny or disputed edits"
+    ]
+  },
+  {
+    "assets": [
+      "TGIF/training/truck/229948_orig_1024.png"
+    ],
+    "family": "ff91907eec31903d25102ed56717251099b6c2dfb1c5655eb1ee340c972dd5bb",
+    "native_reference_candidates": [],
+    "photo_attribution": [],
+    "sources": [
+      "coco:229948"
+    ],
+    "state": "quarantine",
+    "tasks": [
+      "verify item attribution and scope",
+      "trace device, editor, subject, donor and scene",
+      "adjudicate historical and training overlap",
+      "independently assess task label"
+    ]
+  }
+]

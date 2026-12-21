@@ -1,0 +1,17 @@
+[
+  {
+    "name": "cmfd-license",
+    "sha256": "a3f128f487f731f03c8edcbf7e4dc36ac3fc3c4f758599ae6a21d63e7d9b5304",
+    "url": "https://huggingface.co/datasets/harshitajainn/coco-cmfd/resolve/9d77efb01a19f6746422049bb2474e0f11a6677e/LICENSING.md"
+  },
+  {
+    "name": "magicbrush-license",
+    "sha256": "a6e35be679431ba4c11f088115fe9a452d43b3878819f807b8c8b26636aaae94",
+    "url": "https://raw.githubusercontent.com/OSU-NLP-Group/MagicBrush/main/LICENSE"
+  },
+  {
+    "name": "magicbrush-card",
+    "sha256": "c191a1878eadfed18434b3bccb700019a279b71bd5e20a9012c6e1665e8b2174",
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/README.md"
+  }
+]

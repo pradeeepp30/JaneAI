@@ -1,0 +1,425 @@
+[
+  {
+    "asset": "raw.pixls.us/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e",
+    "attribution": "raw.pixls.us item CC0 declaration",
+    "evidence": "camera-intake.json",
+    "license": "CC0-1.0",
+    "redistribution_approved": false,
+    "revision": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+    "sha256": "3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e"
+  },
+  {
+    "asset": "raw.pixls.us/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd",
+    "attribution": "raw.pixls.us item CC0 declaration",
+    "evidence": "camera-intake.json",
+    "license": "CC0-1.0",
+    "redistribution_approved": false,
+    "revision": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+    "sha256": "540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd"
+  },
+  {
+    "asset": "raw.pixls.us/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e",
+    "attribution": "raw.pixls.us item CC0 declaration",
+    "evidence": "camera-intake.json",
+    "license": "CC0-1.0",
+    "redistribution_approved": false,
+    "revision": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+    "sha256": "c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e"
+  },
+  {
+    "asset": "raw.pixls.us/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93",
+    "attribution": "raw.pixls.us item CC0 declaration",
+    "evidence": "camera-intake.json",
+    "license": "CC0-1.0",
+    "redistribution_approved": false,
+    "revision": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+    "sha256": "835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93"
+  },
+  {
+    "asset": "CG-1050/Im_16.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "54eeff0f9ffb2f8d6ac91967249cecbf4b16635488db692b771ea72252f2f1b9"
+  },
+  {
+    "asset": "CG-1050/T_16/Im16_cm1.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "55811a6a5d846d961c6381fc85792fc850a61036a66b421b79ee9f6cf9b71bbc"
+  },
+  {
+    "asset": "CG-1050/Mask16/Mask16_cm1.png",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "dfe4c09cbbb4f5cf07b431b668f6cb9a5107a49fedcf4269c5b7bbb03d098060"
+  },
+  {
+    "asset": "CG-1050/Im_17.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "74073d43b054bb403c07a449a54b1820c2b7941ea2d3435589f05accf3d0b1b8"
+  },
+  {
+    "asset": "CG-1050/T_17/Im17_cm1.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "a21dfc00e9c336c30dd6b8204058df2fb5980359b4ce9c3f4655c543d9e08a4a"
+  },
+  {
+    "asset": "CG-1050/Mask17/Mask17_cm1.png",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "8070c2520b2b2aef66b7f6fb63a6cef8280a8e92f00b4665f389fc3908d50e98"
+  },
+  {
+    "asset": "CG-1050/Im_18.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "ab5a32c46e3e4e4fe8d9b783d3f17a92c2658b15b67e31c145b377bf66cac858"
+  },
+  {
+    "asset": "CG-1050/T_18/Im18_cm1.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "e0e16dbbea5029879d8616118c7abe7c61df86ff93d4011bb0dda225c5f4cbf4"
+  },
+  {
+    "asset": "CG-1050/Mask18/Mask18_cm1.png",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "4bfa4c0a8357604659747e45257d15c9ed06808dbbf1bfe65e1a09a7a78b570f"
+  },
+  {
+    "asset": "CG-1050/Im_19.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "b686a50c5f0f2bad72f36622d0167f77f53ab6d9672a81b67866ff2c4d34c701"
+  },
+  {
+    "asset": "CG-1050/T_19/Im19_cm1.jpg",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "18bfd5ea378ae576879c41233ac76e739d529ee93daa416b1a53e2d4de7375ef"
+  },
+  {
+    "asset": "CG-1050/Mask19/Mask19_cm1.png",
+    "attribution": "Ballesteros L., Castro and Renza, CG-1050 v2, DOI 10.17632/dk84bmnyw9.2",
+    "evidence": "traditional-intake.json",
+    "license": "CC BY 4.0",
+    "redistribution_approved": false,
+    "revision": "10.17632/dk84bmnyw9.2",
+    "sha256": "230bf02b210df5fd1efe7fb90ae1ab84563a19615092919eaaecd12d6947553a"
+  },
+  {
+    "asset": "TGIF/training/truck/362682_orig.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "e41bb7a34b04a1124dc24c4f26cc883cad3f7e5b1ad3b5c267b2e8c7f17ee9d1"
+  },
+  {
+    "asset": "TGIF/training/truck/191013_orig.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "3a5ca04dc80089ef7e1fbf2f86179fa52558fd4e4e8cc139398fac9693838996"
+  },
+  {
+    "asset": "TGIF/training/truck/229948_orig_1024.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "e80e7da1429d18026cd5ceda99eecbf8409f5abab4591ace13f2a108de95e4ad"
+  },
+  {
+    "asset": "TGIF/training/truck/334006_orig_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "0c60c016112868a28aad5c5a67e3f54aac8d4909ad1f6aeda8afc4bfc5bc3701"
+  },
+  {
+    "asset": "TGIF/training/truck/555597_orig.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "df28240fd5293dd272beffffe558864a5e1a7d10cd615e874268b6b1e0ed8249"
+  },
+  {
+    "asset": "TGIF/training/truck/495146_orig_1024.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f"
+  },
+  {
+    "asset": "TGIF/training/truck/245448_orig_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "abd64e6208bcd3ec2992f4043856df4d6ae7b0c74cfd2dbdd3c73a0a2a2d09b5"
+  },
+  {
+    "asset": "TGIF/training/truck/495146_orig.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "8962fa4fcb01ead7fd732a8179c2fdd9bfff7edb23ee7d8527ccaf0117006e9f"
+  },
+  {
+    "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "c35442865a97c61c5c319b9e02ec123ad5be0d5748b5b6db18ce36358543b96d"
+  },
+  {
+    "asset": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "d0c5bdc1eec6cd81018da3181c2c69f3a27d3f8324e02393df7899b90ec4b10a"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "25793267901b3ce8bf9260ea9a57b80e70c067938211056c4f7f2123f1332374"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "9851ceea10355dd7813f686f6d9586c568878482fe2686bd91425d4846fdad12"
+  },
+  {
+    "asset": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "5f72f03d67776bf9b1a79937ff581698db5da2c45e5e8242039fe9f587f15df2"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "087ceae0db0cfc082cacf35fbb1196c674006b3503701e1da5e7cfbbd244871e"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "7e3f4c9b2e6e8459a275f23ce95025d9e2cf1556eba8d7fb0283ebfa7da22d5a"
+  },
+  {
+    "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "0abc157650cf9160a2584b8fe14014761d46ac0e4aaa14d8761b8457904e1d36"
+  },
+  {
+    "asset": "TGIF/training/sink/147518_mask_segm_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "f5b0c17e1fc93ab8fc378f30e95cbf72bd188d36efb4215f34eea67bdd3b6492"
+  },
+  {
+    "asset": "TGIF/training/sink/306733_mask_bbox.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "2ebc9d8cda8c735f5d228e2ddc8c3dfcde22d9ccfa090cddda9dd7be22e4f0c0"
+  },
+  {
+    "asset": "TGIF/training/sink/181859_mask_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "4023f26d596232fdfbbc9ab38e5fdab0b5b8b9312b605390e739b77004142b06"
+  },
+  {
+    "asset": "TGIF/training/sink/397327_mask_1024.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "3d04e427e0b24f9627530522ccad1a1f669d6422e374bad937871451dee1a665"
+  },
+  {
+    "asset": "TGIF/training/sink/34873_mask_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "b187cbeff6b8016dcfe8fa57aff049570cda788e9b8347e927bc85fb446266fa"
+  },
+  {
+    "asset": "TGIF/training/sink/262682_mask_1024.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "49324101f7610d43d6611ab3abd0d679ed75756d80ab6f20efbad4a48d8666be"
+  },
+  {
+    "asset": "TGIF/training/sink/331352_mask_bbox_512.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "1aba72d1b07453e7dc872e9a6c492002f05dc2a8e3d57b626dfc964a1224b1b3"
+  },
+  {
+    "asset": "TGIF/training/sink/187513_mask_segm_1024.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "CC BY-SA 4.0; underlying photo attribution pending",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "64438851b489ef5ed8294a6a7e99c1896aa20b26e18ad2e94ef4388599396904"
+  },
+  {
+    "asset": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "publisher CC BY-SA 4.0",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "936dc4edd42caa84b4b9e84f7f05b5f1a8e329f0cb4f1d67a89f178af179de15"
+  },
+  {
+    "asset": "TGIF/training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "publisher CC BY-SA 4.0",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "c68ca8d0b01ad69484531e49b16289917b23d241491d7835bb6c58df5dc384b4"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "publisher CC BY-SA 4.0",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "5d761992113ccfa4240bbe56f0f58c8e7f1620aacd4ea22b19090657278acab0"
+  },
+  {
+    "asset": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png",
+    "attribution": "IDLabMedia; underlying photo creator pending",
+    "evidence": "../../../phase5b7/v1/intake.json",
+    "license": "publisher CC BY-SA 4.0",
+    "redistribution_approved": false,
+    "revision": "fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea",
+    "sha256": "dc9db979e3f93c7a40d85fd7b637f4b4e46c1bae23c1b70eafaab7923fedb1f7"
+  },
+  {
+    "asset": "COCO/135561-coco.jpg",
+    "attribution": "individual Flickr creator pending",
+    "evidence": "coco-lineage.json",
+    "license": "http://creativecommons.org/licenses/by-nc/2.0/",
+    "redistribution_approved": false,
+    "revision": "val2017",
+    "sha256": "9342497f96050e68bfc92be5784941ed405606c0ed2625de1fe251f5a9b80ac0"
+  },
+  {
+    "asset": "COCO/173008-coco.jpg",
+    "attribution": "individual Flickr creator pending",
+    "evidence": "coco-lineage.json",
+    "license": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "redistribution_approved": false,
+    "revision": "val2017",
+    "sha256": "57e4391ce5b3b06e3b778342e9c4272a9a4a93e9fbb8ab8270f4d0c4dfd3e5c5"
+  },
+  {
+    "asset": "COCO/173008-large.jpg",
+    "attribution": "individual Flickr creator pending",
+    "evidence": "coco-lineage.json",
+    "license": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "redistribution_approved": false,
+    "revision": "val2017",
+    "sha256": "94b0ec6d6039a44a5112f6e19b02d845f6be865d9906a7763897546a4d820ec8"
+  }
+]

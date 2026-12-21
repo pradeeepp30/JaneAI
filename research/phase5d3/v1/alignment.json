@@ -1,0 +1,362 @@
+[
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:104612",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.28905270001268946,
+    "native_error_px": 0.07175039967066059
+  },
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:104612",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.4101817999908235,
+    "native_error_px": 0.2588458709434722
+  },
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:104612",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.01704579999204725,
+    "native_error_px": 0.18907781838149734
+  },
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:104612",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.3324405000021216,
+    "native_error_px": 0.21378151500898454
+  },
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:107554",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.010092400014400482,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:104612",
+    "other": "cocoglide:107554",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.2649826999986544,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:107554",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.012063500005751848,
+    "native_error_px": 0.15362758218970676
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:107554",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.4526658999966457,
+    "native_error_px": 0.21985666121453412
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:107554",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.010892499994952232,
+    "native_error_px": 0.21963278544764814
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:107554",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.3958093999826815,
+    "native_error_px": 0.4199672033523783
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:116362",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.006934100005310029,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:107554",
+    "other": "cocoglide:116362",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.550631699996302,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:116362",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.012893700011773035,
+    "native_error_px": 0.2706124622060627
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:116362",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.661527499993099,
+    "native_error_px": 0.26969420627518415
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:116362",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.011608200002228841,
+    "native_error_px": 0.19311756241881367
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:116362",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.4285488000023179,
+    "native_error_px": 0.3214643491713092
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:125062",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.009980800008634105,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "other": "cocoglide:125062",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.32490730000427,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:125062",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.015600099985022098,
+    "native_error_px": 0.24004005646156554
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:125062",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.4909344000043347,
+    "native_error_px": 0.17863485995219172
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:125062",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.013468899996951222,
+    "native_error_px": 0.22202691884732242
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:125062",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.5834136000194121,
+    "native_error_px": 0.13288267903698397
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:129054",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.009527799993520603,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:125062",
+    "other": "cocoglide:129054",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.5970735999871977,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:129054",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.009682899981271476,
+    "native_error_px": 0.14934127818888437
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:129054",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.6032729000144172,
+    "native_error_px": 0.657925281457403
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:129054",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.009569999994710088,
+    "native_error_px": 5.942254694606971
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:129054",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.5078945999848656,
+    "native_error_px": 0.5980521389826619
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:131938",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.010066699993330985,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:129054",
+    "other": "cocoglide:131938",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.5104174999869429,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:131938",
+    "angle": 8,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.010702300001867115,
+    "native_error_px": 0.23613423917437584
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:131938",
+    "angle": 8,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.3261573999770917,
+    "native_error_px": 0.3628196639443032
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:131938",
+    "angle": -14,
+    "method": "orb",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 0.015788999997312203,
+    "native_error_px": 0.39681451539869533
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:131938",
+    "angle": -14,
+    "method": "lightglue",
+    "unrelated": false,
+    "accepted": true,
+    "seconds": 1.3617815999896266,
+    "native_error_px": 0.4595062445696595
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:104612",
+    "angle": 0,
+    "method": "orb",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 0.013501000008545816,
+    "native_error_px": null
+  },
+  {
+    "family": "cocoglide:131938",
+    "other": "cocoglide:104612",
+    "angle": 0,
+    "method": "lightglue",
+    "unrelated": true,
+    "accepted": false,
+    "seconds": 1.5459051000070758,
+    "native_error_px": null
+  }
+]

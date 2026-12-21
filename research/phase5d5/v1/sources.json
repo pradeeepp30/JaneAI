@@ -1,0 +1,161 @@
+[
+  {
+    "repo": "grip-unina/TruFor",
+    "license": null,
+    "readme": 200,
+    "papers": []
+  },
+  {
+    "repo": "dong03/MVSS-Net",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://ieeexplore.ieee.org/document/9789576/",
+      "https://arxiv.org/abs/2104.06832"
+    ]
+  },
+  {
+    "repo": "mjkwon2021/CAT-Net",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://openaccess.thecvf.com/content/WACV2021/html/Kwon_CAT-Net_Compression_Artifact_Tracing_Network_for_Detection_and_Localization_of_WACV_2021_paper.html",
+      "https://arxiv.org/abs/2108.12947"
+    ]
+  },
+  {
+    "repo": "proteus1991/PSCC-Net",
+    "license": "MIT",
+    "readme": 200,
+    "papers": []
+  },
+  {
+    "repo": "scu-zjz/SparseViT",
+    "license": "CC-BY-4.0",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2412.14598"
+    ]
+  },
+  {
+    "repo": "CHELSEA234/HiFi_IFDL",
+    "license": "MIT",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/pdf/2303.17111.pdf",
+      "https://arxiv.org/pdf/2404.13146",
+      "https://arxiv.org/pdf/2402.00126"
+    ]
+  },
+  {
+    "repo": "wdrink/Objectformer",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2203.14681"
+    ]
+  },
+  {
+    "repo": "Yuheng-Li/UniversalFakeDetect",
+    "license": "MIT",
+    "verification": "project page"
+  },
+  {
+    "repo": "chuangchuangtan/C2P-CLIP-DeepfakeDetection",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2408.09647"
+    ]
+  },
+  {
+    "repo": "chuangchuangtan/NPR-DeepfakeDetection",
+    "license": null,
+    "verification": "project page"
+  },
+  {
+    "repo": "shilinyan99/AIDE",
+    "license": "MIT",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2406.19435",
+      "https://arxiv.org/pdf/2406.19435"
+    ]
+  },
+  {
+    "repo": "Ouxiang-Li/SAFE",
+    "license": "Apache-2.0",
+    "verification": "project page"
+  },
+  {
+    "repo": "YZY-stack/Effort-AIGI-Detection",
+    "license": null,
+    "readme": 404,
+    "papers": []
+  },
+  {
+    "repo": "JeongsooP/Community-Forensics",
+    "license": "MIT",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2411.04125"
+    ]
+  },
+  {
+    "repo": "zhipeixu/FakeShield",
+    "license": "Apache-2.0",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2410.02761",
+      "https://arxiv.org/abs/2505.15173",
+      "https://arxiv.org/pdf/2505.15173"
+    ]
+  },
+  {
+    "repo": "hzlsaber/SIDA",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/pdf/2412.04292"
+    ]
+  },
+  {
+    "repo": "AntonNuzhdin/FUSED",
+    "license": null,
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2608.28302",
+      "https://arxiv.org/abs/2412.14598",
+      "https://arxiv.org/abs/2608.28302"
+    ]
+  },
+  {
+    "repo": "Gertlek/DetectiveSAM",
+    "license": "MIT",
+    "readme": 200,
+    "papers": []
+  },
+  {
+    "repo": "facebookresearch/sam2",
+    "license": "Apache-2.0",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2408.00714"
+    ]
+  },
+  {
+    "repo": "NVlabs/SegFormer",
+    "license": "NOASSERTION",
+    "readme": 200,
+    "papers": [
+      "https://arxiv.org/abs/2105.15203",
+      "https://arxiv.org/abs/2105.15203"
+    ]
+  },
+  {
+    "repo": "GoGoDuck912/Self-Correction-Human-Parsing",
+    "license": "MIT",
+    "readme": 200,
+    "papers": []
+  }
+]

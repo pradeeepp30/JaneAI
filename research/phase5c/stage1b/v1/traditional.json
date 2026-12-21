@@ -1,0 +1,274 @@
+[
+  {
+    "annotation": {
+      "bg_similarity_score": 2.9839,
+      "blend_mode": "paste",
+      "coco_image_id": 164420,
+      "coco_license_id": 4,
+      "coco_url": "http://images.cocodataset.org/train2017/000000164420.jpg",
+      "dest_texture_var": 218.58,
+      "flickr_url": "http://farm7.staticflickr.com/6085/6151301295_fa114c3bbf_z.jpg",
+      "flip": 1,
+      "gate_profile": "strict",
+      "horizon_tier": "relaxed",
+      "image_filename": "000000164420.png",
+      "image_height": 480,
+      "image_id": 164420,
+      "image_width": 640,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "modified": true,
+      "placement_tier": "no_candidates",
+      "rotation_angle": 0.0,
+      "same_cat_instance_count": 1,
+      "scale_factor": 1.073,
+      "source_ann_id": 417772,
+      "source_bbox": "(324, 147, 102, 193)",
+      "source_category_id": 11,
+      "source_category_name": "fire hydrant",
+      "source_reused": 0,
+      "source_supercategory": "outdoor",
+      "source_texture_var": 1432.94,
+      "target_bbox": "(11, 141, 135, 232)",
+      "transform_policy": "coverage_like",
+      "variant": "_v0"
+    },
+    "archive_member": "000000164420.json",
+    "dataset": "COCO-CMFD",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/b6418f7f1eb4c0eb168ca621a9298e36f3aff966d869869f4ec61d5e408cc0f7",
+      "sha256": "b6418f7f1eb4c0eb168ca621a9298e36f3aff966d869869f4ec61d5e408cc0f7"
+    },
+    "editor": "copy-move",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/e7e7d87301468e4cb5f8375d2d41e96df8321101df61bd9fc0f7e0fc7fb018db",
+      "sha256": "e7e7d87301468e4cb5f8375d2d41e96df8321101df61bd9fc0f7e0fc7fb018db"
+    },
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000164420.jpg",
+      "sha256": "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000164420.jpg",
+      "date_captured": "2013-11-16 22:40:32",
+      "file_name": "000000164420.jpg",
+      "flickr_url": "http://farm7.staticflickr.com/6085/6151301295_fa114c3bbf_z.jpg",
+      "height": 480,
+      "id": 164420,
+      "license": 4,
+      "width": 640
+    },
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": {
+      "id": 4,
+      "name": "Attribution License",
+      "url": "http://creativecommons.org/licenses/by/2.0/"
+    },
+    "source_id": 164420
+  },
+  {
+    "annotation": {
+      "bg_similarity_score": 4.2922,
+      "blend_mode": "paste",
+      "coco_image_id": 519528,
+      "coco_license_id": 4,
+      "coco_url": "http://images.cocodataset.org/train2017/000000519528.jpg",
+      "dest_texture_var": 7327.04,
+      "flickr_url": "http://farm5.staticflickr.com/4010/4572720572_cc61604558_z.jpg",
+      "flip": 0,
+      "gate_profile": "strict",
+      "horizon_tier": "strict",
+      "image_filename": "000000519528.png",
+      "image_height": 480,
+      "image_id": 519528,
+      "image_width": 640,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "modified": true,
+      "placement_tier": "no_candidates",
+      "rotation_angle": -2.13,
+      "same_cat_instance_count": 2,
+      "scale_factor": 1.041,
+      "source_ann_id": 40967,
+      "source_bbox": "(279, 194, 137, 160)",
+      "source_category_id": 16,
+      "source_category_name": "bird",
+      "source_reused": 0,
+      "source_supercategory": "animal",
+      "source_texture_var": 9488.35,
+      "target_bbox": "(419, 190, 174, 197)",
+      "transform_policy": "coverage_like",
+      "variant": "_v0"
+    },
+    "archive_member": "000000519528.json",
+    "dataset": "COCO-CMFD",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/44ae435d5f27d42261032fb6ef2b50cde04901e9d60032b115f6b260acd89a19",
+      "sha256": "44ae435d5f27d42261032fb6ef2b50cde04901e9d60032b115f6b260acd89a19"
+    },
+    "editor": "copy-move",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/90487ea530efa27e15535260910d4f8f6603638b5bcbe0541364a1240e622955",
+      "sha256": "90487ea530efa27e15535260910d4f8f6603638b5bcbe0541364a1240e622955"
+    },
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000519528.jpg",
+      "sha256": "2f26824dbd3a016208ecfa9cf52d5b3414be5b81f0c587e8662f28980f190d73"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000519528.jpg",
+      "date_captured": "2013-11-17 01:04:51",
+      "file_name": "000000519528.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4010/4572720572_cc61604558_z.jpg",
+      "height": 480,
+      "id": 519528,
+      "license": 4,
+      "width": 640
+    },
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": {
+      "id": 4,
+      "name": "Attribution License",
+      "url": "http://creativecommons.org/licenses/by/2.0/"
+    },
+    "source_id": 519528
+  },
+  {
+    "annotation": {
+      "bg_similarity_score": 3.2847,
+      "blend_mode": "paste",
+      "coco_image_id": 397773,
+      "coco_license_id": 4,
+      "coco_url": "http://images.cocodataset.org/train2017/000000397773.jpg",
+      "dest_texture_var": 590.97,
+      "flickr_url": "http://farm7.staticflickr.com/6082/6110546855_5df6650b53_z.jpg",
+      "flip": 0,
+      "gate_profile": "strict",
+      "horizon_tier": "strict",
+      "image_filename": "000000397773.png",
+      "image_height": 427,
+      "image_id": 397773,
+      "image_width": 640,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "modified": true,
+      "placement_tier": "same_category",
+      "rotation_angle": -6.149,
+      "same_cat_instance_count": 4,
+      "scale_factor": 0.896,
+      "source_ann_id": 1057331,
+      "source_bbox": "(476, 181, 126, 113)",
+      "source_category_id": 56,
+      "source_category_name": "broccoli",
+      "source_reused": 0,
+      "source_supercategory": "food",
+      "source_texture_var": 2322.05,
+      "target_bbox": "(229, 157, 146, 136)",
+      "transform_policy": "coverage_like",
+      "variant": "_v0"
+    },
+    "archive_member": "000000397773.json",
+    "dataset": "COCO-CMFD",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/832d1f6af1c71243be6a6c0f22291210ab98738ac9af4e85470e3f4e4e4c1132",
+      "sha256": "832d1f6af1c71243be6a6c0f22291210ab98738ac9af4e85470e3f4e4e4c1132"
+    },
+    "editor": "copy-move",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/d1c782ab2d0975777b3d3ffe02c719da63e04472988ee16b443d6eedfd712f7c",
+      "sha256": "d1c782ab2d0975777b3d3ffe02c719da63e04472988ee16b443d6eedfd712f7c"
+    },
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000397773.jpg",
+      "sha256": "20be2d0e2efe0efe0eb1534d608ebf5d9ebad36729d93541f5bf6cdfdb00e75b"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000397773.jpg",
+      "date_captured": "2013-11-19 21:31:51",
+      "file_name": "000000397773.jpg",
+      "flickr_url": "http://farm7.staticflickr.com/6082/6110546855_5df6650b53_z.jpg",
+      "height": 427,
+      "id": 397773,
+      "license": 4,
+      "width": 640
+    },
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": {
+      "id": 4,
+      "name": "Attribution License",
+      "url": "http://creativecommons.org/licenses/by/2.0/"
+    },
+    "source_id": 397773
+  },
+  {
+    "annotation": {
+      "bg_similarity_score": 1.5148,
+      "blend_mode": "paste",
+      "coco_image_id": 158702,
+      "coco_license_id": 4,
+      "coco_url": "http://images.cocodataset.org/train2017/000000158702.jpg",
+      "dest_texture_var": 130.14,
+      "flickr_url": "http://farm4.staticflickr.com/3692/9066234086_66643b417a_z.jpg",
+      "flip": 0,
+      "gate_profile": "strict",
+      "horizon_tier": "strict",
+      "image_filename": "000000158702.png",
+      "image_height": 427,
+      "image_id": 158702,
+      "image_width": 640,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "modified": true,
+      "placement_tier": "same_supercategory",
+      "rotation_angle": 2.401,
+      "same_cat_instance_count": 2,
+      "scale_factor": 1.204,
+      "source_ann_id": 22332,
+      "source_bbox": "(349, 130, 114, 92)",
+      "source_category_id": 64,
+      "source_category_name": "potted plant",
+      "source_reused": 0,
+      "source_supercategory": "furniture",
+      "source_texture_var": 4501.15,
+      "target_bbox": "(30, 109, 171, 146)",
+      "transform_policy": "coverage_like",
+      "variant": "_v0"
+    },
+    "archive_member": "000000158702.json",
+    "dataset": "COCO-CMFD",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/f070f52b043f8d2ef6a25be128b9fb4987f65e57730080b0eb2b2b711ef82eec",
+      "sha256": "f070f52b043f8d2ef6a25be128b9fb4987f65e57730080b0eb2b2b711ef82eec"
+    },
+    "editor": "copy-move",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/35c4a0a170742170d77056c499eb64c5ea3445e55b8d6e712bda67a6e4a7b7fe",
+      "sha256": "35c4a0a170742170d77056c499eb64c5ea3445e55b8d6e712bda67a6e4a7b7fe"
+    },
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000158702.jpg",
+      "sha256": "0ce6187d2816e9e7c3bfe99e0dbc298773f388743d222d6e5a61f2dff831eba1"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000158702.jpg",
+      "date_captured": "2013-11-15 01:30:28",
+      "file_name": "000000158702.jpg",
+      "flickr_url": "http://farm4.staticflickr.com/3692/9066234086_66643b417a_z.jpg",
+      "height": 427,
+      "id": 158702,
+      "license": 4,
+      "width": 640
+    },
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": {
+      "id": 4,
+      "name": "Attribution License",
+      "url": "http://creativecommons.org/licenses/by/2.0/"
+    },
+    "source_id": 158702
+  }
+]

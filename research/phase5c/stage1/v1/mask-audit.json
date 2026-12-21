@@ -1,0 +1,194 @@
+[
+  {
+    "edit": "c35442865a97c61c5c319b9e02ec123ad5be0d5748b5b6db18ce36358543b96d",
+    "mask": "936dc4edd42caa84b4b9e84f7f05b5f1a8e329f0cb4f1d67a89f178af179de15",
+    "mask_member": "training/toaster/135561_mask_segm.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 135561
+  },
+  {
+    "edit": "d0c5bdc1eec6cd81018da3181c2c69f3a27d3f8324e02393df7899b90ec4b10a",
+    "mask": "c68ca8d0b01ad69484531e49b16289917b23d241491d7835bb6c58df5dc384b4",
+    "mask_member": "training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 135561
+  },
+  {
+    "dark_pixels": 767556,
+    "different_dark_pixels": 518,
+    "different_white_pixels": 18874,
+    "edit": "25793267901b3ce8bf9260ea9a57b80e70c067938211056c4f7f2123f1332374",
+    "mask": "5d761992113ccfa4240bbe56f0f58c8e7f1620aacd4ea22b19090657278acab0",
+    "mask_member": "training/toaster/173008_mask_segm.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "native_geometry_match": true,
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 173008,
+    "white_pixels": 18876
+  },
+  {
+    "dark_pixels": 764322,
+    "different_dark_pixels": 413,
+    "different_white_pixels": 22106,
+    "edit": "9851ceea10355dd7813f686f6d9586c568878482fe2686bd91425d4846fdad12",
+    "mask": "dc9db979e3f93c7a40d85fd7b637f4b4e46c1bae23c1b70eafaab7923fedb1f7",
+    "mask_member": "training/toaster/173008_mask_bbox.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "native_geometry_match": true,
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 173008,
+    "white_pixels": 22110
+  },
+  {
+    "edit": "5f72f03d67776bf9b1a79937ff581698db5da2c45e5e8242039fe9f587f15df2",
+    "mask": "c68ca8d0b01ad69484531e49b16289917b23d241491d7835bb6c58df5dc384b4",
+    "mask_member": "training/refrigerator/135561_mask_bbox.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 135561
+  },
+  {
+    "dark_pixels": 764322,
+    "different_dark_pixels": 412,
+    "different_white_pixels": 22110,
+    "edit": "087ceae0db0cfc082cacf35fbb1196c674006b3503701e1da5e7cfbbd244871e",
+    "mask": "dc9db979e3f93c7a40d85fd7b637f4b4e46c1bae23c1b70eafaab7923fedb1f7",
+    "mask_member": "training/toaster/173008_mask_bbox.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "native_geometry_match": true,
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 173008,
+    "white_pixels": 22110
+  },
+  {
+    "dark_pixels": 767556,
+    "different_dark_pixels": 521,
+    "different_white_pixels": 18876,
+    "edit": "7e3f4c9b2e6e8459a275f23ce95025d9e2cf1556eba8d7fb0283ebfa7da22d5a",
+    "mask": "5d761992113ccfa4240bbe56f0f58c8e7f1620aacd4ea22b19090657278acab0",
+    "mask_member": "training/toaster/173008_mask_segm.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "native_geometry_match": true,
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 173008,
+    "white_pixels": 18876
+  },
+  {
+    "edit": "0abc157650cf9160a2584b8fe14014761d46ac0e4aaa14d8761b8457904e1d36",
+    "mask": "936dc4edd42caa84b4b9e84f7f05b5f1a8e329f0cb4f1d67a89f178af179de15",
+    "mask_member": "training/toaster/135561_mask_segm.png_ps_mask.png",
+    "mask_size": [
+      1024,
+      768
+    ],
+    "publisher_source_geometry": {
+      "bbox_1024": "[0, 0, 1024, 768]",
+      "height": "768",
+      "width": "1024"
+    },
+    "same_dimensions": true,
+    "semantics": "prompt mask; semantic pixel truth unreviewed",
+    "source_id": 135561
+  },
+  {
+    "black_fraction": 0.03443761791350168,
+    "geometry_match": false,
+    "gray_levels": 2,
+    "mask": "dfe4c09cbbb4f5cf07b431b668f6cb9a5107a49fedcf4269c5b7bbb03d098060",
+    "publisher_changed_color": "Black",
+    "semantics": "publisher copy-move reference; blinded review pending",
+    "source": "cg1050:16"
+  },
+  {
+    "black_fraction": 0.01870548669032678,
+    "geometry_match": false,
+    "gray_levels": 2,
+    "mask": "8070c2520b2b2aef66b7f6fb63a6cef8280a8e92f00b4665f389fc3908d50e98",
+    "publisher_changed_color": "Black",
+    "semantics": "publisher copy-move reference; blinded review pending",
+    "source": "cg1050:17"
+  },
+  {
+    "black_fraction": 0.02867440267398271,
+    "geometry_match": false,
+    "gray_levels": 2,
+    "mask": "4bfa4c0a8357604659747e45257d15c9ed06808dbbf1bfe65e1a09a7a78b570f",
+    "publisher_changed_color": "Black",
+    "semantics": "publisher copy-move reference; blinded review pending",
+    "source": "cg1050:18"
+  },
+  {
+    "black_fraction": 0.024996299521863802,
+    "geometry_match": false,
+    "gray_levels": 2,
+    "mask": "230bf02b210df5fd1efe7fb90ae1ab84563a19615092919eaaecd12d6947553a",
+    "publisher_changed_color": "Black",
+    "semantics": "publisher copy-move reference; blinded review pending",
+    "source": "cg1050:19"
+  }
+]

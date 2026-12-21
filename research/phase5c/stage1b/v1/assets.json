@@ -1,0 +1,612 @@
+[
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "JPEG",
+    "id": "COCO-CMFD/coco:164420/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000164420.jpg",
+    "phash": "63e3d3471f1415a2",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:164420/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd"
+    ],
+    "path": "data/phase5c1/expansion/members/b6418f7f1eb4c0eb168ca621a9298e36f3aff966d869869f4ec61d5e408cc0f7",
+    "phash": "63e3d3471f1c1582",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "b6418f7f1eb4c0eb168ca621a9298e36f3aff966d869869f4ec61d5e408cc0f7",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:164420/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/e7e7d87301468e4cb5f8375d2d41e96df8321101df61bd9fc0f7e0fc7fb018db",
+    "phash": "780707f8f80f3c07",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "e7e7d87301468e4cb5f8375d2d41e96df8321101df61bd9fc0f7e0fc7fb018db",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "JPEG",
+    "id": "COCO-CMFD/coco:519528/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000519528.jpg",
+    "phash": "64c40cbdedc0cccd",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "2f26824dbd3a016208ecfa9cf52d5b3414be5b81f0c587e8662f28980f190d73",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:519528",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:519528/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "2f26824dbd3a016208ecfa9cf52d5b3414be5b81f0c587e8662f28980f190d73"
+    ],
+    "path": "data/phase5c1/expansion/members/44ae435d5f27d42261032fb6ef2b50cde04901e9d60032b115f6b260acd89a19",
+    "phash": "64c40cbdedc0cccd",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "44ae435d5f27d42261032fb6ef2b50cde04901e9d60032b115f6b260acd89a19",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:519528",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:519528/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/90487ea530efa27e15535260910d4f8f6603638b5bcbe0541364a1240e622955",
+    "phash": "156a6b95946ab594",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "90487ea530efa27e15535260910d4f8f6603638b5bcbe0541364a1240e622955",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:519528",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "JPEG",
+    "id": "COCO-CMFD/coco:397773/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000397773.jpg",
+    "phash": "0ab1a570f897b552",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "20be2d0e2efe0efe0eb1534d608ebf5d9ebad36729d93541f5bf6cdfdb00e75b",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:397773",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:397773/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "20be2d0e2efe0efe0eb1534d608ebf5d9ebad36729d93541f5bf6cdfdb00e75b"
+    ],
+    "path": "data/phase5c1/expansion/members/832d1f6af1c71243be6a6c0f22291210ab98738ac9af4e85470e3f4e4e4c1132",
+    "phash": "1a99ac70f285bd52",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "832d1f6af1c71243be6a6c0f22291210ab98738ac9af4e85470e3f4e4e4c1132",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:397773",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:397773/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/d1c782ab2d0975777b3d3ffe02c719da63e04472988ee16b443d6eedfd712f7c",
+    "phash": "0c72738d8c72738d",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "d1c782ab2d0975777b3d3ffe02c719da63e04472988ee16b443d6eedfd712f7c",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:397773",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "JPEG",
+    "id": "COCO-CMFD/coco:158702/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000158702.jpg",
+    "phash": "049013dbec65df83",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "0ce6187d2816e9e7c3bfe99e0dbc298773f388743d222d6e5a61f2dff831eba1",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:158702",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:158702/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "0ce6187d2816e9e7c3bfe99e0dbc298773f388743d222d6e5a61f2dff831eba1"
+    ],
+    "path": "data/phase5c1/expansion/members/f070f52b043f8d2ef6a25be128b9fb4987f65e57730080b0eb2b2b711ef82eec",
+    "phash": "0e9010db5d6fd8c3",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "f070f52b043f8d2ef6a25be128b9fb4987f65e57730080b0eb2b2b711ef82eec",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:158702",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "COCO-CMFD",
+    "editor": "copy-move",
+    "format": "PNG",
+    "id": "COCO-CMFD/coco:158702/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher trimap; 255 target, 128 source",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/35c4a0a170742170d77056c499eb64c5ea3445e55b8d6e712bda67a6e4a7b7fe",
+    "phash": "70f00f0ff0f0930f",
+    "research_team_inspected": true,
+    "revision": "9d77efb01a19f6746422049bb2474e0f11a6677e",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "35c4a0a170742170d77056c499eb64c5ea3445e55b8d6e712bda67a6e4a7b7fe",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:158702",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "JPEG",
+    "id": "MagicBrush/coco:327726/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000327726.jpg",
+    "phash": "2a9ee5c38d709589",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "a5d987d8cecbeb57ecc73855c0bfe621037d630265c73610fc13e8d058c2010c",
+    "size": [
+      640,
+      427
+    ],
+    "source": "coco:327726",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:327726/working_source",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/fb529a69a45a1cad7d2945143470fd32c4874880458752d76eb617de1a498d0b",
+    "phash": "0ad9b6cda51a95a4",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "fb529a69a45a1cad7d2945143470fd32c4874880458752d76eb617de1a498d0b",
+    "size": [
+      500,
+      500
+    ],
+    "source": "coco:327726",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:327726/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "fb529a69a45a1cad7d2945143470fd32c4874880458752d76eb617de1a498d0b"
+    ],
+    "path": "data/phase5c1/expansion/members/9598275d652b2c8cf6f55ee304c9a316cff882b72e8ef5557495d8cdc32e1aaf",
+    "phash": "0a99f6cdb50295ac",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "9598275d652b2c8cf6f55ee304c9a316cff882b72e8ef5557495d8cdc32e1aaf",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:327726",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:327726/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/d3c70d0e9aca25df8e4e7be9d56e59b9d1d66a82c448e65c6013186501ccbea8",
+    "phash": "3ad3d63da502b584",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "d3c70d0e9aca25df8e4e7be9d56e59b9d1d66a82c448e65c6013186501ccbea8",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:327726",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "JPEG",
+    "id": "MagicBrush/coco:435242/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000435242.jpg",
+    "phash": "046f9392646d99b6",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "e24913610d083a3a100fba0bfc656a490ab3b5d4d4918c7b9c9b7756c7d745a8",
+    "size": [
+      341,
+      500
+    ],
+    "source": "coco:435242",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:435242/working_source",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/1f29a7fc99aa6212027b6e7135d1f0bb98ee82f603b34aa9bc8d7573fbc6d012",
+    "phash": "246993b66d4d9c92",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "1f29a7fc99aa6212027b6e7135d1f0bb98ee82f603b34aa9bc8d7573fbc6d012",
+    "size": [
+      500,
+      500
+    ],
+    "source": "coco:435242",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:435242/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "1f29a7fc99aa6212027b6e7135d1f0bb98ee82f603b34aa9bc8d7573fbc6d012"
+    ],
+    "path": "data/phase5c1/expansion/members/b5aff4c014e5514768a281dea7e6a66f50c082581d3a02f0a59ab3a86596ec94",
+    "phash": "01aa863d9d4b96cb",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "b5aff4c014e5514768a281dea7e6a66f50c082581d3a02f0a59ab3a86596ec94",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:435242",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:435242/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/dbe7ce541abbca88a81f009f913bd4864da593449082a861ac03990a8263f4a8",
+    "phash": "63ce9d3994316a13",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "dbe7ce541abbca88a81f009f913bd4864da593449082a861ac03990a8263f4a8",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:435242",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "JPEG",
+    "id": "MagicBrush/coco:513551/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000513551.jpg",
+    "phash": "3581d1b52369ab9a",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "847eca4acd0ac03b01809675331e4ba3104609f248cb81252fba9ae5be0a673d",
+    "size": [
+      640,
+      428
+    ],
+    "source": "coco:513551",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:513551/working_source",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/dc7a5d70c8469c3b8b7d9891e1f8cbcf4a6eada3c376574095124ed68fe66ff9",
+    "phash": "2a91d36a647446bb",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "dc7a5d70c8469c3b8b7d9891e1f8cbcf4a6eada3c376574095124ed68fe66ff9",
+    "size": [
+      500,
+      500
+    ],
+    "source": "coco:513551",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:513551/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "dc7a5d70c8469c3b8b7d9891e1f8cbcf4a6eada3c376574095124ed68fe66ff9"
+    ],
+    "path": "data/phase5c1/expansion/members/c7c97b2742a1afe4b3272f635d00127fd1cf667d930e41ea81f4cc002ebd0685",
+    "phash": "3191c3b6467c9533",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "c7c97b2742a1afe4b3272f635d00127fd1cf667d930e41ea81f4cc002ebd0685",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:513551",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "MagicBrush",
+    "editor": "DALL-E 2",
+    "format": "PNG",
+    "id": "MagicBrush/coco:513551/mask",
+    "kind": "mask",
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/844dab6a6f8829374adffead905a46dbef92e86a2b55eb34069c45afda3483ea",
+    "phash": "22a1d15aea756536",
+    "research_team_inspected": true,
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": "http://creativecommons.org/licenses/by-sa/2.0/",
+    "role": "intake",
+    "sha256": "844dab6a6f8829374adffead905a46dbef92e86a2b55eb34069c45afda3483ea",
+    "size": [
+      1024,
+      1024
+    ],
+    "source": "coco:513551",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "controlled demonstration",
+    "editor": "local lossless copy-move",
+    "format": "JPEG",
+    "id": "controlled demonstration/coco:164420/original",
+    "kind": "source",
+    "mask_semantics": null,
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/coco/000000164420.jpg",
+    "phash": "63e3d3471f1415a2",
+    "research_team_inspected": true,
+    "revision": "copy-move-v1",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "controlled demonstration",
+    "editor": "local lossless copy-move",
+    "format": "PNG",
+    "id": "controlled demonstration/coco:164420/edit",
+    "kind": "edit",
+    "mask_semantics": null,
+    "parent_digests": [
+      "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd"
+    ],
+    "path": "data/phase5c1/expansion/members/f0d08771556573706301efd9f0aa69694300b3eb85897ebed827e0ce3dba5fc7",
+    "phash": "63e3d3471f1415a2",
+    "research_team_inspected": true,
+    "revision": "copy-move-v1",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "f0d08771556573706301efd9f0aa69694300b3eb85897ebed827e0ce3dba5fc7",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  },
+  {
+    "dataset": "controlled demonstration",
+    "editor": "local lossless copy-move",
+    "format": "PNG",
+    "id": "controlled demonstration/coco:164420/mask",
+    "kind": "mask",
+    "mask_semantics": "exact RGB difference",
+    "parent_digests": [],
+    "path": "data/phase5c1/expansion/members/9bdfb210a1dd4fb18402e164a7f54b223c8f3aa3e6ba25bdab0e00ee20b1349d",
+    "phash": "7cfefefcf8400000",
+    "research_team_inspected": true,
+    "revision": "copy-move-v1",
+    "rights": "http://creativecommons.org/licenses/by/2.0/",
+    "role": "intake",
+    "sha256": "9bdfb210a1dd4fb18402e164a7f54b223c8f3aa3e6ba25bdab0e00ee20b1349d",
+    "size": [
+      640,
+      480
+    ],
+    "source": "coco:164420",
+    "training_membership": "unknown"
+  }
+]

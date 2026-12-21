@@ -1,0 +1,158 @@
+{
+  "cocoglide:131938": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/tie_131938.png",
+      "sha256": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_131938_up.png",
+      "sha256": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/tie_131938_mask.png",
+      "sha256": "65cfba1cc170cb0fe87dc13efbf1f0b9884400bc87d7533288edd59adc42ea5b",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "cocoglide:125062": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/teddy bear_125062.png",
+      "sha256": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_125062_up.png",
+      "sha256": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/teddy bear_125062_mask.png",
+      "sha256": "6e16a2056a35114d390261d0b604c372b5b0bc22e35c00addda574692a78c717",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "cocoglide:116362": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/spoon_116362.png",
+      "sha256": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_116362_up.png",
+      "sha256": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/spoon_116362_mask.png",
+      "sha256": "b82ea0bfe38bbec52e97c26e41ee1f1e11a640bb9349d1e232615187808c4815",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "cocoglide:129054": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/zebra_129054.png",
+      "sha256": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_129054_up.png",
+      "sha256": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/zebra_129054_mask.png",
+      "sha256": "00d307fe11d98dd0e8a9490f95ca20f24d7aee774df3dc5e7b0367b18db268f6",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "cocoglide:104612": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/broccoli_104612.png",
+      "sha256": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_104612_up.png",
+      "sha256": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/broccoli_104612_mask.png",
+      "sha256": "3ed0183fa095772a88f9937f86de459cf5529f1aa4463b638715a235aca30014",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "cocoglide:107554": {
+    "matched_source_control": {
+      "path": "data/local_edit_benchmark/real/surfboard_107554.png",
+      "sha256": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "edit": {
+      "path": "data/local_edit_benchmark/fake/glide_inpainting_val2017_107554_up.png",
+      "sha256": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "publisher_mask": {
+      "path": "data/local_edit_benchmark/mask/surfboard_107554_mask.png",
+      "sha256": "f495d20c346e6e80c4846af5504d4316de69f6760244c24a7becf2de093f20f0",
+      "size": [
+        256,
+        256
+      ]
+    }
+  }
+}

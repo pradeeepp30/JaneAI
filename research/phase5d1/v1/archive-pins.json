@@ -1,0 +1,8 @@
+{
+  "phase5b7/v1/spatial.csv": "4d945d7ef7bd0e2afda3a502b3f8b44e90dd09aad1072a0af0d70b3dcb661552",
+  "phase5b7/v1/measured-cost.csv": "c901345ffdf4fa3d3eaffbbd002fbdf8843a880439d75a0140c101dc6519f411",
+  "phase5b4/v1/scale-resources.csv": "1e6f2ef98e67c2ec38a7127efbe8acbd5743cb94fedd1031560a551d3ffa42b2",
+  "phase5b4/v1/direct-timing.json": "3724f6d544ff635b19d6fb1621b394b553733d2fd54822c71549afc7eb295e48",
+  "phase5b4/v1/per-image.csv": "c7ded36de7821e6a7f61dd0d10d12d9ab0e5e18e0c99b975998ae80aecec1b97",
+  "phase5b2/v1/cv-predictions.json": "22ca5f8c70f267b7474c47aa831e6779e50e0062c4540d2f752f288afc1f8c5f"
+}

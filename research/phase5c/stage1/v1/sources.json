@@ -1,0 +1,116 @@
+[
+  {
+    "assessment": "Training split only; CC BY-SA 4.0 with underlying COCO photo conditions. Per-photo creators unresolved. Spliced SD2 outputs and inpainting request masks. Common COCO parent pool with development and detector training.",
+    "source": "TGIF",
+    "task": "local generative edits",
+    "url": "https://github.com/IDLabMedia/tgif-dataset/tree/fc5c557bd1a2d49a5dabc3676a54cfc44798f4ea"
+  },
+  {
+    "assessment": "Photo license indexed individually in val2017 annotation records. Public 640px renditions for both training sources; one 1024px Flickr photo. Creator identity unresolved. Preserve photo ID across all derivatives.",
+    "source": "COCO",
+    "task": "TGIF source lineage",
+    "url": "https://cocodataset.org/#termsofuse"
+  },
+  {
+    "assessment": "Four per-item CC0 publisher hashes verified; make/model and EXIF captured. Contributors supply sample raws. Device, scene, prior publication and training membership need review. Native RAW is outside the frozen JPEG/PNG spatial comparison.",
+    "source": "raw.pixls.us",
+    "task": "camera controls",
+    "url": "https://raw.pixls.us/json/getrepository.php"
+  },
+  {
+    "assessment": "CC BY 4.0. Version 2 publisher spreadsheet links original, copy-move and binary reference mask. Four grayscale groups acquired. Native geometry mismatch across all four masks. Repeated scene labels require linkage review.",
+    "source": "CG-1050",
+    "task": "traditional copy-move",
+    "url": "https://data.mendeley.com/datasets/dk84bmnyw9/2"
+  },
+  {
+    "assessment": "DALL-E 2 edits paired with source news imagery. Publisher request process; underlying photo rights, donor links and actual mask semantics require review.",
+    "source": "AutoSplice",
+    "task": "modern local edits",
+    "url": "https://github.com/shanface33/AutoSplice_Dataset"
+  },
+  {
+    "assessment": "Real-life source/edit pairs and separate synthetic collection. Internet photo rights and source linkage unresolved; documented upstream use in CAT-Net, and prior JANE probes.",
+    "source": "IMD2020",
+    "task": "traditional local edits",
+    "url": "https://openaccess.thecvf.com/content_WACVW_2020/papers/w4/Novozamsky_IMD2020_A_Large-Scale_Annotated_Dataset_Tailored_for_Detecting_Manipulated_Images_WACVW_2020_paper.pdf"
+  },
+  {
+    "assessment": "Legacy manipulation benchmark; published CASIA v2 training exposure for CAT-Net and TruFor. Original access and item-level rights unverified. Revised third-party masks have separate provenance.",
+    "source": "CASIA",
+    "task": "traditional local edits",
+    "url": "https://doi.org/10.1109/ChinaSIP.2013.6625374"
+  },
+  {
+    "assessment": "Generated copy-move, splicing, removal and morphing; trace source and donor COCO IDs. Dataset availability alone supplies neither photo attribution nor independent mask review. COCO exposure.",
+    "source": "DEFACTO",
+    "task": "synthetic local edits",
+    "url": "https://defactodataset.github.io/"
+  },
+  {
+    "assessment": "NIST registration and data-use terms; provenance journals and task-specific reference resources depend on release. No registered access or agreement accepted.",
+    "source": "OpenMFC",
+    "task": "multi-task media forensics",
+    "url": "https://mfc.nist.gov/"
+  },
+  {
+    "assessment": "Research/noncommercial source RAW imagery. Device and scene grouping required. CompRAISE is a documented CAT-Net training source. Check exact source IDs before any independent claim.",
+    "source": "RAISE",
+    "task": "camera controls",
+    "url": "https://loki.disi.unitn.it/RAISE/download.html"
+  },
+  {
+    "assessment": "Publisher study documents repeated scenes and camera devices. Historical download endpoint could not be verified. Per-item rights and model membership unresolved.",
+    "source": "Dresden",
+    "task": "camera controls",
+    "url": "https://www.tandfonline.com/doi/abs/10.1080/15567281.2010.531500"
+  },
+  {
+    "assessment": "Dataset CC BY 4.0. Multi-turn edits from COCO source images. Group entire edit chains, trace original photo credit, separate edit instructions from verified boundaries. COCO overlap possible.",
+    "source": "MagicBrush",
+    "task": "modern edits",
+    "url": "https://github.com/OSU-NLP-Group/MagicBrush/blob/main/LICENSE"
+  },
+  {
+    "assessment": "LICENSE_DATA CC BY-NC-ND 4.0; Open Images sources need per-photo credit. Prompt and edit pairs lack independent changed-pixel certification. Group multi-turn/source chains. No staged media.",
+    "source": "Pico-Banana",
+    "task": "modern edits",
+    "url": "https://github.com/apple-aiml-research/pico-banana-400k"
+  },
+  {
+    "assessment": "CC BY-NC-SA 4.0 plus additional terms; no download. Separate generator and photographic/source provenance; class, prompt and generator are insufficient to exclude upstream overlap.",
+    "source": "GenImage",
+    "task": "whole-image synthetic origin",
+    "url": "https://github.com/GenImage-Dataset/GenImage/blob/main/License"
+  },
+  {
+    "assessment": "Request-based access with terms. Source/target video and person connections, consent scope and face eligibility required. No agreement or download.",
+    "source": "FaceForensics++",
+    "task": "facial integrity",
+    "url": "https://github.com/ondyari/FaceForensics"
+  },
+  {
+    "assessment": "Investigate provenance of RAISE-derived controls, manipulation maps and derivatives. RAISE exposure, rights and native masks need adjudication.",
+    "source": "Realistic tampering (Korus)",
+    "task": "traditional edits",
+    "url": "https://www.pkorus.pl/downloads/dataset-realistic-tampering"
+  },
+  {
+    "assessment": "Publisher names FantasticReality, CASIA v2, IMD2020, TampCOCO and CompRAISE. Corpus-level warning only unless individual membership demonstrated.",
+    "source": "CAT-Net",
+    "task": "upstream training audit",
+    "url": "https://github.com/mjkwon2021/CAT-Net"
+  },
+  {
+    "assessment": "Training directions list CASIA, tampCOCO and compRAISE. Individual image membership remains unknown without training hashes. FUSED So-Fake, DDA, B-Free and GenD item-level exclusion lists unavailable for this batch.",
+    "source": "TruFor",
+    "task": "upstream training audit",
+    "url": "https://github.com/grip-unina/TruFor/blob/main/TruFor_train_test/README.md"
+  },
+  {
+    "assessment": "Publisher maps fused_sofake.pth to So-Fake-Set training. Its source pools include public imagery. Exact item-level membership is unverified; audit original scene IDs as well as released synthetic derivatives.",
+    "source": "FUSED So-Fake",
+    "task": "upstream training audit",
+    "url": "https://github.com/AntonNuzhdin/FUSED"
+  }
+]

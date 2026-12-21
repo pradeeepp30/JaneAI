@@ -1,0 +1,18 @@
+{
+  "role": "nonfinal-intake",
+  "capture_id": "",
+  "source_capture_id": "",
+  "scene_id": "",
+  "device_id": "",
+  "operator_id": "",
+  "captured_at": "",
+  "rights": "",
+  "consent_file": "",
+  "original_file": "",
+  "camera_model": "",
+  "processing_history": "",
+  "subject_scope": "",
+  "subject_ids": [],
+  "donor_source_ids": [],
+  "operation": "capture"
+}

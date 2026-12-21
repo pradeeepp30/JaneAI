@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "MagicBrush",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/9598275d652b2c8cf6f55ee304c9a316cff882b72e8ef5557495d8cdc32e1aaf",
+      "sha256": "9598275d652b2c8cf6f55ee304c9a316cff882b72e8ef5557495d8cdc32e1aaf"
+    },
+    "editor": "DALL-E 2",
+    "instruction": "change the table for a dog",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/d3c70d0e9aca25df8e4e7be9d56e59b9d1d66a82c448e65c6013186501ccbea8",
+      "sha256": "d3c70d0e9aca25df8e4e7be9d56e59b9d1d66a82c448e65c6013186501ccbea8"
+    },
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "offset": 0,
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000327726.jpg",
+      "sha256": "a5d987d8cecbeb57ecc73855c0bfe621037d630265c73610fc13e8d058c2010c"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000327726.jpg",
+      "date_captured": "2013-11-21 22:26:37",
+      "file_name": "000000327726.jpg",
+      "flickr_url": "http://farm8.staticflickr.com/7030/6712861483_d6ff835193_z.jpg",
+      "height": 427,
+      "id": 327726,
+      "license": 5,
+      "width": 640
+    },
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": {
+      "id": 5,
+      "name": "Attribution-ShareAlike License",
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "row_group": 0,
+    "source_id": 327726,
+    "turn": 1,
+    "working_source": {
+      "path": "data/phase5c1/expansion/members/fb529a69a45a1cad7d2945143470fd32c4874880458752d76eb617de1a498d0b",
+      "sha256": "fb529a69a45a1cad7d2945143470fd32c4874880458752d76eb617de1a498d0b"
+    }
+  },
+  {
+    "dataset": "MagicBrush",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/b5aff4c014e5514768a281dea7e6a66f50c082581d3a02f0a59ab3a86596ec94",
+      "sha256": "b5aff4c014e5514768a281dea7e6a66f50c082581d3a02f0a59ab3a86596ec94"
+    },
+    "editor": "DALL-E 2",
+    "instruction": "leave only words on the page",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/dbe7ce541abbca88a81f009f913bd4864da593449082a861ac03990a8263f4a8",
+      "sha256": "dbe7ce541abbca88a81f009f913bd4864da593449082a861ac03990a8263f4a8"
+    },
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "offset": 1,
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000435242.jpg",
+      "sha256": "e24913610d083a3a100fba0bfc656a490ab3b5d4d4918c7b9c9b7756c7d745a8"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000435242.jpg",
+      "date_captured": "2013-11-17 00:51:37",
+      "file_name": "000000435242.jpg",
+      "flickr_url": "http://farm2.staticflickr.com/1166/757041630_b54df2bb76_z.jpg",
+      "height": 500,
+      "id": 435242,
+      "license": 4,
+      "width": 341
+    },
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": {
+      "id": 4,
+      "name": "Attribution License",
+      "url": "http://creativecommons.org/licenses/by/2.0/"
+    },
+    "row_group": 0,
+    "source_id": 435242,
+    "turn": 1,
+    "working_source": {
+      "path": "data/phase5c1/expansion/members/1f29a7fc99aa6212027b6e7135d1f0bb98ee82f603b34aa9bc8d7573fbc6d012",
+      "sha256": "1f29a7fc99aa6212027b6e7135d1f0bb98ee82f603b34aa9bc8d7573fbc6d012"
+    }
+  },
+  {
+    "dataset": "MagicBrush",
+    "edit": {
+      "path": "data/phase5c1/expansion/members/c7c97b2742a1afe4b3272f635d00127fd1cf667d930e41ea81f4cc002ebd0685",
+      "sha256": "c7c97b2742a1afe4b3272f635d00127fd1cf667d930e41ea81f4cc002ebd0685"
+    },
+    "editor": "DALL-E 2",
+    "instruction": "leave only the scissor on  the cup",
+    "mask": {
+      "path": "data/phase5c1/expansion/members/844dab6a6f8829374adffead905a46dbef92e86a2b55eb34069c45afda3483ea",
+      "sha256": "844dab6a6f8829374adffead905a46dbef92e86a2b55eb34069c45afda3483ea"
+    },
+    "mask_semantics": "publisher input mask; polarity and actual changed region require review",
+    "offset": 3,
+    "original": {
+      "path": "data/phase5c1/expansion/coco/000000513551.jpg",
+      "sha256": "847eca4acd0ac03b01809675331e4ba3104609f248cb81252fba9ae5be0a673d"
+    },
+    "photo": {
+      "coco_url": "http://images.cocodataset.org/train2017/000000513551.jpg",
+      "date_captured": "2013-11-24 13:01:26",
+      "file_name": "000000513551.jpg",
+      "flickr_url": "http://farm2.staticflickr.com/1023/1472899257_65a7c71d59_z.jpg",
+      "height": 428,
+      "id": 513551,
+      "license": 5,
+      "width": 640
+    },
+    "revision": "6c254560879df7851233ea0fd2ae2a62764d0ef2",
+    "rights": {
+      "id": 5,
+      "name": "Attribution-ShareAlike License",
+      "url": "http://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "row_group": 0,
+    "source_id": 513551,
+    "turn": 1,
+    "working_source": {
+      "path": "data/phase5c1/expansion/members/dc7a5d70c8469c3b8b7d9891e1f8cbcf4a6eada3c376574095124ed68fe66ff9",
+      "sha256": "dc7a5d70c8469c3b8b7d9891e1f8cbcf4a6eada3c376574095124ed68fe66ff9"
+    }
+  }
+]

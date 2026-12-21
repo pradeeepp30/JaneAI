@@ -1,0 +1,54 @@
+{
+  "historical": [],
+  "history_digests": 235,
+  "new_neighbors": [
+    {
+      "a": "COCO-CMFD/coco:164420/original",
+      "b": "COCO-CMFD/coco:164420/edit",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "COCO-CMFD/coco:164420/original",
+      "b": "controlled demonstration/coco:164420/original",
+      "exact": true,
+      "same_component": true
+    },
+    {
+      "a": "COCO-CMFD/coco:164420/original",
+      "b": "controlled demonstration/coco:164420/edit",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "COCO-CMFD/coco:164420/edit",
+      "b": "controlled demonstration/coco:164420/original",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "COCO-CMFD/coco:164420/edit",
+      "b": "controlled demonstration/coco:164420/edit",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "COCO-CMFD/coco:519528/original",
+      "b": "COCO-CMFD/coco:519528/edit",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "MagicBrush/coco:327726/working_source",
+      "b": "MagicBrush/coco:327726/edit",
+      "exact": false,
+      "same_component": true
+    },
+    {
+      "a": "controlled demonstration/coco:164420/original",
+      "b": "controlled demonstration/coco:164420/edit",
+      "exact": false,
+      "same_component": true
+    }
+  ]
+}

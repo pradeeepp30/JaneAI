@@ -1,0 +1,322 @@
+{
+  "production": {
+    "n": 68,
+    "fpr": 0.0,
+    "recall": 0.5882352941176471,
+    "coverage": 1.0
+  },
+  "reference": {
+    "n": 136,
+    "coverage": 1.0,
+    "auc": 0.9721020761245674,
+    "brier": 0.05080927030482848,
+    "recall": 0.8529411764705882,
+    "fpr": 0.014705882352941176,
+    "matched_n": 68,
+    "descriptive_recall_at_production_fpr": 0.9411764705882353,
+    "fresh_cut": 0.8244859684029645,
+    "probe_predictions": [
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.05950314062700267,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.023100867627634473,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.0346122747423091,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.9231013301278145,
+        "flag": true
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.9531118817713775,
+        "flag": true
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.9964661183954625,
+        "flag": true
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.09532109974444684,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.23622541050358686,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.1009586541870727,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.7677533821928074,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.6936756456343615,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.9436197182905525,
+        "flag": true
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.004047649409309853,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.006537925309356203,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.010756093947736137,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.6890911047622746,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.7356676298421974,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.7314181489189797,
+        "flag": false
+      }
+    ]
+  },
+  "additive": {
+    "n": 136,
+    "coverage": 1.0,
+    "auc": 0.9764273356401384,
+    "brier": 0.049145826092144844,
+    "recall": 0.8088235294117647,
+    "fpr": 0.014705882352941176,
+    "matched_n": 68,
+    "descriptive_recall_at_production_fpr": 0.9411764705882353,
+    "fresh_cut": 0.8212456670564233,
+    "probe_predictions": [
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.08115518348113407,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.02615317260465078,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.046515481184778565,
+        "flag": false
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.9388669803169907,
+        "flag": true
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.9668462859584187,
+        "flag": true
+      },
+      {
+        "family": 208901,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.9940248947232847,
+        "flag": true
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.08743485885868764,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.2754042947286947,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.11989223623309482,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.7585777426912534,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.6658528677843646,
+        "flag": false
+      },
+      {
+        "family": 525322,
+        "exposure": "historical production evaluation",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.9366288341447416,
+        "flag": true
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 0,
+        "forecast": 0.0032113865805812342,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 0,
+        "forecast": 0.005520974375972332,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 0,
+        "forecast": 0.017515715252965015,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "native",
+        "edit": 1,
+        "forecast": 0.6609233166315517,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "resize_png",
+        "edit": 1,
+        "forecast": 0.718827617426997,
+        "flag": false
+      },
+      {
+        "family": 553094,
+        "exposure": "new to screened development ledgers; upstream unknown",
+        "arm": "jpeg85",
+        "edit": 1,
+        "forecast": 0.7625512033622629,
+        "flag": false
+      }
+    ]
+  }
+}

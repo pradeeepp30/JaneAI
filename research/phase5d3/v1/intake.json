@@ -1,0 +1,35 @@
+[
+  {
+    "real": "real/airplane_208901.png",
+    "fake": "fake/glide_inpainting_val2017_208901_up.png",
+    "mask": "mask/airplane_208901_mask.png",
+    "prompt": "airplane",
+    "id": 208901,
+    "license": "CC BY 2.0",
+    "editor": "GLIDE",
+    "review": "publisher mask only",
+    "exposure": "new to screened development ledgers; upstream unknown"
+  },
+  {
+    "real": "real/airplane_525322.png",
+    "fake": "fake/glide_inpainting_val2017_525322_up.png",
+    "mask": "mask/airplane_525322_mask.png",
+    "prompt": "airplane",
+    "id": 525322,
+    "license": "CC BY 2.0",
+    "editor": "GLIDE",
+    "review": "publisher mask only",
+    "exposure": "historical production evaluation"
+  },
+  {
+    "real": "real/airplane_553094.png",
+    "fake": "fake/glide_inpainting_val2017_553094_up.png",
+    "mask": "mask/airplane_553094_mask.png",
+    "prompt": "airplane",
+    "id": 553094,
+    "license": "CC BY 2.0",
+    "editor": "GLIDE",
+    "review": "publisher mask only",
+    "exposure": "new to screened development ledgers; upstream unknown"
+  }
+]

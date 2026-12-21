@@ -1,0 +1,53 @@
+{
+  "component_states": {
+    "quarantine": 32
+  },
+  "custodian": null,
+  "distinct_expansion_bytesets": 26,
+  "expansion_records": 27,
+  "independent_reviewer": null,
+  "local_integrity": {
+    "final": {
+      "negative": 0,
+      "negative_deficit": 153,
+      "positive": 0,
+      "positive_deficit": 171,
+      "unique": 0
+    },
+    "fit": {
+      "negative": 0,
+      "negative_deficit": 120,
+      "positive": 0,
+      "positive_deficit": 120,
+      "unique": 0
+    },
+    "threshold": {
+      "negative": 0,
+      "negative_deficit": 120,
+      "positive": 0,
+      "positive_deficit": 120,
+      "unique": 0
+    },
+    "validation": {
+      "negative": 0,
+      "negative_deficit": 153,
+      "positive": 0,
+      "positive_deficit": 171,
+      "unique": 0
+    }
+  },
+  "previous_assets": 47,
+  "provisional_components": 32,
+  "spatial_admitted": {
+    "JPEG": {
+      "1_to_5_percent": 0,
+      "above_5_percent": 0,
+      "below_1_percent": 0
+    },
+    "PNG": {
+      "1_to_5_percent": 0,
+      "above_5_percent": 0,
+      "below_1_percent": 0
+    }
+  }
+}
