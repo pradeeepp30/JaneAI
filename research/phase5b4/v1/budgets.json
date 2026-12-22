@@ -1,0 +1,35 @@
+[
+  {
+    "ceiling": 0.01,
+    "eligible": 7,
+    "best": {
+      "model": "trufor",
+      "arm": "tiles",
+      "policy": "hann",
+      "mean_iou": 0.11226790745901734,
+      "benign": 0.006757100423177083
+    }
+  },
+  {
+    "ceiling": 0.02,
+    "eligible": 14,
+    "best": {
+      "model": "trufor",
+      "arm": "tiles",
+      "policy": "scale_max",
+      "mean_iou": 0.13347927680961016,
+      "benign": 0.019823710123697918
+    }
+  },
+  {
+    "ceiling": 0.05,
+    "eligible": 15,
+    "best": {
+      "model": "fused_sofake",
+      "arm": "tiles",
+      "policy": "scale_intersection",
+      "mean_iou": 0.39234723544634953,
+      "benign": 0.0428314208984375
+    }
+  }
+]

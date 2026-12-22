@@ -1,0 +1,16 @@
+{
+  "camera": {
+    "path": "data/phase5b4/b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a.png",
+    "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/camera.png",
+    "license": "CC0",
+    "partition": "development"
+  },
+  "brick": {
+    "path": "data/phase5b4/7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf.png",
+    "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/brick.png",
+    "license": "CC0",
+    "partition": "development"
+  }
+}

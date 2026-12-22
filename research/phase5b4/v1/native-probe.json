@@ -1,0 +1,30 @@
+{
+  "spec": "f076e5a7dfb49b6bc76bec2a391f378151bc98cb021f5c64598ddced22ee68dd",
+  "key": "42d096bd0d09a0348b7343daa3b8007f9dd9a78f43e9ebd8fe9786371d072fb7",
+  "family": "gptimage1:omniedit_attribute_modification_task_attr_mod_color_139193",
+  "baseline_input": [
+    1024,
+    683
+  ],
+  "requested": [
+    1152,
+    768
+  ],
+  "reference": "unavailable",
+  "status": "completed",
+  "seconds": 2.1340105999988737,
+  "allocated": 1936417792,
+  "reserved": 2097152000,
+  "executed": [
+    1152,
+    768
+  ],
+  "path": "C:\\Users\\prade\\.t3\\projects\\dfd\\results\\phase5b4\\native\\f076e5a7dfb49b6bc76bec2a391f378151bc98cb021f5c64598ddced22ee68dd.npz",
+  "sha256": "356352ddca2b85ce98582ee634b9cb21c10dc9ea4b9c473a38890d669f11f2f2",
+  "mean_abs_delta": 0.07633024454116821,
+  "max_abs_delta": 0.46935057640075684,
+  "native_response": [
+    1152,
+    768
+  ]
+}
