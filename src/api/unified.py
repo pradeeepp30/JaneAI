@@ -19,7 +19,7 @@ from src.models.calibration import apply_calibration
 from src.models.combined import FACE_ARCHITECTURES, WHOLE_ARCHITECTURES, apply_combined, read_combined
 from src.models.fusion import classify_verdict
 from src.models.registry import load_app_config
-from src.models.wrapper import ModelWrapper
+from src.api.runtime import WorkerClassifier
 from src.models.execution import execute, finish_records
 from src.utils.privacy import safe_error
 from src.models.assessment import dimensions
@@ -39,7 +39,7 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         torch.backends.cudnn.allow_tf32 = False
         artifact = read_combined(allow_missing=True)
         cfg = load_app_config()
-        face_artifact, _ = current_calibration()
+        check_cancel(job)
         event(job, "Decoding input for whole-image and face checks", .03)
         quantization = None
         file_properties = None
@@ -51,7 +51,9 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
                 quantization = file_properties["jpeg_quantization_mean"]
             frames = [oriented]
             if options.scan_mode != "quick":
-                local_input = oriented.copy()
+                local_input = oriented
+                if max(oriented.size) > 1600:
+                    frames = [oriented.copy()]
                 if file_properties["mime_type"] == "image/jpeg":
                     jpeg_content = content
             event(job, "Inspected original metadata, fingerprints and Content Credentials", .04)
@@ -61,12 +63,13 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
                 max_file_size_mb=cfg.video.max_file_size_mb, max_duration_sec=cfg.video.max_duration_sec)
             frames, timestamps, frame_indices, duration = sampled.frames, sampled.timestamps_sec, sampled.frame_indices, sampled.duration_sec
         content = b""
-        detector = FaceDetector(**asdict(cfg.face_detection))
+        detector = None if options.scan_mode == "quick" else FaceDetector(**asdict(cfg.face_detection))
         faces, face_frames = [], []
         quick = options.scan_mode == "quick"
         for i, frame in enumerate(frames):
             check_cancel(job)
-            frame.thumbnail((1600, 1600))
+            if max(frame.size) > 1600:
+                frame.thumbnail((1600, 1600))
             detected = [] if quick else detector.detect_faces(frame)
             faces.extend(detected)
             face_frames.extend([i] * len(detected))
@@ -94,13 +97,21 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
             wrapper = wrappers.get(spec.name)
             try:
                 if wrapper is None or wrapper.spec != spec:
-                    wrapper = ModelWrapper(spec)
+                    wrapper = WorkerClassifier(spec)
                     wrappers[spec.name] = wrapper
                 def progress(done, total):
                     check_cancel(job)
                     event(job, f"{spec.name}: analyzed {done}/{total} regions", .22 + .6*(index+done/total)/max(1,len(specs)))
                 started_model = time.monotonic()
-                values = execute(wrapper, targets, job, progress, check_cancel, wrappers)
+                if isinstance(wrapper, WorkerClassifier):
+                    wrapper.cancel_check = lambda: check_cancel(job)
+                    wrapper.fallback_cache = wrappers
+                try:
+                    values = execute(wrapper, targets, job, progress, check_cancel, wrappers)
+                finally:
+                    if isinstance(wrapper, WorkerClassifier):
+                        wrapper.cancel_check = None
+                        wrapper.fallback_cache = None
                 active[spec.name] = wrapper
                 entry = job["detector_runs"][spec.name]
                 telemetry[spec.name] = {"device": entry["device"], "seconds": time.monotonic() - started_model,
@@ -117,7 +128,9 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         job["phase"] = "aggregating_results"
         evidence, crops, frame_results, frame_details = [], [], [], []
         frame_predictions = []
+        face_artifact = current_calibration()[0] if face_scores else None
         for i, frame in enumerate(frames):
+            check_cancel(job)
             indices = [j for j, frame_index in enumerate(face_frames) if frame_index == i]
             raw = {name: values[i] for name, values in global_scores.items()}
             raw.update({name: max(values[j] for j in indices) for name, values in face_scores.items()} if indices else {})
@@ -189,6 +202,7 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
             "aggregation_note": "Each frame combines whole-image scores with the maximum score across detected faces. Video uses the selected frame aggregation. No-face inputs retain the whole-image check."}
         from src.api.local_edits import check_local_edits, attach_local_evidence
         measurements = {}
+        check_cancel(job)
         if quick:
             result["local_edits"] = {"status": "not_run", "message": "Local detection is skipped in Quick Scan.",
                                      "limitations": "Run Deep Scan to collect local manipulation evidence."}
@@ -198,6 +212,7 @@ def run_combined_analysis(job: dict, content: bytes, suffix: str, options: Optio
         if file_properties is not None and not quick:
             from src.api.image_evidence import attach_image_evidence
             attach_image_evidence(job, result, local_input, measurements, jpeg_content)
+            check_cancel(job)
             from src.models.source_attribution import attribute_source
             event(job, "Checking generator family", .98)
             file_properties["source_attribution"] = attribute_source(

@@ -32,7 +32,10 @@ def run_advanced_check(job:dict,image:Image.Image, measurements:dict|None=None)-
     profile=read_edit_ensemble()
     old=read_local_profile()
     if profile['trufor_profile']!=old['profile_id']:raise ValueError('TruFor preprocessing/profile changed after fitting the advanced stack')
-    preview=image.convert('RGB').copy();preview.thumbnail((640,640))
+    preview = image if image.mode == 'RGB' else image.convert('RGB')
+    if max(preview.size) > 640:
+        preview = preview.copy()
+        preview.thumbnail((640,640))
     def png(value):
         b=io.BytesIO();value.save(b,format='PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
     def map_png(values):
@@ -60,7 +63,9 @@ def run_advanced_check(job:dict,image:Image.Image, measurements:dict|None=None)-
                        status="running_inference")
             job["phase"] = "running_inference"
             started = time.perf_counter()
+            check_cancel(job)
             result=predict_edit(detector,image)
+            check_cancel(job)
             run.update(inference_seconds=time.perf_counter()-started, raw_score=result["score"],
                        preprocessing={"original_size":list(image.size),"analyzed_size":result["analyzed_size"]})
             if name == "trufor" and measurements is not None:

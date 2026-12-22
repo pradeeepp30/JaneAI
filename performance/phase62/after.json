@@ -1,0 +1,1016 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "torch": "2.2.2+cu121",
+  "threads": 8,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "records": [
+    {
+      "mode": "quick",
+      "index": 0,
+      "elapsed": 8.329128399956971,
+      "admission": 0.39753899996867403,
+      "rss": 3887022080,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.08411530003650114,
+            "module_to": 1.7390658000367694,
+            "offload": 0.939010199974291,
+            "assessment": 3.860000288113952e-05,
+            "postprocess": 0.0021986000356264412
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 0,
+          "worker": 7.922000000020489,
+          "load": 5.7194721000269055,
+          "inference": 1.0219023000681773,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "quick",
+      "index": 1,
+      "elapsed": 1.2793905999860726,
+      "admission": 0.026930799998808652,
+      "rss": 2473992192,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.011057100025936961,
+            "module_to": 0.5683723000111058,
+            "offload": 0.07611739996355027,
+            "assessment": 3.940000897273421e-05,
+            "postprocess": 0.00018720002844929695
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.2190000000409782,
+          "load": 0.5661025000154041,
+          "inference": 0.4978172999690287,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "quick",
+      "index": 2,
+      "elapsed": 1.305225700023584,
+      "admission": 0.05724290001671761,
+      "rss": 2480787456,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.011465399991720915,
+            "module_to": 0.5809537000022829,
+            "offload": 0.04346720001194626,
+            "assessment": 3.2599957194179296e-05,
+            "postprocess": 0.00016009999671950936
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.2189999999827705,
+          "load": 0.5769832999794744,
+          "inference": 0.4965602000011131,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "quick",
+      "index": 3,
+      "elapsed": 1.2877703999984078,
+      "admission": 0.041897399991285056,
+      "rss": 2480881664,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.010045800008811057,
+            "module_to": 0.5702571999863721,
+            "offload": 0.040967300010379404,
+            "assessment": 3.3999967854470015e-05,
+            "postprocess": 0.000145500001963228
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.202999999979511,
+          "load": 0.5703860000357963,
+          "inference": 0.4972970999660902,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "batch",
+      "index": 0,
+      "elapsed": 2.536282500019297,
+      "admission": 0.058646999998018146,
+      "rss": 2481954816,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.010498299961909652,
+            "module_to": 0.5206016000011005,
+            "offload": 0.03606050001690164,
+            "assessment": 3.17999511025846e-05,
+            "postprocess": 0.00019669998437166214
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.1560000000172295,
+          "load": 0.5201997999683954,
+          "inference": 0.49689609999768436,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        },
+        {
+          "stages": {
+            "inspect": 0.010960300045553595,
+            "module_to": 0.5085855000652373,
+            "offload": 0.03866800002288073,
+            "assessment": 2.9399991035461426e-05,
+            "postprocess": 0.00014489999739453197
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.125,
+          "load": 0.5049672999884933,
+          "inference": 0.49595270003192127,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "batch",
+      "index": 1,
+      "elapsed": 2.3928760000271723,
+      "admission": 0.07945150003070012,
+      "rss": 2482049024,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.011490700009744614,
+            "module_to": 0.5079798999940977,
+            "offload": 0.03605230001267046,
+            "assessment": 4.4000043999403715e-05,
+            "postprocess": 0.0001488000270910561
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.125,
+          "load": 0.50846979994094,
+          "inference": 0.4955114000476897,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        },
+        {
+          "stages": {
+            "inspect": 0.011095100024249405,
+            "module_to": 0.5048184000188485,
+            "offload": 0.03180450003128499,
+            "assessment": 3.2299954909831285e-05,
+            "postprocess": 0.00014899997040629387
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.125,
+          "load": 0.5018013000371866,
+          "inference": 0.4959948000032455,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "batch",
+      "index": 2,
+      "elapsed": 2.5852360000135377,
+      "admission": 0.08302070002537221,
+      "rss": 2482122752,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.010559699963778257,
+            "module_to": 0.5769956000731327,
+            "offload": 0.0926192999468185,
+            "assessment": 3.330002073198557e-05,
+            "postprocess": 0.00015439995331689715
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.25,
+          "load": 0.577575400006026,
+          "inference": 0.497282299969811,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        },
+        {
+          "stages": {
+            "inspect": 0.009485499991569668,
+            "module_to": 0.5172286999877542,
+            "offload": 0.03474849998019636,
+            "assessment": 3.4100026823580265e-05,
+            "postprocess": 0.00016900000628083944
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.1410000000032596,
+          "load": 0.5157933000009507,
+          "inference": 0.4969989999663085,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "batch",
+      "index": 3,
+      "elapsed": 2.4079991999897175,
+      "admission": 0.05730119999498129,
+      "rss": 2482159616,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.011339900025632232,
+            "module_to": 0.5226147000794299,
+            "offload": 0.025100799975916743,
+            "assessment": 1.9400031305849552e-05,
+            "postprocess": 0.00021319999359548092
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.125,
+          "load": 0.5244599000434391,
+          "inference": 0.4974471000605263,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        },
+        {
+          "stages": {
+            "inspect": 0.01112380000995472,
+            "module_to": 0.5149317999603227,
+            "offload": 0.03004260006127879,
+            "assessment": 2.770003629848361e-05,
+            "postprocess": 0.00015819998225197196
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Uncertain",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [
+              "Quick Scan provides preliminary whole-image evidence only."
+            ],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ]
+            },
+            "local": {
+              "score": null,
+              "review_required": null,
+              "status": "not_run"
+            },
+            "maps": {}
+          },
+          "signature": "f6380ba6913fb77e3ed4c53594f2c082f87101108f51d0177c5279d4e4a71fb0",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 1.1089999999967404,
+          "load": 0.5122679000487551,
+          "inference": 0.4974237999995239,
+          "allocated": 1256014336,
+          "reserved": 1264582656
+        }
+      ]
+    },
+    {
+      "mode": "deep",
+      "index": 0,
+      "elapsed": 68.19386490003671,
+      "admission": 0.03700360003858805,
+      "rss": 7509344256,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.011192800011485815,
+            "module_to": 4.688385700050276,
+            "offload": 0.03694849996827543,
+            "assessment": 0.0002004000125452876,
+            "postprocess": 0.007100800052285194
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Likely Real",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ],
+              "GenD PE-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "GenD CLIP-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "TruFor": [
+                "completed",
+                0.5338261127471924
+              ],
+              "FUSED OpenSDID": [
+                "completed",
+                0.9998490810394287
+              ],
+              "FUSED So-Fake": [
+                "completed",
+                0.026886742562055588
+              ],
+              "DetectiveSAM newer-editor release": [
+                "completed",
+                0.9764888882637024
+              ],
+              "CAT-Net v2": [
+                "completed",
+                null
+              ]
+            },
+            "local": {
+              "score": 0.35009287944130324,
+              "review_required": false,
+              "status": "completed"
+            },
+            "maps": {
+              "('trufor', 'anomaly')": "afddfdd0f9bca3d4e67b97cb0bbff69dc614434a7f9312a943da3f8ef3cbdce5",
+              "('trufor', 'reliability')": "b2ba4fd3a5335ea3fa8a4a6eba8baa93bf457dc953f8c5a0e1397065b4745f8b",
+              "('catnet', 'anomaly')": "13ae2a49c61b691914184942fd9223906fc5f92e33b73684728724b7102dc5b2"
+            }
+          },
+          "signature": "3344d8ea2c66a239ad838eb081a3100f2884469f6e55ea87fdcddd8f81389a40",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda",
+            "GenD PE-L/14 (WACV 2026)": null,
+            "GenD CLIP-L/14 (WACV 2026)": null,
+            "TruFor": "cuda",
+            "FUSED OpenSDID": "cuda",
+            "FUSED So-Fake": "cuda",
+            "DetectiveSAM newer-editor release": "cuda",
+            "CAT-Net v2": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 67.98399999999674,
+          "load": 51.09780489996774,
+          "inference": 11.870379699976183,
+          "allocated": 2048836096,
+          "reserved": 2294284288
+        }
+      ]
+    },
+    {
+      "mode": "deep",
+      "index": 1,
+      "elapsed": 13.785739100014325,
+      "admission": 0.04474769998341799,
+      "rss": 6976749568,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.03789979999419302,
+            "module_to": 6.8209052999154665,
+            "offload": 0.5969388000085019,
+            "assessment": 2.540001878514886e-05,
+            "postprocess": 0.00012159999459981918
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Likely Real",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ],
+              "GenD PE-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "GenD CLIP-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "TruFor": [
+                "completed",
+                0.5338261127471924
+              ],
+              "FUSED OpenSDID": [
+                "completed",
+                0.9998490810394287
+              ],
+              "FUSED So-Fake": [
+                "completed",
+                0.026886742562055588
+              ],
+              "DetectiveSAM newer-editor release": [
+                "completed",
+                0.9764888882637024
+              ],
+              "CAT-Net v2": [
+                "completed",
+                null
+              ]
+            },
+            "local": {
+              "score": 0.35009287944130324,
+              "review_required": false,
+              "status": "completed"
+            },
+            "maps": {
+              "('trufor', 'anomaly')": "afddfdd0f9bca3d4e67b97cb0bbff69dc614434a7f9312a943da3f8ef3cbdce5",
+              "('trufor', 'reliability')": "b2ba4fd3a5335ea3fa8a4a6eba8baa93bf457dc953f8c5a0e1397065b4745f8b",
+              "('catnet', 'anomaly')": "13ae2a49c61b691914184942fd9223906fc5f92e33b73684728724b7102dc5b2"
+            }
+          },
+          "signature": "3344d8ea2c66a239ad838eb081a3100f2884469f6e55ea87fdcddd8f81389a40",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda",
+            "GenD PE-L/14 (WACV 2026)": null,
+            "GenD CLIP-L/14 (WACV 2026)": null,
+            "TruFor": "cuda",
+            "FUSED OpenSDID": "cuda",
+            "FUSED So-Fake": "cuda",
+            "DetectiveSAM newer-editor release": "cuda",
+            "CAT-Net v2": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 13.65600000001723,
+          "load": 1.8278000999707729,
+          "inference": 7.459767400054261,
+          "allocated": 2048836096,
+          "reserved": 2294284288
+        }
+      ]
+    },
+    {
+      "mode": "deep",
+      "index": 2,
+      "elapsed": 10.809240199974738,
+      "admission": 0.024052900029346347,
+      "rss": 7167438848,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.010740800003986806,
+            "module_to": 4.146286500210408,
+            "offload": 0.5572416000068188,
+            "assessment": 4.929996794089675e-05,
+            "postprocess": 0.00019639998208731413
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Likely Real",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ],
+              "GenD PE-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "GenD CLIP-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "TruFor": [
+                "completed",
+                0.5338261127471924
+              ],
+              "FUSED OpenSDID": [
+                "completed",
+                0.9998490810394287
+              ],
+              "FUSED So-Fake": [
+                "completed",
+                0.026886742562055588
+              ],
+              "DetectiveSAM newer-editor release": [
+                "completed",
+                0.9764888882637024
+              ],
+              "CAT-Net v2": [
+                "completed",
+                null
+              ]
+            },
+            "local": {
+              "score": 0.35009287944130324,
+              "review_required": false,
+              "status": "completed"
+            },
+            "maps": {
+              "('trufor', 'anomaly')": "afddfdd0f9bca3d4e67b97cb0bbff69dc614434a7f9312a943da3f8ef3cbdce5",
+              "('trufor', 'reliability')": "b2ba4fd3a5335ea3fa8a4a6eba8baa93bf457dc953f8c5a0e1397065b4745f8b",
+              "('catnet', 'anomaly')": "13ae2a49c61b691914184942fd9223906fc5f92e33b73684728724b7102dc5b2"
+            }
+          },
+          "signature": "3344d8ea2c66a239ad838eb081a3100f2884469f6e55ea87fdcddd8f81389a40",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda",
+            "GenD PE-L/14 (WACV 2026)": null,
+            "GenD CLIP-L/14 (WACV 2026)": null,
+            "TruFor": "cuda",
+            "FUSED OpenSDID": "cuda",
+            "FUSED So-Fake": "cuda",
+            "DetectiveSAM newer-editor release": "cuda",
+            "CAT-Net v2": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 10.655999999959022,
+          "load": 0.5664600999443792,
+          "inference": 5.973238800128456,
+          "allocated": 2048836096,
+          "reserved": 2294284288
+        }
+      ]
+    },
+    {
+      "mode": "deep",
+      "index": 3,
+      "elapsed": 10.820946899999399,
+      "admission": 0.030902400030754507,
+      "rss": 7161995264,
+      "runs": [
+        {
+          "stages": {
+            "inspect": 0.010837300040293485,
+            "module_to": 4.07489159994293,
+            "offload": 0.5442177000222728,
+            "assessment": 3.220001235604286e-05,
+            "postprocess": 0.0007990999729372561
+          },
+          "outputs": {
+            "models": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+              "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+            },
+            "verdict": "Likely Real",
+            "p_fake": 0.0015066170861345305,
+            "review_reasons": [],
+            "detectors": {
+              "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+                "completed",
+                0.006103231486353583
+              ],
+              "DDA DINOv2-L/14 (NeurIPS 2025)": [
+                "completed",
+                0.027112637422190836
+              ],
+              "GenD PE-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "GenD CLIP-L/14 (WACV 2026)": [
+                "not_applicable",
+                null
+              ],
+              "TruFor": [
+                "completed",
+                0.5338261127471924
+              ],
+              "FUSED OpenSDID": [
+                "completed",
+                0.9998490810394287
+              ],
+              "FUSED So-Fake": [
+                "completed",
+                0.026886742562055588
+              ],
+              "DetectiveSAM newer-editor release": [
+                "completed",
+                0.9764888882637024
+              ],
+              "CAT-Net v2": [
+                "completed",
+                null
+              ]
+            },
+            "local": {
+              "score": 0.35009287944130324,
+              "review_required": false,
+              "status": "completed"
+            },
+            "maps": {
+              "('trufor', 'anomaly')": "afddfdd0f9bca3d4e67b97cb0bbff69dc614434a7f9312a943da3f8ef3cbdce5",
+              "('trufor', 'reliability')": "b2ba4fd3a5335ea3fa8a4a6eba8baa93bf457dc953f8c5a0e1397065b4745f8b",
+              "('catnet', 'anomaly')": "13ae2a49c61b691914184942fd9223906fc5f92e33b73684728724b7102dc5b2"
+            }
+          },
+          "signature": "3344d8ea2c66a239ad838eb081a3100f2884469f6e55ea87fdcddd8f81389a40",
+          "device": {
+            "B-Free DINOv2-B/14 (CVPR 2025, research)": "cuda",
+            "DDA DINOv2-L/14 (NeurIPS 2025)": "cuda",
+            "GenD PE-L/14 (WACV 2026)": null,
+            "GenD CLIP-L/14 (WACV 2026)": null,
+            "TruFor": "cuda",
+            "FUSED OpenSDID": "cuda",
+            "FUSED So-Fake": "cuda",
+            "DetectiveSAM newer-editor release": "cuda",
+            "CAT-Net v2": "cuda"
+          },
+          "cache_hits": 2,
+          "worker": 10.65700000000652,
+          "load": 0.7067444999702275,
+          "inference": 5.818218399945181,
+          "allocated": 2048836096,
+          "reserved": 2294284288
+        }
+      ]
+    }
+  ]
+}

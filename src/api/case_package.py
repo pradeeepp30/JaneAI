@@ -3,11 +3,66 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
+import math
+import numpy as np
 import json
 import re
+import sqlite3
+from contextlib import closing
+from src.api.case_schema import migrate
 
 from src.api import cases, evidence_vault as vault
-from src.data.ingestion import validate_image
+from src.data.ingestion import validate_image, safe_name
+
+
+def parse(payload):
+    """Fail closed on ambiguous archives before dispatching to either importer."""
+    def unique(items):
+        result = dict(items)
+        if len(result) != len(items):
+            raise ValueError("Duplicate archive field.")
+        return result
+
+    def invalid(_):
+        raise ValueError("Nonfinite archive number.")
+
+    if len(payload) > cases.MAX_ARCHIVE:
+        raise ValueError("Archive exceeds the size limit.")
+    try:
+        data = json.loads(payload, object_pairs_hook=unique, parse_constant=invalid)
+        if not isinstance(data, dict):
+            raise ValueError("Expected an archive object.")
+        cases.encode(data).encode("utf8")
+        return data
+    except (RecursionError, UnicodeError, ValueError) as exc:
+        raise ValueError("Invalid or ambiguous case archive.") from exc
+
+
+def validate_array(content, shape):
+    """Inspect the native NPY header without unpickling or allocating its requested shape."""
+    stream = io.BytesIO(content)
+    try:
+        if np.lib.format.read_magic(stream) != (1, 0):
+            raise ValueError("Unexpected array version.")
+        dimensions, _, dtype = np.lib.format.read_array_header_1_0(stream, max_header_size=512)
+    except (ValueError, EOFError, SyntaxError, TypeError) as exc:
+        raise ValueError("Invalid localization array.") from exc
+    if (len(dimensions) != 2 or list(dimensions) != shape or min(dimensions) < 1
+            or dtype.kind not in "fiu" or dtype.itemsize > 8
+            or math.prod(dimensions) * dtype.itemsize != len(content) - stream.tell()):
+        raise ValueError("Invalid localization geometry or payload.")
+
+
+def insert_records(db, body):
+    for name, columns in (
+        ("evidence", ("id","case_id","digest","details","created")),
+        ("runs", ("id","evidence_id","snapshot","created")),
+        ("artifacts", ("id","run_id","digest","details","created")),
+    ):
+        db.executemany(f"INSERT INTO {name} VALUES({','.join('?' for _ in columns)})",
+                       [tuple(row[key] for key in columns) for row in body[name]])
+
 
 
 def package_hash(body):
@@ -43,6 +98,8 @@ def export(case_id):
 
 
 def verify(package):
+    if set(package) != {"body", "sha256"}:
+        raise ValueError("Unexpected package fields.")
     body = package["body"]
     if body.get("format")!="jane-case-package-v1" or package_hash(body)!=package.get("sha256"):
         raise ValueError("Package manifest digest does not match.")
@@ -66,7 +123,9 @@ def verify(package):
     for row in tables["evidence"]:
         if row["case_id"]!=case_id:
             raise ValueError("Evidence refers to another investigation.")
-        details=json.loads(row["details"])
+        details=parse(row["details"])
+        if safe_name(details["filename"]) != details["filename"]:
+            raise ValueError("Unsafe evidence filename.")
         content=blobs[row["digest"]]
         if details["sha256"]!=row["digest"] or details["size_bytes"]!=len(content) or details["id"]!=row["id"]:
             raise ValueError("Package evidence metadata differs from its asset.")
@@ -77,8 +136,23 @@ def verify(package):
     if any(row["run_id"] not in ids["runs"] for row in tables["artifacts"]):
         raise ValueError("Artifact refers to a missing analysis run.")
     for row in tables["artifacts"]:
-        if json.loads(row["details"])["mime"] not in {"image/jpeg","image/png","application/octet-stream"}:
+        details = parse(row["details"])
+        mime = details["mime"]
+        if mime not in {"image/jpeg","image/png","application/octet-stream"}:
             raise ValueError("Unexpected package artifact type.")
+        if mime.startswith("image/"):
+            validate_image(blobs[row["digest"]], mime=mime)
+        else:
+            validate_array(blobs[row["digest"]], details["parameters"]["shape"])
+    for row in tables["runs"]:
+        parse(row["snapshot"])
+    # Verify receipts before creating any vault files, even for verify-only requests.
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.row_factory = sqlite3.Row
+        migrate(db)
+        cases.import_history(db, history)
+        insert_records(db, body)
+        vault.verify_projections(db, case_id, history["events"])
     return body,blobs
 
 
@@ -95,13 +169,7 @@ def restore(package):
             return case_id
         for digest, content in blobs.items():
             vault.put(db,content,digest)
-        for name,columns in (
-            ("evidence",("id","case_id","digest","details","created")),
-            ("runs",("id","evidence_id","snapshot","created")),
-            ("artifacts",("id","run_id","digest","details","created")),
-        ):
-            db.executemany(f"INSERT INTO {name} VALUES({','.join('?' for _ in columns)})",
-                           [tuple(row[key] for key in columns) for row in body[name]])
+        insert_records(db, body)
         vault.verify_projections(db,case_id,cases.events_for(db,case_id))
         cases.insert(db,case_id,"imported",{"package_sha256":package["sha256"]})
     return case_id

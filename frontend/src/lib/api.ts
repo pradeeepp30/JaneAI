@@ -25,6 +25,7 @@ export type Result = {forensic_evidence?:ForensicEvidence;evidence?:{id:string;s
 export type Job = {phase?:string;id:string; filename:string; created:number; status:string; progress:number; error:string|null; result:Result|null; options?:Settings; events:{message:string; time:number; level:string}[]};
 export async function api<T>(path:string, init?:RequestInit):Promise<T> {
   const response = await fetch(`/api${path}`, {...init, cache:'no-store'});
+  if (response.status===401 && typeof window!=='undefined') window.dispatchEvent(new Event('jane-expired'));
   if (!response.ok) {
     let message = `Backend request failed (${response.status}). Check that the Python API is running.`;
     try { const body=await response.json(); message=typeof body.detail==='string'?body.detail:body.detail?.message||JSON.stringify(body.detail)||message; } catch {}

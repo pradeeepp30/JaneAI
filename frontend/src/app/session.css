@@ -1,0 +1,12 @@
+.session-screen{display:grid;place-items:center;min-height:100dvh;padding:20px;background:var(--paper);color:var(--ink)}
+.session-screen form{display:grid;gap:20px;width:min(100%,400px);padding:clamp(16px,5vw,32px);background:var(--sheet);border:var(--rule) solid var(--edge);box-shadow:var(--shadow)}
+.session-screen strong{display:flex;align-items:center;gap:8px;font:600 var(--xs) var(--mono)}
+.session-screen h1{font:700 26px/1.15 var(--display);margin:0}
+.session-screen label{display:grid;gap:8px;font-weight:600}
+.session-screen input,.session-screen button{width:100%;min-height:44px;padding:10px;border:var(--rule) solid var(--edge);background:var(--paper);color:var(--ink)}
+.session-screen button{background:var(--signal);color:var(--accent-ink);border-color:var(--accent-ink);font-weight:700;justify-content:center}
+.session-screen small{color:var(--muted)}
+.session-screen [role=alert]{margin:0;color:var(--error)}
+.session-account{overflow-wrap:anywhere;padding-block:8px}
+.session-account summary{cursor:pointer;padding-block:12px}
+.session-account details div{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-block:8px}

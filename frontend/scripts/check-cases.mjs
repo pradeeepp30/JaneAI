@@ -8,7 +8,9 @@ const pdfOutput = process.argv[3];
 assert(source, 'Pass a local PNG fixture path.');
 const png = await readFile(source);
 async function request(path, init) {
-  const response = await fetch(base+'/api'+path, init);
+  const headers=new Headers(init?.headers);
+  if(process.env.JANE_SMOKE_COOKIE)headers.set('cookie',process.env.JANE_SMOKE_COOKIE);
+  const response = await fetch(base+'/api'+path, {...init,headers});
   assert(response.ok, path+' '+response.status+' '+(!response.ok?await response.text():''));
   return response;
 }

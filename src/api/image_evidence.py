@@ -1,5 +1,6 @@
 """Attach independent forensic evidence to still-image results."""
 import logging
+from src.utils.privacy import safe_error
 import time
 
 import cv2
@@ -21,11 +22,14 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
     try:
         result["forensics"] = inspect_forensics(image, result["file_properties"]["mime_type"])
     except (cv2.error, OSError, ValueError, RuntimeError) as exc:
-        logger.warning("Forensic diagnostics unavailable: %s", exc)
+        logger.warning("Forensic diagnostics unavailable: %s", type(exc).__name__)
         result["forensics"] = {"items": [], "error": "Forensic measurements could not be completed."}
     result["forensics"]["elapsed_seconds"] = time.monotonic() - started
-    preview = image.copy()
-    preview.thumbnail((640, 640))
+    check_cancel(job)
+    preview = image
+    if max(image.size) > 640:
+        preview = image.copy()
+        preview.thumbnail((640, 640))
     optional = []
     if result["options"].get("mvssnet"):
         from src.models.mvssnet import MVSSNet, WEIGHTS_SHA
@@ -39,7 +43,7 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
                                          "Raw score is the maximum mask response in the official protocol.",
                                          score=measured["score"], weights_sha256=WEIGHTS_SHA))
         except (cv2.error, OSError, ValueError, RuntimeError, ImportError) as exc:
-            optional.append({"name": "MVSS-Net", "description": str(exc)})
+            optional.append({"name": "MVSS-Net", "description": safe_error(exc)})
         finally:
             if detector is not None:
                 detector.offload()
@@ -72,11 +76,12 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
         except InterruptedError:
             raise
         except (cv2.error, OSError, ValueError, RuntimeError, ImportError) as exc:
-            optional.append({"name": "TruFor native tiles", "description": str(exc)})
+            optional.append({"name": "TruFor native tiles", "description": safe_error(exc)})
         finally:
             if detector is not None:
                 detector.offload()
     result["forensics"]["optional_models"] = optional
+    check_cancel(job)
     result["hybrid_assessment"] = assess_hybrid(result)
     try:
         result["multistream_assessment"] = collect_assessment(
@@ -84,7 +89,7 @@ def attach_image_evidence(job, result, image, measurements=None, jpeg_content=No
     except InterruptedError:
         raise
     except (cv2.error, OSError, ValueError, RuntimeError, KeyError, TypeError, ImportError) as exc:
-        logger.warning("Multi-stream assessment could not be completed: %s", exc)
+        logger.warning("Multi-stream assessment could not be completed: %s", type(exc).__name__)
         result["multistream_assessment"] = {
             "classification": "Inconclusive", "editing_method": "Undetermined",
             "reason": "Multi-stream evidence could not be collected.", "streams": {}, "localizations": {},

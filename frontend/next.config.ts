@@ -7,6 +7,8 @@ const config: NextConfig = {
   outputFileTracingRoot: path.resolve(__dirname),
   async headers() {
     return [{source:'/:path*',headers:[
+      {key:'Content-Security-Policy',value:"base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob:; media-src 'self' blob:"},
+      {key:'Cross-Origin-Resource-Policy',value:'same-origin'},
       {key:'X-Robots-Tag',value:'noindex, nofollow, noarchive'},
       {key:'X-Content-Type-Options',value:'nosniff'},
       {key:'X-Frame-Options',value:'DENY'},

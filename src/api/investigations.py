@@ -1,6 +1,9 @@
 
 """Additive, local-only JANE AI investigation endpoints."""
 import asyncio
+import sqlite3
+from pydantic import ValidationError
+from src.utils.privacy import safe_error
 import csv
 import io
 import json
@@ -50,10 +53,12 @@ def checked(operation, *args):
     try:
         return operation(*args)
     except KeyError as exc:
-        raise HTTPException(404, str(exc)) from exc
-    except (OSError, ValueError, TypeError, OverflowError, Image.DecompressionBombError,
+        raise HTTPException(404, "Requested record or required field is missing.") from exc
+    except (sqlite3.Error, OSError, AttributeError, IndexError, RecursionError, ValidationError, UnicodeError) as exc:
+        raise HTTPException(422, "Invalid record or unavailable local storage.") from exc
+    except (ValueError, TypeError, OverflowError, Image.DecompressionBombError,
             Image.DecompressionBombWarning) as exc:
-        raise HTTPException(422, str(exc)) from exc
+        raise HTTPException(422, safe_error(exc)) from exc
 
 
 @router.post("/forensics/compare")
@@ -107,7 +112,7 @@ async def import_case(request: Request):
             raise HTTPException(413, "Case archive exceeds the 48 MiB import limit.")
     def reopen():
         from src.api import case_package
-        data = json.loads(payload)
+        data = case_package.parse(payload)
         if "body" in data:
             return cases.read(case_package.restore(data))
         return cases.reopen(data)
@@ -192,7 +197,7 @@ def benchmarks():
             summary = json.loads(path.read_text(encoding="utf8"))
             if summary["id"] == path.parent.name and isinstance(summary["rows"], list):
                 scientific.append(summary)
-        except (OSError, ValueError, TypeError, KeyError):
+        except (ValueError, TypeError, KeyError):
             continue
     if scientific:
         reports["Scientific development experiments"] = scientific

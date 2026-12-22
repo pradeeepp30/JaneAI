@@ -26,7 +26,7 @@ async def check_package(request: Request):
         if len(payload)+len(chunk)>cases.MAX_ARCHIVE:
             raise HTTPException(413,"Package exceeds 48 MiB.")
         payload.extend(chunk)
-    body,blobs=await asyncio.to_thread(checked,lambda:case_package.verify(json.loads(payload)))
+    body,blobs=await asyncio.to_thread(checked,lambda:case_package.verify(case_package.parse(payload)))
     return {"state":"verified","case_id":body["history"]["case_id"],"assets":len(blobs)}
 
 

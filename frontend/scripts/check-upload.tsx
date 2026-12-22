@@ -19,7 +19,13 @@ async function main() {
   dom.window.matchMedia=()=>({matches:true,media:'(prefers-reduced-motion: reduce)',onchange:null,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){},dispatchEvent(){return true;}});
   globalThis.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
   globalThis.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
-  const originalFetch=globalThis.fetch;
+  const nativeFetch=globalThis.fetch;
+  const originalFetch:typeof fetch=(input,init)=>{
+    const headers=new Headers(init?.headers);
+    if(process.env.JANE_SMOKE_COOKIE && new URL(String(input),base).origin===new URL(base).origin)
+      headers.set('cookie',process.env.JANE_SMOKE_COOKIE);
+    return nativeFetch(input,{...init,headers});
+  };
   const created:string[]=[];
   globalThis.fetch=async(input,init)=>{
     const url=typeof input==='string'?new URL(input,base):input;
@@ -157,7 +163,7 @@ async function main() {
   }finally{
     await act(async()=>root.unmount());
     for(const id of created)await originalFetch(`${base}/api/jobs/${id}`,{method:'DELETE'});
-    globalThis.fetch=originalFetch;
+    globalThis.fetch=nativeFetch;
     dom.window.close();
   }
 }

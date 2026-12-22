@@ -6,6 +6,7 @@ import './theme.css';
 import './globals.css';
 import './workstation.css';
 import './industrial.css';
+import './session.css';
 const title = 'JANE AI | Digital Forensics Workstation';
 const description = 'Inspect image origin, local editing evidence and provenance in a local forensic workstation.';
 export const metadata: Metadata = {

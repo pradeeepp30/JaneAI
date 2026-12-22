@@ -26,7 +26,7 @@ class IngestionError(ValueError):
 
 def safe_name(name: str) -> str:
     base = name.replace("\\", "/").rsplit("/", 1)[-1]
-    return re.sub(r'[<>:"|?*\x00-\x1f\x7f]', "_", base).strip(". ")[:255] or "upload"
+    return re.sub(r'[<>:"|?*\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]', "_", base).strip(". ")[:255] or "upload"
 
 
 def validate_image(data: bytes, filename: str | None = None, mime: str | None = None) -> str:

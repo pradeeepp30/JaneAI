@@ -14,7 +14,7 @@ function launch(command,args,cwd){const child=spawn(command,args,{cwd,stdio:'inh
 let stopping=false;
 function stop(code=0){if(stopping)return;stopping=true;for(const child of children){if(windows)spawn('taskkill',['/pid',String(child.pid),'/T','/F'],{stdio:'ignore'});else child.kill('SIGTERM');}setTimeout(()=>process.exit(code),500);}
 process.on('SIGINT',()=>stop());process.on('SIGTERM',()=>stop());
-launch(python,['-m','uvicorn','src.api.server:app','--host','127.0.0.1','--port','8000'],root);
+launch(python,['-m','uvicorn','src.api.server:app','--no-access-log','--no-proxy-headers','--host','127.0.0.1','--port','8000'],root);
 const readyDeadline=Date.now()+90_000;
 let apiReady=false;
 while(!stopping&&Date.now()<readyDeadline){

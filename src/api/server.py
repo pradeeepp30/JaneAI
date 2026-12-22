@@ -21,6 +21,8 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Literal
 
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image
 from pydantic import BaseModel, Field, model_validator
@@ -68,7 +70,7 @@ async def lifespan(application: FastAPI):
                         pending_uploads.pop(key, None)
     from src.api import case_batches
     try:
-        await asyncio.to_thread(case_batches.recover)
+        await asyncio.to_thread(case_batches.recover_all)
     except (OSError, sqlite3.Error, ValueError) as exc:
         logger.warning("Case recovery unavailable: %s",safe_error(exc))
     configure_gpu()
@@ -92,11 +94,20 @@ from src.models.localization import inventory as localization_inventory
 from src.api.ingress import UploadGuard
 
 app = FastAPI(title="JANE AI — Image Analysis API", version="1.0.0", lifespan=lifespan)
+from src.api import identity
+app.include_router(identity.router)
+app.add_middleware(identity.SessionGuard)
 app.add_middleware(UploadGuard)
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_failure(request, exc):
+    # Never echo submitted notes, identifiers, input bytes or parser context.
+    return JSONResponse({"detail": "Invalid request fields or values."}, status_code=422)
+
+
 class Options(BaseModel):
-    models: list[str] = Field(min_length=1)
+    models: list[str] = Field(min_length=1, max_length=64)
     fusion: Literal["weighted_vote", "soft_vote", "stacking", "calibrated_vote", "combined_vote"] = "weighted_vote"
     threshold: float = Field(default=0.5, ge=0, le=1)
     uncertain_low: float = Field(default=0.4, ge=0, le=1)
@@ -114,6 +125,8 @@ class Options(BaseModel):
 
     @model_validator(mode="after")
     def validate_band(self):
+        if len(set(self.models)) != len(self.models) or any(len(name) > 256 for name in self.models):
+            raise ValueError("Invalid or duplicate model names.")
         if self.tile_overlap >= self.tile_side:
             raise ValueError("Overlap must be smaller than the tile.")
         if self.uncertain_low > self.uncertain_high:
@@ -134,8 +147,9 @@ class ExplainOptions(BaseModel):
 
 def encode_image(image: Image.Image) -> str:
     output = io.BytesIO()
-    image = image.copy()
-    image.thumbnail((640, 640))
+    if max(image.size) > 640:
+        image = image.copy()
+        image.thumbnail((640, 640))
     image.save(output, format="JPEG", quality=86)
     return "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode()
 
@@ -161,7 +175,15 @@ def process_queued_upload(job_id: str, suffix: str, options: Options) -> None:
         job = jobs.get(job_id)
         content = pending_uploads.pop(job_id, None)
     if job is not None and content is not None:
-        run_analysis(job, content, suffix, options)
+        try:
+            run_analysis(job, content, suffix, options)
+        except Exception as exc:
+            logger.error("Worker failed: %s", type(exc).__name__)
+            with lock:
+                for key in ("_original","_localization_arrays","crops"):
+                    job.pop(key,None)
+                job.update(status="failed",phase="failed",result=None,finished=time.time(),
+                           error="Worker failed. Retry the analysis.")
 
 
 def current_calibration() -> tuple[dict | None, str | None]:
@@ -179,7 +201,7 @@ def current_calibration() -> tuple[dict | None, str | None]:
                 raise ValueError(f"Fitted weights do not match the current model definition: {name}")
         return artifact, None
     except (ValueError, OSError, KeyError) as exc:
-        return None, f"Fitted ensemble unavailable: {exc}. Re-run calibration for these models."
+        return None, f"Fitted ensemble unavailable: {safe_error(exc)}. Re-run calibration for these models."
 
 
 def completion_phase(status: str, result: dict | None, rows: list[dict]) -> str:
@@ -213,6 +235,8 @@ def run_analysis(job: dict, content: bytes, suffix: str, options: Options) -> No
         job.update(status="failed", error=safe_error(exc))
     finally:
         trim_cache(wrappers)
+        if job.get("status") in {"cancelled", "failed"} and torch.cuda.is_available():
+            torch.cuda.empty_cache()
         rows = list(job["detector_runs"].values())
         for row in rows:
             if row["status"] == "queued":
@@ -238,12 +262,13 @@ def run_analysis(job: dict, content: bytes, suffix: str, options: Options) -> No
                   "failed_detectors": sum(r["status"] == "failed" for r in rows)}
         with lock:
             job.update(finished=completed_at, phase=phase, performance=timing)
-            if job["status"] == "cancelled":
+            if job["status"] == "cancelled" or (job["status"] == "failed" and not result):
                 job.pop("_original", None)
                 job.pop("_localization_arrays", None)
+                job.pop("crops", None)
             if result:
                 result["performance"] = timing
-                recent_timings.append(timing["total_seconds"])
+                recent_timings.append((identity.owner(),timing["total_seconds"]))
 
 
 def run_face_analysis(job: dict, content: bytes, suffix: str, options: Options) -> None:
@@ -483,6 +508,8 @@ def run_face_analysis(job: dict, content: bytes, suffix: str, options: Options) 
 def get_job(job_id: str) -> dict:
     with lock:
         job = jobs.get(job_id)
+        if job and job.get("_owner") != identity.owner():
+            raise HTTPException(404, "Analysis expired or was cleared. Upload again to continue.")
         if not job or expired(job, TTL):
             if job:
                 job["cancelled"] = True
@@ -497,7 +524,7 @@ def health():
     from src.utils.device import get_environment_info
     import numpy as np
     with lock:
-        samples = list(recent_timings)
+        samples = [value for account,value in recent_timings if account == identity.owner()]
     latency = {"samples": len(samples), "p50_seconds": float(np.median(samples)) if len(samples)>=5 else None,
                "p95_seconds": float(np.percentile(samples,95)) if len(samples)>=20 else None}
     return {"status": "ok", "latency": latency, **get_environment_info(), "retention_minutes": TTL // 60, "processing": "local"}
@@ -558,15 +585,17 @@ def validate_analysis_settings(settings: Options):
         try:
             read_combined(allow_missing=True)
         except (OSError, ValueError, KeyError) as exc:
-            raise HTTPException(422, f"Combined ensemble unavailable: {exc}") from exc
+            raise HTTPException(422, f"Combined ensemble unavailable: {safe_error(exc)}") from exc
     return cfg
 
 
 @app.post("/jobs", status_code=202)
 async def create_job(file: UploadFile = File(...), options: str = Form(...)):
     try:
+        if len(options) > 65536:
+            raise ValueError("Oversized settings.")
         settings = Options.model_validate(json.loads(options))
-    except (ValueError, TypeError) as exc:
+    except (ValueError, TypeError, RecursionError) as exc:
         raise HTTPException(422, "Invalid analysis settings.") from exc
     cfg = validate_analysis_settings(settings)
     with lock:
@@ -602,14 +631,16 @@ async def create_job(file: UploadFile = File(...), options: str = Form(...)):
         retained = sum(len(saved["_original"].original) for saved in jobs.values() if "_original" in saved)
         if original and retained + len(original.original) > retained_limit:
             raise HTTPException(429,"Temporary image retention limit reached. Clear an earlier job.")
+        if sum(item.get("_owner")==identity.owner() for item in jobs.values()) >= 4:
+            raise HTTPException(429, "Clear a previous analysis. Four retained jobs per account.")
         if len(jobs) >= MAX_JOBS:
             raise HTTPException(429, "Session capacity reached. Clear a previous investigation first.")
         job_id = uuid.uuid4().hex
-        job = {"id": job_id, "filename": filename, "created": time.time(),
+        job = {"id": job_id, "_owner": identity.owner(), "filename": filename, "created": time.time(),
             "phase": "queued", "_deadline": time.monotonic()+TIMEOUT, "status": "queued", "progress": 0, "events": [], "result": None, "error": None, "cancelled": False,
             "options": settings.model_dump()}
         if original:
-            duplicate = any(old.get("evidence", {}).get("sha256") == original.sha256 for old in jobs.values())
+            duplicate = any(old.get("_owner")==identity.owner() and old.get("evidence", {}).get("sha256") == original.sha256 for old in jobs.values())
             job["_original"] = original
             job["_ingested_at"] = time.time()
             job["evidence"] = original.summary(duplicate)
@@ -623,6 +654,13 @@ async def create_job(file: UploadFile = File(...), options: str = Form(...)):
             pending_uploads.pop(job_id, None)
             raise
     return job_status(job_id)
+
+
+@app.get("/jobs")
+def my_jobs():
+    with lock:
+        return [{key:job.get(key) for key in ("id","filename","phase","status","created","progress")}
+                for job in jobs.values() if job.get("_owner")==identity.owner() and not expired(job,TTL)]
 
 
 @app.get("/jobs/{job_id}")
