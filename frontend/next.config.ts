@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import path from 'node:path';
 const config: NextConfig = {
+  ...(process.env.JANE_STANDALONE === '1' ? {output:'standalone' as const} : {}),
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: path.resolve(__dirname) },

@@ -1,0 +1,1362 @@
+{
+  "torch": "2.2.2+cu121",
+  "cuda": "12.1",
+  "cudnn": 8902,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "profile": "51298b2258ec8ac6",
+  "runs": {
+    "fused_opensdi": {
+      "load": 56.38773952600002,
+      "checks": {
+        "fused_opensdi.pth": 0.5559274700000287,
+        "model.safetensors": 6.12909601399997
+      },
+      "read_bytes": 7159922688,
+      "items": [
+        {
+          "score": 0.9998520612716675,
+          "seconds": 16.370749447000094,
+          "transfer": 4.2814483610000025,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 1049976832,
+          "resources": {
+            "at": 1798307010,
+            "cpu": 8.3,
+            "ram": 20.7,
+            "rss": 1049747456,
+            "disk_free": 118430023680,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 4718075904,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 279527424,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9998387098312378,
+          "seconds": 0.37269952700000886,
+          "transfer": 1.5858953440000505,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2392981504,
+          "resources": {
+            "at": 1798307018,
+            "cpu": 5.4,
+            "ram": 37.8,
+            "rss": 2392977408,
+            "disk_free": 118405091328,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6065954816,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 279527424,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9441254138946533,
+          "seconds": 0.3694849210000939,
+          "transfer": 0.8956188209999709,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2433912832,
+          "resources": {
+            "at": 1798307022,
+            "cpu": 6.9,
+            "ram": 38.8,
+            "rss": 2433900544,
+            "disk_free": 118378176512,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2476,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6107160576,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 279527424,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.2568320035934448,
+          "seconds": 0.37370671199994376,
+          "transfer": 1.2595844349999652,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2431614976,
+          "resources": {
+            "at": 1798307028,
+            "cpu": 4.2,
+            "ram": 38.2,
+            "rss": 2431614976,
+            "disk_free": 118353887232,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6103187456,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9903849363327026,
+          "seconds": 0.3620939649999855,
+          "transfer": 1.2411161489999358,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2525872128,
+          "resources": {
+            "at": 1798307033,
+            "cpu": 5.6,
+            "ram": 39.7,
+            "rss": 2525868032,
+            "disk_free": 118342426624,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6197559296,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.5512264966964722,
+          "seconds": 0.4419080580000809,
+          "transfer": 0.7459036050000805,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2544717824,
+          "resources": {
+            "at": 1798307038,
+            "cpu": 4.1,
+            "ram": 40.7,
+            "rss": 2544701440,
+            "disk_free": 118330548224,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6216634368,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.00010431733244331554,
+          "seconds": 0.3662684559999434,
+          "transfer": 1.269144716000028,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2544746496,
+          "resources": {
+            "at": 1798307043,
+            "cpu": 4.5,
+            "ram": 40.9,
+            "rss": 2544717824,
+            "disk_free": 118316961792,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6216650752,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9884250164031982,
+          "seconds": 0.3629908609999575,
+          "transfer": 1.3828191730000299,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2544771072,
+          "resources": {
+            "at": 1798307047,
+            "cpu": 5.4,
+            "ram": 40.9,
+            "rss": 2544758784,
+            "disk_free": 118290923520,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2470,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6216945664,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9999927282333374,
+          "seconds": 0.36976197199999206,
+          "transfer": 0.8291490409999369,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2544783360,
+          "resources": {
+            "at": 1798307050,
+            "cpu": 7.9,
+            "ram": 41.1,
+            "rss": 2544783360,
+            "disk_free": 118273306624,
+            "disk_total": 499139997696,
+            "gpu": 52,
+            "vram": 2472,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6216867840,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.04418331757187843,
+          "seconds": 0.37948336599993127,
+          "transfer": 0.8998089510000682,
+          "peak": 2049798656,
+          "reserved": 2294284288,
+          "rss": 2581704704,
+          "resources": {
+            "at": 1798307053,
+            "cpu": 10.4,
+            "ram": 41.4,
+            "rss": 2581704704,
+            "disk_free": 118229958656,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2472,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6253617152,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 280752128,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 10455,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        }
+      ]
+    },
+    "fused_sofake": {
+      "load": 44.22921170799998,
+      "checks": {
+        "fused_sofake.pth": 0.5461142100000416,
+        "model.safetensors": 13.892169901999978
+      },
+      "read_bytes": 4374138880,
+      "items": [
+        {
+          "score": 0.026912305504083633,
+          "seconds": 3.693544987999985,
+          "transfer": 3.4108701850000216,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2552889344,
+          "resources": {
+            "at": 1798307117,
+            "cpu": 10.7,
+            "ram": 40.8,
+            "rss": 2552823808,
+            "disk_free": 117446901760,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 4893696000,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 957489152,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9999849796295166,
+          "seconds": 0.3602070519999643,
+          "transfer": 1.16065560800007,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2554048512,
+          "resources": {
+            "at": 1798307121,
+            "cpu": 8.0,
+            "ram": 41.2,
+            "rss": 2554048512,
+            "disk_free": 117442945024,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 4896124928,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9999897480010986,
+          "seconds": 0.37910409199992046,
+          "transfer": 0.8953166769999825,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2554052608,
+          "resources": {
+            "at": 1798307125,
+            "cpu": 4.3,
+            "ram": 41.6,
+            "rss": 2554052608,
+            "disk_free": 117438160896,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 4896399360,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9999903440475464,
+          "seconds": 0.3871808939999255,
+          "transfer": 1.0429035789999261,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2554122240,
+          "resources": {
+            "at": 1798307129,
+            "cpu": 4.8,
+            "ram": 41.7,
+            "rss": 2554122240,
+            "disk_free": 117430456320,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 4896546816,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.7530128955841064,
+          "seconds": 0.37077050899995356,
+          "transfer": 0.7991210750000164,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2780618752,
+          "resources": {
+            "at": 1798307132,
+            "cpu": 5.4,
+            "ram": 44.2,
+            "rss": 2780618752,
+            "disk_free": 117421318144,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5124055040,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.10101157426834106,
+          "seconds": 0.3602495949999138,
+          "transfer": 0.7868687950000322,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2950356992,
+          "resources": {
+            "at": 1798307135,
+            "cpu": 6.5,
+            "ram": 46.2,
+            "rss": 2950356992,
+            "disk_free": 117419171840,
+            "disk_total": 499139997696,
+            "gpu": 14,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5294313472,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.8938665986061096,
+          "seconds": 0.37458997800001725,
+          "transfer": 0.9930477789999941,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2950361088,
+          "resources": {
+            "at": 1798307138,
+            "cpu": 6.7,
+            "ram": 46.9,
+            "rss": 2950361088,
+            "disk_free": 117414449152,
+            "disk_total": 499139997696,
+            "gpu": 12,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5294002176,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.2463066428899765,
+          "seconds": 0.37943090300007043,
+          "transfer": 0.8374243640000714,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2988113920,
+          "resources": {
+            "at": 1798307141,
+            "cpu": 7.1,
+            "ram": 47.2,
+            "rss": 2988113920,
+            "disk_free": 117410029568,
+            "disk_total": 499139997696,
+            "gpu": 30,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5331910656,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.000737919588573277,
+          "seconds": 0.9629021219999458,
+          "transfer": 1.1671490600000425,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 2988113920,
+          "resources": {
+            "at": 1798307144,
+            "cpu": 7.8,
+            "ram": 46.9,
+            "rss": 2988113920,
+            "disk_free": 117401993216,
+            "disk_total": 499139997696,
+            "gpu": 16,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5331681280,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956370944,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.018941707909107208,
+          "seconds": 0.9552861959999746,
+          "transfer": 0.916844238000067,
+          "peak": 2049798656,
+          "reserved": 2162163712,
+          "rss": 3007000576,
+          "resources": {
+            "at": 1798307148,
+            "cpu": 6.6,
+            "ram": 47.8,
+            "rss": 3006996480,
+            "disk_free": 117397954560,
+            "disk_total": 499139997696,
+            "gpu": 54,
+            "vram": 2356,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5350449152,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956366848,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        }
+      ]
+    },
+    "trufor": {
+      "load": 2.169899102000045,
+      "checks": {},
+      "read_bytes": 292630528,
+      "items": [
+        {
+          "score": 0.5338259935379028,
+          "seconds": 1.217028216000017,
+          "transfer": 0.6614211220000925,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586882048,
+          "resources": {
+            "at": 1798307154,
+            "cpu": 13.5,
+            "ram": 42.2,
+            "rss": 2586882048,
+            "disk_free": 117392187392,
+            "disk_total": 499139997696,
+            "gpu": 22,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515153408,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.3334575891494751,
+          "seconds": 0.4491612710000936,
+          "transfer": 0.2633043539999562,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586890240,
+          "resources": {
+            "at": 1798307155,
+            "cpu": 9.0,
+            "ram": 42.5,
+            "rss": 2586890240,
+            "disk_free": 117389508608,
+            "disk_total": 499139997696,
+            "gpu": 65,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515202560,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9940935969352722,
+          "seconds": 0.3695858930000213,
+          "transfer": 0.18674056000008932,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586890240,
+          "resources": {
+            "at": 1798307157,
+            "cpu": 6.1,
+            "ram": 42.8,
+            "rss": 2586890240,
+            "disk_free": 117152182272,
+            "disk_total": 499139997696,
+            "gpu": 73,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515251712,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.7732269763946533,
+          "seconds": 0.36745162700003675,
+          "transfer": 0.2207835960000466,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307158,
+            "cpu": 4.9,
+            "ram": 42.5,
+            "rss": 2586894336,
+            "disk_free": 117149278208,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515325440,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.26641523838043213,
+          "seconds": 0.3972659989999556,
+          "transfer": 0.2657019890000356,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307159,
+            "cpu": 5.7,
+            "ram": 42.8,
+            "rss": 2586894336,
+            "disk_free": 117146238976,
+            "disk_total": 499139997696,
+            "gpu": 18,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515403264,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.9578164219856262,
+          "seconds": 0.44419234500003313,
+          "transfer": 0.21540679499992166,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307160,
+            "cpu": 8.1,
+            "ram": 42.8,
+            "rss": 2586894336,
+            "disk_free": 117143715840,
+            "disk_total": 499139997696,
+            "gpu": 100,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515354112,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.14998465776443481,
+          "seconds": 0.3743020849999539,
+          "transfer": 0.20338520300003893,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307161,
+            "cpu": 6.6,
+            "ram": 42.5,
+            "rss": 2586894336,
+            "disk_free": 117139890176,
+            "disk_total": 499139997696,
+            "gpu": 55,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515350016,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.8940370082855225,
+          "seconds": 0.3724361319999616,
+          "transfer": 0.17941814599998906,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307163,
+            "cpu": 5.3,
+            "ram": 42.5,
+            "rss": 2586894336,
+            "disk_free": 117138538496,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515456512,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.14419187605381012,
+          "seconds": 0.5019062549999944,
+          "transfer": 0.1847421329999861,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307164,
+            "cpu": 4.3,
+            "ram": 42.2,
+            "rss": 2586894336,
+            "disk_free": 117136310272,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 1062,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515489280,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        },
+        {
+          "score": 0.3404304087162018,
+          "seconds": 0.39401037799996175,
+          "transfer": 0.28070995299992774,
+          "peak": 753690624,
+          "reserved": 803209216,
+          "rss": 2586894336,
+          "resources": {
+            "at": 1798307168,
+            "cpu": 3.0,
+            "ram": 42.5,
+            "rss": 2586894336,
+            "disk_free": 117134245888,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 1059,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 5515436032,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956321792,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": []
+          }
+        }
+      ]
+    },
+    "sota_top": {
+      "load": 2.3528766550000455,
+      "checks": {},
+      "read_bytes": 666103808,
+      "items": [
+        {
+          "score": 0.9764185547828674,
+          "seconds": 1.1886063790000208,
+          "transfer": 0.508654598000021,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652770304,
+          "resources": {
+            "at": 1798307173,
+            "cpu": 8.4,
+            "ram": 42.0,
+            "rss": 2652770304,
+            "disk_free": 117128536064,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365831168,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.7191004157066345,
+          "seconds": 0.27232962799996585,
+          "transfer": 0.22608997999998337,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307175,
+            "cpu": 5.7,
+            "ram": 42.1,
+            "rss": 2652778496,
+            "disk_free": 117124222976,
+            "disk_total": 499139997696,
+            "gpu": 14,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365675520,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.7799884080886841,
+          "seconds": 0.20260041200003798,
+          "transfer": 0.15940837099992677,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307176,
+            "cpu": 3.9,
+            "ram": 42.0,
+            "rss": 2652778496,
+            "disk_free": 117123059712,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365700096,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.3923153281211853,
+          "seconds": 0.21259996099990985,
+          "transfer": 0.2320984780000117,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307178,
+            "cpu": 3.3,
+            "ram": 42.1,
+            "rss": 2652778496,
+            "disk_free": 117109694464,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365798400,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.8228830099105835,
+          "seconds": 0.2703514910000422,
+          "transfer": 0.21373108499994942,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307180,
+            "cpu": 5.0,
+            "ram": 42.0,
+            "rss": 2652778496,
+            "disk_free": 117106176000,
+            "disk_total": 499139997696,
+            "gpu": 5,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365777920,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.8482808470726013,
+          "seconds": 0.2715998659999741,
+          "transfer": 0.201223605999985,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307181,
+            "cpu": 4.6,
+            "ram": 42.1,
+            "rss": 2652778496,
+            "disk_free": 117097889792,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365851648,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.9092268347740173,
+          "seconds": 0.23601664900002106,
+          "transfer": 0.2447254299999031,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307182,
+            "cpu": 5.2,
+            "ram": 41.9,
+            "rss": 2652778496,
+            "disk_free": 117093085184,
+            "disk_total": 499139997696,
+            "gpu": 20,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6366187520,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.6797158718109131,
+          "seconds": 0.2678597820000732,
+          "transfer": 0.18322857600003317,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307184,
+            "cpu": 4.3,
+            "ram": 41.9,
+            "rss": 2652778496,
+            "disk_free": 117086978048,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6366224384,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.794257640838623,
+          "seconds": 0.21098161700001583,
+          "transfer": 0.2617234469998948,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307185,
+            "cpu": 6.2,
+            "ram": 41.9,
+            "rss": 2652778496,
+            "disk_free": 117084024832,
+            "disk_total": 499139997696,
+            "gpu": 61,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6366302208,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        },
+        {
+          "score": 0.9242865443229675,
+          "seconds": 0.22857546099999126,
+          "transfer": 0.23447096300003523,
+          "peak": 504446976,
+          "reserved": 591396864,
+          "rss": 2652778496,
+          "resources": {
+            "at": 1798307186,
+            "cpu": 5.3,
+            "ram": 41.8,
+            "rss": 2652778496,
+            "disk_free": 117076090880,
+            "disk_total": 499139997696,
+            "gpu": 0,
+            "vram": 861,
+            "vram_total": 4096,
+            "temperature": null,
+            "cgroup": {
+              "memory.current": 6365917184,
+              "memory.max": 6979321856,
+              "memory.peak": 6979321856,
+              "memory.swap.current": 956166144,
+              "oom_kill": 0,
+              "high": 0,
+              "max": 36517,
+              "nr_throttled": 0
+            },
+            "warnings": [
+              "Memory pressure"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "cublas": 120103,
+  "projection": {
+    "shape": [
+      1,
+      1024,
+      320
+    ],
+    "stride": [
+      327680,
+      320,
+      1
+    ],
+    "autocast": true,
+    "tf32": false,
+    "cudnn_tf32": false,
+    "reduced": true
+  },
+  "fusion": [
+    {
+      "score": 0.3502642693280999,
+      "review": false
+    },
+    {
+      "score": 0.7219395244517043,
+      "review": true
+    },
+    {
+      "score": 0.6693424677913248,
+      "review": true
+    },
+    {
+      "score": 0.6383945633516004,
+      "review": true
+    },
+    {
+      "score": 0.3407554565273252,
+      "review": false
+    },
+    {
+      "score": 0.19916705302782792,
+      "review": false
+    },
+    {
+      "score": 0.22760986414688889,
+      "review": false
+    },
+    {
+      "score": 0.23637846717913805,
+      "review": false
+    },
+    {
+      "score": 0.18591583511897058,
+      "review": false
+    },
+    {
+      "score": 0.15542620424199555,
+      "review": false
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+name: jane
+x-locked: &locked
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  init: true
+  pids_limit: 256
+  restart: "on-failure:3"
+  logging:
+    driver: local
+    options: {max-size: "5m", max-file: "3"}
+services:
+  frontend:
+    image: jane-web:local
+    <<: *locked
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    networks: [private]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=64m"]
+    mem_limit: ${WEB_MEMORY:-768m}
+    cpus: ${WEB_CPUS:-1}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  loopback:
+    <<: *locked
+    image: jane-web:local
+    command: ["node","/relay.cjs"]
+    volumes:
+      - ./deploy/loopback.cjs:/relay.cjs:ro
+    networks: [entry, private]
+    ports: ["127.0.0.1:${JANE_PORT:-3000}:3000"]
+    mem_limit: 128m
+    cpus: 0.5
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  backend:
+    image: jane-api:cpu-local
+    <<: *locked
+    build:
+      context: .
+      args: {TORCH_FLAVOR: cpu}
+    network_mode: service:frontend
+    depends_on:
+      frontend:
+        condition: service_healthy
+        restart: true
+    environment:
+      JANE_DEVICE: cpu
+      JANE_LOW_MEMORY: ${JANE_LOW_MEMORY:-1}
+      MALLOC_ARENA_MAX: "2"
+      MALLOC_TRIM_THRESHOLD_: "131072"
+      MALLOC_MMAP_THRESHOLD_: "131072"
+      OMP_NUM_THREADS: ${JANE_THREADS:-4}
+      MKL_NUM_THREADS: ${JANE_THREADS:-4}
+      JANE_MODEL_CACHE_MIB: ${JANE_MODEL_CACHE_MIB:-1536}
+      JANE_GPU_BUDGET_MIB: ${JANE_GPU_BUDGET_MIB:-0}
+      JANE_MAX_JOBS: ${JANE_MAX_JOBS:-8}
+      JANE_JOB_TIMEOUT_SECONDS: ${JANE_JOB_TIMEOUT_SECONDS:-900}
+    mem_limit: ${API_MEMORY:-6656m}
+    cpus: ${API_CPUS:-6}
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=512m"]
+    stop_grace_period: 90s
+    volumes:
+      - state:/state
+      - hub:/models/hub:ro
+      - checkpoints:/app/checkpoints:ro
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 150s
+      retries: 4
+networks:
+  entry: {}
+  private:
+    internal: true
+volumes:
+  state:
+  hub:
+    external: true
+    name: jane641_hub
+  checkpoints:
+    external: true
+    name: jane641_checkpoints

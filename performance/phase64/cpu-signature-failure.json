@@ -1,0 +1,207 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "profile": "cpu",
+  "ready_seconds": 28.110000000000582,
+  "torch": "2.2.2+cpu",
+  "image_bytes": {
+    "jane-web:local": 103747306,
+    "jane-api:cpu-local": 620143041
+  },
+  "auth_isolation_restart_export": "PASSED",
+  "runs": [
+    {
+      "mode": "quick",
+      "seconds": 32.4380000000001,
+      "outputs": {
+        "models": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.00610331876111656,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112612248280904
+        },
+        "verdict": "Uncertain",
+        "p_fake": 0.001506624551394986,
+        "review_reasons": [
+          "Quick Scan provides preliminary whole-image evidence only.",
+          "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+        ],
+        "detectors": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+            "completed",
+            0.00610331876111656
+          ],
+          "DDA DINOv2-L/14 (NeurIPS 2025)": [
+            "completed",
+            0.027112612248280904
+          ]
+        },
+        "local": {
+          "score": null,
+          "review_required": null,
+          "status": "not_run"
+        },
+        "maps": {}
+      },
+      "performance": {
+        "forensics_seconds": 0.030720142000063788,
+        "classifier_inference_seconds": 5.8855478700002095,
+        "peak_allocated_bytes": null,
+        "peak_reserved_bytes": null,
+        "total_seconds": 30.030896119999852,
+        "memory_before": {
+          "process_rss_bytes": 425644032,
+          "system_available_bytes": 6637772800,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "memory_after": {
+          "process_rss_bytes": 3081117696,
+          "system_available_bytes": 4495056896,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "cache_hits": 0,
+        "cache_misses": 2,
+        "completed_detectors": 2,
+        "failed_detectors": 0
+      },
+      "parity": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "vs_gpu": {
+        "max_delta": 8.727476297730463e-08,
+        "changed": [
+          "/review_reasons"
+        ],
+        "maps_identical": true,
+        "passed": false
+      }
+    },
+    {
+      "mode": "quick",
+      "seconds": 3.813000000000102,
+      "outputs": {
+        "models": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.00610331876111656,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112612248280904
+        },
+        "verdict": "Uncertain",
+        "p_fake": 0.001506624551394986,
+        "review_reasons": [
+          "Quick Scan provides preliminary whole-image evidence only.",
+          "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+        ],
+        "detectors": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+            "completed",
+            0.00610331876111656
+          ],
+          "DDA DINOv2-L/14 (NeurIPS 2025)": [
+            "completed",
+            0.027112612248280904
+          ]
+        },
+        "local": {
+          "score": null,
+          "review_required": null,
+          "status": "not_run"
+        },
+        "maps": {}
+      },
+      "performance": {
+        "forensics_seconds": 0.016672909999670082,
+        "classifier_inference_seconds": 3.566747752000083,
+        "peak_allocated_bytes": null,
+        "peak_reserved_bytes": null,
+        "total_seconds": 3.6421352009997463,
+        "memory_before": {
+          "process_rss_bytes": 3081121792,
+          "system_available_bytes": 4483334144,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "memory_after": {
+          "process_rss_bytes": 3082231808,
+          "system_available_bytes": 4471603200,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "cache_hits": 2,
+        "cache_misses": 0,
+        "completed_detectors": 2,
+        "failed_detectors": 0
+      },
+      "parity": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "vs_gpu": {
+        "max_delta": 8.727476297730463e-08,
+        "changed": [
+          "/review_reasons"
+        ],
+        "maps_identical": true,
+        "passed": false
+      }
+    }
+  ],
+  "cgroup_peak_bytes": 3847495680,
+  "batch": {
+    "counts": {
+      "queued": 0,
+      "running": 0,
+      "completed": 2,
+      "partially_completed": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "seconds": 6.734999999999673
+  },
+  "failure": {
+    "mode": "deep",
+    "outputs": {
+      "models": null,
+      "verdict": null,
+      "p_fake": null,
+      "review_reasons": null,
+      "detectors": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+          "completed",
+          0.00610331876111656
+        ],
+        "DDA DINOv2-L/14 (NeurIPS 2025)": [
+          "completed",
+          0.027112612248280904
+        ],
+        "GenD PE-L/14 (WACV 2026)": [
+          "not_run",
+          null
+        ],
+        "GenD CLIP-L/14 (WACV 2026)": [
+          "not_run",
+          null
+        ]
+      },
+      "local": {
+        "score": null,
+        "review_required": null,
+        "status": null
+      },
+      "maps": {}
+    },
+    "error": "name 'safe_error' is not defined",
+    "details": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": null,
+      "DDA DINOv2-L/14 (NeurIPS 2025)": null,
+      "GenD PE-L/14 (WACV 2026)": null,
+      "GenD CLIP-L/14 (WACV 2026)": null
+    }
+  }
+}

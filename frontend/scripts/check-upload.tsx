@@ -39,7 +39,8 @@ async function main() {
   const {displayVerdict}=await import('../src/components/case-summary');
   const root=createRoot(dom.window.document.getElementById('root')!);
   const waitFor=async(predicate:()=>boolean,label:string)=>{
-    const deadline=Date.now()+120000;
+    // WSL bind mounts can take several minutes to read cold checkpoints.
+    const deadline=Date.now()+(process.env.JANE_SMOKE_COOKIE?420000:120000);
     while(Date.now()<deadline){
       if(predicate())return;
       await act(async()=>{await new Promise(resolve=>setTimeout(resolve,250));});
@@ -128,8 +129,14 @@ async function main() {
       assert(local?.querySelector('img[alt^="TruFor reliability map"]'),'TruFor must retain its genuine reliability map');
       assert(local?.querySelector('img[alt="TruFor manipulation overlay"]'),'The selected model must expose its overlay');
     }
-    assert(dom.window.document.body.textContent?.includes('Manual review required'));
-    assert(dom.window.document.body.textContent?.includes('Full image'));
+    const reviewBox=dom.window.document.querySelector('.review-box');
+    assert.equal(!!reviewBox,!!result.review_reasons?.length);
+    if(reviewBox){
+      assert(reviewBox.textContent?.includes('Manual review required'));
+      for(const reason of result.review_reasons??[])assert(reviewBox.textContent?.includes(reason));
+    }
+    assert.equal(!!dom.window.document.querySelector('.region-grid')?.textContent?.includes('Full image'),
+      result.faces.some(region=>region.full_image));
     assert(dom.window.document.body.textContent?.includes('Whole-image detectors check synthesis'));
     assert(!dom.window.document.body.textContent?.includes('Investigation agent'));
     const button=(text:string)=>Array.from(dom.window.document.querySelectorAll('button')).find(element=>element.getAttribute('aria-label')===text||element.textContent?.trim()===text);

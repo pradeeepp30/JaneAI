@@ -1,0 +1,70 @@
+{
+  "src/api/advanced_edits.py": {
+    "before": "8eea94bfb9302cdda41273139640f93d40539a6d7af75e050f36a923a9a43936",
+    "after": "fbae30dc66b7ab952277aa7286d189c551313eabfa82a48a15c13074782dcdeb",
+    "edits": [
+      [
+        3,
+        3,
+        [
+          "import os\n"
+        ]
+      ],
+      [
+        19,
+        20,
+        [
+          "# A second FUSED backbone can exceed the entire Docker Desktop VM during load.\n",
+          "@lru_cache(maxsize=0 if os.getenv(\"JANE_LOW_MEMORY\") == \"1\" else 3)\n"
+        ]
+      ],
+      [
+        30,
+        30,
+        [
+          "    if os.getenv(\"JANE_LOW_MEMORY\") == \"1\":\n",
+          "        # Whole-image outputs have already been materialized. Retain the\n",
+          "        # classifier cache across Quick scans but free it before Deep models.\n",
+          "        from src.api.runtime import CACHE_BYTES, trim_cache\n",
+          "        from src.api.server import wrappers\n",
+          "        trim_cache(wrappers, reserve=CACHE_BYTES)\n"
+        ]
+      ]
+    ]
+  },
+  "src/api/local_edits.py": {
+    "before": "cd19b72d8cbc8f8149156cb34f346f9c3320278a4c46de3010534d4a6b7c0959",
+    "after": "3474d14aa1ad933e5077bf7345e0ba47650bb898566e49ef4ed4d369ecbc9804",
+    "edits": [
+      [
+        13,
+        13,
+        [
+          "from src.utils.privacy import safe_error\n"
+        ]
+      ]
+    ]
+  },
+  "src/models/edit_ensemble.py": {
+    "before": "b5add06802cbd7cb03da9ba9ab335658da1193ccf470e02efb5b3d39f25e44fa",
+    "after": "1af8a93bafc13a76bdb175c5d866c495a1edd814ae842ecb1f591aff242cfae8",
+    "edits": [
+      [
+        3,
+        4,
+        [
+          "from pathlib import Path, PureWindowsPath\n"
+        ]
+      ],
+      [
+        19,
+        20,
+        [
+          "    # The stored profile was signed in Windows path order. Preserve that order\n",
+          "    # across hosts while hashing every original relative name and source byte.\n",
+          "    for path in sorted(paths, key=lambda p: PureWindowsPath(p.relative_to(root))):\n"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "profile": "native-cuda",
+  "torch": "2.2.2+cu121",
+  "threads": 4,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cudnn": 8801,
+  "quick": {
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+      "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+    },
+    "verdict": "Uncertain",
+    "p_fake": 0.0015066170861345305,
+    "review_reasons": [
+      "Quick Scan provides preliminary whole-image evidence only."
+    ],
+    "detectors": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+        "completed",
+        0.006103231486353583
+      ],
+      "DDA DINOv2-L/14 (NeurIPS 2025)": [
+        "completed",
+        0.027112637422190836
+      ]
+    },
+    "local": {
+      "score": null,
+      "review_required": null,
+      "status": "not_run"
+    },
+    "maps": {}
+  },
+  "quick_seconds": 6.5,
+  "peak_working_set_bytes": 5370101760,
+  "deep": {
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103231486353583,
+      "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112637422190836
+    },
+    "verdict": "Likely Real",
+    "p_fake": 0.0015066170861345305,
+    "review_reasons": [],
+    "detectors": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+        "completed",
+        0.006103231486353583
+      ],
+      "DDA DINOv2-L/14 (NeurIPS 2025)": [
+        "completed",
+        0.027112637422190836
+      ],
+      "GenD PE-L/14 (WACV 2026)": [
+        "not_applicable",
+        null
+      ],
+      "GenD CLIP-L/14 (WACV 2026)": [
+        "not_applicable",
+        null
+      ],
+      "TruFor": [
+        "completed",
+        0.5338261127471924
+      ],
+      "FUSED OpenSDID": [
+        "completed",
+        0.9998490810394287
+      ],
+      "FUSED So-Fake": [
+        "completed",
+        0.026886742562055588
+      ],
+      "DetectiveSAM newer-editor release": [
+        "completed",
+        0.9764888882637024
+      ],
+      "CAT-Net v2": [
+        "completed",
+        null
+      ]
+    },
+    "local": {
+      "score": 0.35009287944130324,
+      "review_required": false,
+      "status": "completed"
+    },
+    "maps": {
+      "('trufor', 'anomaly')": "afddfdd0f9bca3d4e67b97cb0bbff69dc614434a7f9312a943da3f8ef3cbdce5",
+      "('trufor', 'reliability')": "b2ba4fd3a5335ea3fa8a4a6eba8baa93bf457dc953f8c5a0e1397065b4745f8b",
+      "('catnet', 'anomaly')": "13ae2a49c61b691914184942fd9223906fc5f92e33b73684728724b7102dc5b2"
+    }
+  },
+  "deep_seconds": 66.39000000000033
+}

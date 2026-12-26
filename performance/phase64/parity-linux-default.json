@@ -1,0 +1,142 @@
+{
+  "cpu": [
+    {
+      "mode": "quick",
+      "seconds": 34.34299999999985,
+      "same_device": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "local_delta": null,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 3.49761913589694e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 1.0872863616395723e-08
+      }
+    },
+    {
+      "mode": "quick",
+      "seconds": 4.094000000000051,
+      "same_device": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "local_delta": null,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 3.49761913589694e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 1.0872863616395723e-08
+      }
+    },
+    {
+      "mode": "deep",
+      "seconds": 215.5619999999999,
+      "same_device": {
+        "max_delta": 2.8967857360839844e-05,
+        "changed": [],
+        "maps_identical": false,
+        "passed": true
+      },
+      "local_delta": 3.306845197670327e-08,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 3.49761913589694e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 1.0872863616395723e-08,
+        "TruFor": 2.8967857360839844e-05,
+        "FUSED OpenSDID": 0.0,
+        "FUSED So-Fake": 2.60770320892334e-08,
+        "DetectiveSAM newer-editor release": 0.0
+      }
+    },
+    {
+      "mode": "deep",
+      "seconds": 238.0,
+      "same_device": {
+        "max_delta": 2.8967857360839844e-05,
+        "changed": [],
+        "maps_identical": false,
+        "passed": true
+      },
+      "local_delta": 3.306845197670327e-08,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 3.49761913589694e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 1.0872863616395723e-08,
+        "TruFor": 2.8967857360839844e-05,
+        "FUSED OpenSDID": 0.0,
+        "FUSED So-Fake": 2.60770320892334e-08,
+        "DetectiveSAM newer-editor release": 0.0
+      }
+    }
+  ],
+  "cuda": [
+    {
+      "mode": "quick",
+      "seconds": 92.21799999999985,
+      "same_device": {
+        "max_delta": 4.34914534316877e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "local_delta": null,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08
+      }
+    },
+    {
+      "mode": "quick",
+      "seconds": 2.0469999999995707,
+      "same_device": {
+        "max_delta": 4.34914534316877e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "local_delta": null,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08
+      }
+    },
+    {
+      "mode": "deep",
+      "seconds": 314.1090000000004,
+      "same_device": {
+        "max_delta": 0.0001713898867966579,
+        "changed": [],
+        "maps_identical": false,
+        "passed": false
+      },
+      "local_delta": 0.0001713898867966579,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08,
+        "TruFor": 1.1920928955078125e-07,
+        "FUSED OpenSDID": 2.9802322387695312e-06,
+        "FUSED So-Fake": 2.5562942028045654e-05,
+        "DetectiveSAM newer-editor release": 7.033348083496094e-05
+      }
+    },
+    {
+      "mode": "deep",
+      "seconds": 276.5630000000001,
+      "same_device": {
+        "max_delta": 0.0001713898867966579,
+        "changed": [],
+        "maps_identical": false,
+        "passed": false
+      },
+      "local_delta": 0.0001713898867966579,
+      "detector_deltas": {
+        "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+        "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08,
+        "TruFor": 1.1920928955078125e-07,
+        "FUSED OpenSDID": 2.9802322387695312e-06,
+        "FUSED So-Fake": 2.5562942028045654e-05,
+        "DetectiveSAM newer-editor release": 7.033348083496094e-05
+      }
+    }
+  ]
+}

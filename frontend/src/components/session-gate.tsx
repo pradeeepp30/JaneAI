@@ -1,5 +1,6 @@
 ﻿'use client';
 import {useEffect, useState, type ReactNode, type FormEvent} from 'react';
+import {SystemHealth} from './system-health';
 import {LockKeyhole} from 'lucide-react';
 import {useAppearance} from './workstation-shell';
 
@@ -115,6 +116,7 @@ export function AccountPanel(){
   return <section className="session-account" aria-label="Session">
     {account&&<p><b>{account.username}</b> / {account.tenant} / {account.role}</p>}
     <button onClick={()=>window.dispatchEvent(new Event('jane-logout'))}>Sign out</button>
+    {account?.role==='admin'&&<SystemHealth/>}
     {jobs.length>0&&<details><summary>My retained jobs ({jobs.length}/4)</summary>
       {jobs.map(job=><div key={job.id}><span>{job.filename} / {job.phase}</span><button onClick={()=>release(job)}>Clear</button></div>)}
     </details>}

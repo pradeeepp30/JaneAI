@@ -1,0 +1,95 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "profile": "native",
+  "torch": "2.2.2+cu121",
+  "quick": {
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103283784925201,
+      "DDA DINOv2-L/14 (NeurIPS 2025)": 0.02711262312114452
+    },
+    "verdict": "Uncertain",
+    "p_fake": 0.0015066216116066218,
+    "review_reasons": [
+      "Quick Scan provides preliminary whole-image evidence only.",
+      "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+    ],
+    "detectors": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+        "completed",
+        0.006103283784925201
+      ],
+      "DDA DINOv2-L/14 (NeurIPS 2025)": [
+        "completed",
+        0.02711262312114452
+      ]
+    },
+    "local": {
+      "score": null,
+      "review_required": null,
+      "status": "not_run"
+    },
+    "maps": {}
+  },
+  "quick_seconds": 12.764999999999873,
+  "peak_working_set_bytes": 8383074304,
+  "deep": {
+    "models": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.006103283784925201,
+      "DDA DINOv2-L/14 (NeurIPS 2025)": 0.02711262312114452
+    },
+    "verdict": "Uncertain",
+    "p_fake": 0.0015066216116066218,
+    "review_reasons": [
+      "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+    ],
+    "detectors": {
+      "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+        "completed",
+        0.006103283784925201
+      ],
+      "DDA DINOv2-L/14 (NeurIPS 2025)": [
+        "completed",
+        0.02711262312114452
+      ],
+      "GenD PE-L/14 (WACV 2026)": [
+        "not_applicable",
+        null
+      ],
+      "GenD CLIP-L/14 (WACV 2026)": [
+        "not_applicable",
+        null
+      ],
+      "TruFor": [
+        "completed",
+        0.5337581634521484
+      ],
+      "FUSED OpenSDID": [
+        "completed",
+        0.999852180480957
+      ],
+      "FUSED So-Fake": [
+        "completed",
+        0.02671590819954872
+      ],
+      "DetectiveSAM newer-editor release": [
+        "completed",
+        0.9672191143035889
+      ],
+      "CAT-Net v2": [
+        "completed",
+        null
+      ]
+    },
+    "local": {
+      "score": 0.3335325974735875,
+      "review_required": false,
+      "status": "completed"
+    },
+    "maps": {
+      "('trufor', 'anomaly')": "50839193e17d082207e1410bd5b92db759994bae229fc48458cc9b6457577368",
+      "('trufor', 'reliability')": "cd0cf35dc28bbf211f06015e05fbe521a2b297e7e4b156e8a0fc54b82a05f275",
+      "('catnet', 'anomaly')": "1db8cd13ab0086cd80e4cbf3eb0a945e412ec532a14ef0d70522e4867ec6bfc7"
+    }
+  },
+  "deep_seconds": 131.60899999999992
+}

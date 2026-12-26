@@ -9,7 +9,7 @@ async function forward(request:NextRequest, context:Context) {
   if (path.some(segment => !/^[a-z0-9-]+$/.test(segment)))
     return Response.json({detail:'Unknown API endpoint'},{status:404});
   const endpoint=path.join('/');
-  const service = /^(auth\/(login|session|logout)|health|models|benchmarks|model-downloads|forensics\/(compare|lens|stress)|jobs(\/[a-f0-9]{32}(\/(explain|pdf|cancel|evidence|maps\/(trufor|catnet)\/(anomaly|reliability|tiled_anomaly)))?)?)$/;
+  const service = /^(system\/(health|metrics)|auth\/(login|session|logout)|health|models|benchmarks|model-downloads|forensics\/(compare|lens|stress)|jobs(\/[a-f0-9]{32}(\/(explain|pdf|cancel|evidence|maps\/(trufor|catnet)\/(anomaly|reliability|tiled_anomaly)))?)?)$/;
   const cases = /^cases(\/(import|packages\/verify)|\/[a-f0-9]{32}(\/(pdf|attach|export|verify|compare|annotations|relationships|artifacts\/[a-f0-9]{32}|batches(\/[a-f0-9]{32}(\/(retry|cancel))?)?|evidence(\/[a-f0-9]{32}(\/(original|similar|runs\/[a-f0-9]{32}))?)?))?)?$/;
   if (!(service.test(endpoint)||cases.test(endpoint))) return Response.json({detail:'Unknown API endpoint'},{status:404});
   try {
@@ -31,6 +31,8 @@ async function forward(request:NextRequest, context:Context) {
     if(length !== null && (!/^\d+$/.test(length) || Number(length)>limit))
       return Response.json({detail:'Request exceeds size limit.'},{status:413});
     const headers=new Headers();
+    const key=request.headers.get('idempotency-key');
+    if(key) headers.set('idempotency-key',key);
     const token=request.cookies.get('jane_session')?.value;
     if(token && /^[A-Za-z0-9_-]{43}$/.test(token)) headers.set('cookie','jane_session='+token);
     if(request.headers.has('content-type')) headers.set('content-type',request.headers.get('content-type')!);
@@ -50,6 +52,8 @@ async function forward(request:NextRequest, context:Context) {
       const cookie=response.headers.get('set-cookie');
       if(cookie?.startsWith('jane_session=')) outgoing.set('set-cookie',cookie.replace(/Path=\//i,'Path=/api'));
     }
+    const correlation=response.headers.get('x-request-id');
+    if(correlation) outgoing.set('x-request-id',correlation);
     const disposition = response.headers.get('content-disposition');
     if(disposition) outgoing.set('content-disposition',disposition);
     return new Response(response.body,{status:response.status,headers:outgoing});

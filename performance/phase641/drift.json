@@ -1,0 +1,13 @@
+{
+  "first": 368,
+  "layer": "encoder.blocks3.0.mlp.fc1.out",
+  "input_equal": true,
+  "native": 0.35009287944130324,
+  "linux": 0.3502642693280999,
+  "one_stream_delta": {
+    "trufor": 0.0,
+    "sota_top": -0.00015056368513954865,
+    "fused_opensdi": 0.00028904384632011393,
+    "fused_sofake": 3.296103627936642e-05
+  }
+}
