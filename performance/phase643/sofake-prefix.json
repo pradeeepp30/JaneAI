@@ -1,0 +1,44 @@
+{
+  "index": 367,
+  "previous": [
+    [
+      "encoder.blocks3.0.mlp.fc1 Linear.in/0",
+      "float32",
+      [
+        1,
+        1024,
+        320
+      ],
+      "98f196a15e086fe6fc6ae4563849e1609fe5cd7a619d560111626feb0190c376",
+      true
+    ]
+  ],
+  "native": [
+    "encoder.blocks3.0.mlp.fc1 Linear.out",
+    "float16",
+    [
+      1,
+      1024,
+      1280
+    ],
+    "15ac070ba54dc98399522d7747902d8b581cc6711748dc8b888d25e591e6e6e5",
+    true
+  ],
+  "linux": [
+    "encoder.blocks3.0.mlp.fc1 Linear.out",
+    "float16",
+    [
+      1,
+      1024,
+      1280
+    ],
+    "779eccb8906da05e0c4a759b38a06d645df6948b6c840695f670ad6db9d9425b",
+    true
+  ],
+  "no_reduction": "779eccb8906da05e0c4a759b38a06d645df6948b6c840695f670ad6db9d9425b",
+  "fp32": "a872b660983dd799413643c321fb7c26fc35451f33aae78dcec98d7d5986ad44",
+  "native_fp32": {
+    "max_error": 0.0030889511108398438,
+    "sha": "96468f6be071030b0d9b30176a6120feeba4d205d5ad3dd3c8f4f2d835c1e82a"
+  }
+}

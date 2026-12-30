@@ -1,0 +1,142 @@
+{
+  "versions": {
+    "torch": "2.2.2+cu121",
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "flash": true,
+    "workspace": ":4096:8",
+    "runtime": 12010,
+    "driver_api": 13050,
+    "blas": 120103
+  },
+  "sha256": "204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056",
+  "pixels": "74873394c223275db3e4429db0b64550994067a5d2bfd6bc7e9881fafb34c309",
+  "models": {
+    "sota_top": {
+      "load_transfer": 2.4437165889994503,
+      "fp32": {
+        "encoder.trunk.blocks.0.attn.qkv Linear": {
+          "max_error": 0.0022530555725097656,
+          "sha": "0012e965ed8c45325afeafc05ab0107718e1564a70e62a6a4e78a2ad86eda19b"
+        },
+        "encoder.trunk.blocks.1.attn.qkv Linear": {
+          "max_error": 0.0018780231475830078,
+          "sha": "b7dc1285dcab73fcbcea8254eb843c89ceea52dea25b142062381e9e6072481c"
+        },
+        "encoder.trunk.blocks.2.attn.qkv Linear": {
+          "max_error": 0.0035614967346191406,
+          "sha": "67d864e7e404670f9d9f5221f45c5db465d98c56acb2a20179f51d878c381b9e"
+        },
+        "encoder.trunk.blocks.3.attn.qkv Linear": {
+          "max_error": 0.002251148223876953,
+          "sha": "66e9fb416dd408b40ece359adda5c527537c661ed170c51a311a851759f89e3a"
+        },
+        "encoder.trunk.blocks.4.attn.qkv Linear": {
+          "max_error": 0.0021219253540039062,
+          "sha": "77098f09feb530f6c002978b62429aa9be2b8a720aa7b9377267f405cc05fb40"
+        }
+      },
+      "trace": {
+        "seconds": 8.511735414000213,
+        "score": 0.6797158718109131,
+        "rss": 1549680640,
+        "peak": 530661376,
+        "reserved": 759169024,
+        "cgroup": {
+          "memory.current": 3442393088,
+          "memory.max": 6979321856,
+          "memory.peak": 3442393088,
+          "memory.swap.current": 0,
+          "oom_kill": 0,
+          "high": 0,
+          "max": 0,
+          "nr_throttled": 0
+        },
+        "tf32": false,
+        "cudnn_tf32": false
+      },
+      "default": {
+        "seconds": 11.556387106998955,
+        "score": 0.6797158718109131,
+        "rss": 1570078720,
+        "peak": 529620992,
+        "reserved": 759169024,
+        "cgroup": {
+          "memory.current": 3462500352,
+          "memory.max": 6979321856,
+          "memory.peak": 3462500352,
+          "memory.swap.current": 0,
+          "oom_kill": 0,
+          "high": 0,
+          "max": 0,
+          "nr_throttled": 0
+        },
+        "tf32": false,
+        "cudnn_tf32": false
+      },
+      "standard": {
+        "seconds": 0.9575415060007799,
+        "score": 0.6797158718109131,
+        "rss": 1573232640,
+        "peak": 529620992,
+        "reserved": 759169024,
+        "cgroup": {
+          "memory.current": 3465646080,
+          "memory.max": 6979321856,
+          "memory.peak": 3465646080,
+          "memory.swap.current": 0,
+          "oom_kill": 0,
+          "high": 0,
+          "max": 0,
+          "nr_throttled": 0
+        },
+        "tf32": false,
+        "cudnn_tf32": false
+      },
+      "deterministic": {
+        "error": "cumsum_cuda_kernel does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your a"
+      }
+    },
+    "fused_sofake": {
+      "load_transfer": 33.63337268199939,
+      "default": {
+        "seconds": 1.2409781099995598,
+        "score": 0.2463066428899765,
+        "rss": 1544155136,
+        "peak": 2074173952,
+        "reserved": 2193620992,
+        "cgroup": {
+          "memory.current": 4263632896,
+          "memory.max": 6979321856,
+          "memory.peak": 6939762688,
+          "memory.swap.current": 51314688,
+          "oom_kill": 0,
+          "high": 0,
+          "max": 0,
+          "nr_throttled": 0
+        },
+        "tf32": false,
+        "cudnn_tf32": false
+      },
+      "standard": {
+        "seconds": 0.3451707999993232,
+        "score": 0.24644264578819275,
+        "rss": 1544667136,
+        "peak": 2074173952,
+        "reserved": 2193620992,
+        "cgroup": {
+          "memory.current": 4263895040,
+          "memory.max": 6979321856,
+          "memory.peak": 6939762688,
+          "memory.swap.current": 51314688,
+          "oom_kill": 0,
+          "high": 0,
+          "max": 0,
+          "nr_throttled": 0
+        },
+        "tf32": false,
+        "cudnn_tf32": false
+      }
+    }
+  }
+}

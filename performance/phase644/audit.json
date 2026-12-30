@@ -1,0 +1,424 @@
+{
+  "limit": 0.0001,
+  "profile": "51298b2258ec8ac6",
+  "deep": {
+    "default": [
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08,
+          "DetectiveSAM newer-editor release": 7.033348083496094e-05,
+          "FUSED OpenSDID": 2.9802322387695312e-06,
+          "FUSED So-Fake": 2.5562942028045654e-05,
+          "TruFor": 1.1920928955078125e-07,
+          "origin": 1.6716293180403519e-09,
+          "local": 0.0001713898867966579
+        },
+        "map_hashes_equal": false
+      },
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 1.1570481189479564e-08,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 4.34914534316877e-08,
+          "DetectiveSAM newer-editor release": 7.033348083496094e-05,
+          "FUSED OpenSDID": 2.9802322387695312e-06,
+          "FUSED So-Fake": 2.5562942028045654e-05,
+          "TruFor": 1.1920928955078125e-07,
+          "origin": 1.6716293180403519e-09,
+          "local": 0.0001713898867966579
+        },
+        "map_hashes_equal": false
+      }
+    ],
+    "disable_lt": [
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.0,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.0,
+          "DetectiveSAM newer-editor release": 7.671117782592773e-05,
+          "FUSED OpenSDID": 0.0,
+          "FUSED So-Fake": 0.00015372782945632935,
+          "TruFor": 0.0,
+          "origin": 0.0,
+          "local": 3.354551457102062e-05
+        },
+        "map_hashes_equal": true
+      },
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.0,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.0,
+          "DetectiveSAM newer-editor release": 7.671117782592773e-05,
+          "FUSED OpenSDID": 0.0,
+          "FUSED So-Fake": 0.00015372782945632935,
+          "TruFor": 0.0,
+          "origin": 0.0,
+          "local": 3.354551457102062e-05
+        },
+        "map_hashes_equal": true
+      }
+    ],
+    "disable_lt_flash": [
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.0,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.0,
+          "DetectiveSAM newer-editor release": 8.463859558105469e-05,
+          "FUSED OpenSDID": 0.0,
+          "FUSED So-Fake": 0.00015372782945632935,
+          "TruFor": 0.0,
+          "origin": 0.0,
+          "local": 1.6604918333884555e-05
+        },
+        "map_hashes_equal": true
+      },
+      {
+        "status": "FAIL",
+        "eligibility": true,
+        "decisions": true,
+        "drift": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.0,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.0,
+          "DetectiveSAM newer-editor release": 8.463859558105469e-05,
+          "FUSED OpenSDID": 0.0,
+          "FUSED So-Fake": 0.00015372782945632935,
+          "TruFor": 0.0,
+          "origin": 0.0,
+          "local": 1.6604918333884555e-05
+        },
+        "map_hashes_equal": true
+      }
+    ]
+  },
+  "local": [
+    {
+      "family": "coco:140513",
+      "sha256": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+      "delta": {
+        "fused_opensdi": 2.9802322387695312e-06,
+        "fused_sofake": 2.5562942028045654e-05,
+        "trufor": 1.1920928955078125e-07,
+        "sota_top": 7.033348083496094e-05,
+        "fusion": 0.0001713898867966579
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 0.00028904384632011393,
+        "fused_sofake": 3.296103627936642e-05,
+        "trufor": 0.0,
+        "sota_top": -0.00015056368513954865
+      },
+      "interaction": -5.1310663273795853e-08
+    },
+    {
+      "family": "coco:393224",
+      "sha256": "4458512e5e88851573be6816c60f292e8bc9aad19207fbfc6bc53231648e8c0e",
+      "delta": {
+        "fused_opensdi": 9.5367431640625e-07,
+        "fused_sofake": 2.384185791015625e-07,
+        "trufor": 8.940696716308594e-08,
+        "sota_top": 6.54458999633789e-05,
+        "fusion": 0.0004149730549182218
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 7.529011711171485e-05,
+        "fused_sofake": -0.00047627092182744857,
+        "trufor": 0.0,
+        "sota_top": -1.4059203346517002e-05
+      },
+      "interaction": 6.695314402893615e-08
+    },
+    {
+      "family": "coco:399759",
+      "sha256": "6b4310c76c53f42eec20621805286f74eff4f9754e5812b17d94dea5637ad124",
+      "delta": {
+        "fused_opensdi": 0.0002581477165222168,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": 0.00036531686782836914,
+        "fusion": 3.317879783637512e-05
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 6.880432169564799e-05,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": -0.00010199386000586674
+      },
+      "interaction": 1.0740473843640075e-08
+    },
+    {
+      "family": "coco:341070",
+      "sha256": "66682685cf4bca612cdec16807f7bca5800299f30ab42612127b76b1e63d4480",
+      "delta": {
+        "fused_opensdi": 0.00046572089195251465,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": 0.0026978254318237305,
+        "fusion": 0.0
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 0.0,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": 0.0
+      },
+      "interaction": 0.0
+    },
+    {
+      "family": "coco:253975",
+      "sha256": "88b2be4ee9554f8743b292c9741f93171ff72cccae195a1acdd793dee0ed63aa",
+      "delta": {
+        "fused_opensdi": 0.0012183785438537598,
+        "fused_sofake": 0.0018117427825927734,
+        "trufor": 2.086162567138672e-07,
+        "sota_top": 2.9146671295166016e-05,
+        "fusion": 0.0022749540411301505
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": -0.0019591904552020423,
+        "fused_sofake": -0.00032637911716026924,
+        "trufor": 0.0,
+        "sota_top": 9.74953089927233e-06
+      },
+      "interaction": 8.66000332888639e-07
+    },
+    {
+      "family": "coco:75065",
+      "sha256": "d4787d5e04780fc83cfe100c9d4732dc530627cce73e6840ad7737d9dfb26e12",
+      "delta": {
+        "fused_opensdi": 0.0011931061744689941,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": 3.2186508178710938e-06,
+        "fusion": 4.810223692211513e-05
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 4.896521147415567e-05,
+        "fused_sofake": 0.0,
+        "trufor": 0.0,
+        "sota_top": -8.628151423328845e-07
+      },
+      "interaction": -1.5940970765626616e-10
+    },
+    {
+      "family": "coco:319096",
+      "sha256": "5f4f72839520efa8a39ca91630789a36772817d9587ccee13bbc833366f812dd",
+      "delta": {
+        "fused_opensdi": 4.0666782297194004e-07,
+        "fused_sofake": 0.0004176497459411621,
+        "trufor": 1.4901161193847656e-08,
+        "sota_top": 0.0006502866744995117,
+        "fusion": 0.00014233746856573415
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 4.374986078017895e-05,
+        "fused_sofake": 0.00011467805955253652,
+        "trufor": 0.0,
+        "sota_top": -0.00030063341378450126
+      },
+      "interaction": -1.3197511394835715e-07
+    },
+    {
+      "family": "coco:122896",
+      "sha256": "204b539a470653f4ad2cefb723b26b78510b89e8b15dffc5614637750e963056",
+      "delta": {
+        "fused_opensdi": 0.00019943714141845703,
+        "fused_sofake": 0.00081673264503479,
+        "trufor": 1.7881393432617188e-07,
+        "sota_top": 0.00048667192459106445,
+        "fusion": 0.0004073136638621522
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": -0.00020225171194582225,
+        "fused_sofake": -0.00011778802781542419,
+        "trufor": 0.0,
+        "sota_top": -8.742491055771517e-05
+      },
+      "interaction": 1.5098645680944323e-07
+    },
+    {
+      "family": "coco:415314",
+      "sha256": "1be0af16479e845ded042324e87b4c43183f101bc37403c08c3f345e1c23f5b5",
+      "delta": {
+        "fused_opensdi": 0.0,
+        "fused_sofake": 2.8748181648552418e-06,
+        "trufor": 4.470348358154297e-08,
+        "sota_top": 0.0003260970115661621,
+        "fusion": 0.000152954991455595
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 0.0,
+        "fused_sofake": 8.766088096071045e-05,
+        "trufor": 0.0,
+        "sota_top": 6.527034243888896e-05
+      },
+      "interaction": 2.376805599557663e-08
+    },
+    {
+      "family": "coco:483587",
+      "sha256": "36abcd8529665cec611d35ca0b9d19ce3e32a57d15e895bbfe7607685f2fb473",
+      "delta": {
+        "fused_opensdi": 0.00032875314354896545,
+        "fused_sofake": 3.626011312007904e-05,
+        "trufor": 2.086162567138672e-07,
+        "sota_top": 0.0001990795135498047,
+        "fusion": 2.244067899881408e-05
+      },
+      "same_review": true,
+      "within_limit": false,
+      "replace_one": {
+        "fused_opensdi": 6.530096989620926e-05,
+        "fused_sofake": 3.8029927160176946e-05,
+        "trufor": 0.0,
+        "sota_top": -8.08593796113588e-05
+      },
+      "interaction": -3.0838446213321546e-08
+    }
+  ],
+  "full_eligibility_for_local": null,
+  "synthetic": {
+    "middle": {
+      "before": {
+        "sota_top": 0.5,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.499999
+      },
+      "after": {
+        "sota_top": 0.5,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.500001
+      },
+      "a": 0.18958704115055164,
+      "b": 0.18958711941357675,
+      "delta": 7.826302511615424e-08,
+      "flip": false
+    },
+    "saturated": {
+      "before": {
+        "sota_top": 0.5,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.999989
+      },
+      "after": {
+        "sota_top": 0.5,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.9999910000000001
+      },
+      "a": 0.3261371444002734,
+      "b": 0.3289514519373859,
+      "delta": 0.0028143075371124815,
+      "flip": false
+    },
+    "specialist": {
+      "before": {
+        "sota_top": 0.001,
+        "fused_sofake": 0.9999819530715942,
+        "fused_opensdi": 0.5
+      },
+      "after": {
+        "sota_top": 0.001,
+        "fused_sofake": 0.9999839530715943,
+        "fused_opensdi": 0.5
+      },
+      "a": 0.4857522423598669,
+      "b": 0.5151087940250981,
+      "delta": 0.029356551665231212,
+      "flip": true
+    },
+    "stack": {
+      "before": {
+        "sota_top": 0.9987876633949532,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.5
+      },
+      "after": {
+        "sota_top": 0.9987896633949532,
+        "fused_sofake": 0.5,
+        "fused_opensdi": 0.5
+      },
+      "a": 0.4999553148875356,
+      "b": 0.5000447219720165,
+      "delta": 8.940708448096357e-05,
+      "flip": true
+    }
+  },
+  "archived_versions": {
+    "native": {
+      "torch": "2.2.2+cu121",
+      "cuda": "12.1",
+      "cudnn": 8801,
+      "flash": true,
+      "workspace": ":4096:8",
+      "runtime": 12010,
+      "driver_api": 13050,
+      "blas": 120103
+    },
+    "linux": {
+      "torch": "2.2.2+cu121",
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "flash": true,
+      "workspace": ":4096:8",
+      "runtime": 12010,
+      "driver_api": 13050,
+      "blas": 120103
+    }
+  },
+  "efficient_matches_native": true,
+  "opensdi_no_reduction_vs_native": {
+    "n": 1310720,
+    "different": 211178,
+    "mean": 0.00019417134549257753,
+    "maximum": 0.0078125
+  },
+  "sofake_linux_reduction_changed": false,
+  "standard_linux_complete": false,
+  "inputs": {
+    "phase64/native-cuda.json": "d3339db381bc7fb9ac72d671d257a366430e6d188b2153d5f8f512ca5d447822",
+    "phase641/cuda.json": "52461331fb3e058377af2f9130872ac083a755b6669052fff13cd27207f2fc9b",
+    "phase641/retry/cuda.json": "8b15b4c29363fc6b2a842f52bab4a529c63eacf9f48b2cc25fea5f0fae61572c",
+    "phase641/both/cuda.json": "664b8d7b8eaec02db78a9aad1b71995c2f0c234282e91a4d2de14a0fb5777b8b",
+    "phase642/native.json": "6d66cab0e39ba319516250ae67c191adab1ecc7ae3ecaaf1f5c031198c310bd4",
+    "phase642/linux.json": "c7d2df4983fbb040e95ba6e038c4d0f6d28e94ef3946c05ef101d377ba9f121f",
+    "phase642/comparison.json": "be86a212e12c3d08e58dd1c5f959c1e47bd08501220aff5738b6f0030c9e8594",
+    "phase643/sensitivity.json": "2823f7d0240075e827d7057aa92cac86629a8d9eba209a28ffd11c5d1dbb7f7e",
+    "phase643/attention.json": "48c3da230c6e32e40779d6a4339f4d5fd607dac4ea39a6f9cafa39b733e24dcb",
+    "phase642/projection.json": "c70c24980f75b2992067f2d4bb731beb84cd37139d83b92712ab09a04d0a785f",
+    "phase643/sofake-prefix.json": "f52df057c07f196f341f4f2a9a113ccf8bd5b2d5487a8ecd211587d6ac56ed7d",
+    "phase643/comparison.json": "11b33a6f9cc649232565522999e119ab0638373ae14b17a937fa99d7f1a32051",
+    "phase643/native.json": "b3b4be679e1eb9383934c0efdf4be20881ae981f065838a78b7c61365ec0ea0e",
+    "phase643/linux.json": "92013b158da0e1437617c6cf9b479d55a2e3dc89cab1059ac8973a1eee48b1cb"
+  }
+}

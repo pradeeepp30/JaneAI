@@ -1,0 +1,155 @@
+{
+  "os": "Linux",
+  "python": "3.12.12",
+  "torch": "2.2.2+cu121",
+  "git": "39901f229520a5256505ec24782f716ee7ddc843",
+  "compiled_cuda": "12.1",
+  "build": "PyTorch built with:\n  - GCC 9.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.3.2 (Git Hash 2dc95a2ad0841e29db8b22fbccaf3e5da7992b01)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=2.2.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, \n",
+  "requirements": [
+    "nvidia-cuda-runtime-cu12 (==12.1.105) ; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "nvidia-cudnn-cu12 (==8.9.2.26) ; platform_system == \"Linux\" and platform_machine == \"x86_64\"",
+    "nvidia-cublas-cu12 (==12.1.3.1) ; platform_system == \"Linux\" and platform_machine == \"x86_64\""
+  ],
+  "packages": {
+    "torch": "2.2.2+cu121",
+    "nvidia-cuda-runtime-cu12": "12.1.105",
+    "nvidia-cublas-cu12": "12.1.3.1",
+    "nvidia-cudnn-cu12": "8.9.2.26",
+    "torchvision": "0.17.2+cu121"
+  },
+  "flags": {
+    "import": {
+      "flash": true,
+      "efficient": true,
+      "math": true,
+      "reduced": true,
+      "matmul_tf32": false,
+      "cudnn_tf32": true,
+      "deterministic": false,
+      "autocast": false,
+      "autocast_dtype": "torch.float16"
+    },
+    "no_flash": {
+      "flash": false,
+      "efficient": true,
+      "math": true,
+      "reduced": true,
+      "matmul_tf32": false,
+      "cudnn_tf32": true,
+      "deterministic": false,
+      "autocast": false,
+      "autocast_dtype": "torch.float16"
+    },
+    "efficient_only": {
+      "flash": false,
+      "efficient": true,
+      "math": false,
+      "reduced": true,
+      "matmul_tf32": false,
+      "cudnn_tf32": true,
+      "deterministic": false,
+      "autocast": false,
+      "autocast_dtype": "torch.float16"
+    }
+  },
+  "files": [
+    {
+      "path": "nvidia/cublas/lib/libcublas.so.12",
+      "mapped_after_import": true,
+      "size": 107473968,
+      "sha256": "37d1141111d6b935aa84156ad61fd3575350cad8d69d0916e9db7d37eef9b816"
+    },
+    {
+      "path": "nvidia/cublas/lib/libcublasLt.so.12",
+      "mapped_after_import": true,
+      "size": 515090264,
+      "sha256": "f97bfc2cf75dc40da650eb97aff63d3e195f500cc623c74f3fe33ce2ce2b71f4"
+    },
+    {
+      "path": "nvidia/cuda_nvrtc/lib/libnvrtc-builtins.so.12.1",
+      "mapped_after_import": false,
+      "size": 6842248,
+      "sha256": "6c5639ce397a9f5b82cd277432d146370674358334a4ce0d33fa9a5ca090ac8a"
+    },
+    {
+      "path": "nvidia/cuda_nvrtc/lib/libnvrtc.so.12",
+      "mapped_after_import": false,
+      "size": 56875328,
+      "sha256": "83ec9ad7775e89f6280286ba11eb9d28cafe49c2f777a3e051bcc881de7449fc"
+    },
+    {
+      "path": "nvidia/cuda_runtime/lib/libcudart.so.12",
+      "mapped_after_import": true,
+      "size": 679264,
+      "sha256": "9335f6a29ca91010e2da9f40e82fb4b28e3a4ae22fd385e1293e93bf3c46c9e6"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn.so.8",
+      "mapped_after_import": true,
+      "size": 150200,
+      "sha256": "ce8aa8f749e69cff5e83058495fc5595d1e6aa63ff26f27f745521b6e334ecce"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_adv_infer.so.8",
+      "mapped_after_import": false,
+      "size": 125141304,
+      "sha256": "50c02f961775d3aca2676369156435d964b5615719f8b44b49cd73edc21217f3"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_adv_train.so.8",
+      "mapped_after_import": false,
+      "size": 116248176,
+      "sha256": "2c8180a1232b79bd9820f3d3bee72ae5d30daddd46db30922a76fa13ac7e6fdf"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_cnn_infer.so.8",
+      "mapped_after_import": false,
+      "size": 647553136,
+      "sha256": "7db8a17d2c21a6f4684d99a073ca791c6600dbbbfc45e7b786ad8e42d0cf118b"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_cnn_train.so.8",
+      "mapped_after_import": false,
+      "size": 132457288,
+      "sha256": "c0768f3ee319e217e961baa1b4084a7d52900f0881c0364c371308bb1f58a226"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_ops_infer.so.8",
+      "mapped_after_import": false,
+      "size": 90621456,
+      "sha256": "e520be70d6ab22e5ac565049bdb7b1582483703b641c440a7c21e92e12715eae"
+    },
+    {
+      "path": "nvidia/cudnn/lib/libcudnn_ops_train.so.8",
+      "mapped_after_import": false,
+      "size": 70922856,
+      "sha256": "c89d9c871d0f1d1b3d1037234a66ebb09f990e3d5324c5025d45835d7d82d462"
+    },
+    {
+      "path": "torch/lib/libc10_cuda.so",
+      "mapped_after_import": true,
+      "size": 651977,
+      "sha256": "390583d25527a37120fecf01c5933a992e35f89a1ec11d8ff061711524f71a67"
+    },
+    {
+      "path": "torch/lib/libtorch_cpu.so",
+      "mapped_after_import": true,
+      "size": 475077825,
+      "sha256": "5dd8afc98a192ce10f81c5cc701d16e6bd9e78f034d0d0a264e8171b9bb6b9c1"
+    },
+    {
+      "path": "torch/lib/libtorch_cuda.so",
+      "mapped_after_import": true,
+      "size": 854964849,
+      "sha256": "479cbba12ed467cc106e68c7928d68be9519755a36fcfbc21510105c58298be3"
+    },
+    {
+      "path": "torch/lib/libtorch_cuda_linalg.so",
+      "mapped_after_import": false,
+      "size": 85427113,
+      "sha256": "4ef6fce877e40f2a137c4c22f6c7ee196152041833dede9581b3dc6950513e1b"
+    }
+  ],
+  "cuda_initialized": false,
+  "image": "sha256:3e7ba7fc20d31e4127c37369aee1b5fecf9b11d12dc414095e47218210544579"
+}

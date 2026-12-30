@@ -1,0 +1,167 @@
+{
+  "scores": {
+    "native_archive": {
+      "sota_top": 0.6802025437355042,
+      "fused_sofake": 0.2471233755350113,
+      "fused_opensdi": 0.9886244535446167,
+      "fusion": 0.2367857808430002
+    },
+    "native_trace": {
+      "sota_top": 0.6802025437355042,
+      "fused_sofake": 0.2471233755350113,
+      "fused_opensdi": 0.9886244535446167,
+      "fusion": 0.2367857808430002
+    },
+    "native_default": {
+      "sota_top": 0.6802025437355042,
+      "fused_sofake": 0.2471233755350113,
+      "fused_opensdi": 0.9886244535446167,
+      "fusion": 0.2367857808430002
+    },
+    "native_standard": {
+      "sota_top": 0.6796804070472717,
+      "fused_sofake": 0.2463066428899765,
+      "fused_opensdi": 0.9884250164031982,
+      "fusion": 0.2363721059088657
+    },
+    "linux_archive": {
+      "sota_top": 0.6797158718109131,
+      "fused_sofake": 0.2463066428899765,
+      "fused_opensdi": 0.9884250164031982,
+      "fusion": 0.23637846717913805
+    }
+  },
+  "comparisons": {
+    "native_trace vs native_archive": {
+      "delta": {
+        "sota_top": 0.0,
+        "fused_sofake": 0.0,
+        "fused_opensdi": 0.0,
+        "fusion": 0.0
+      },
+      "decision_equal": true,
+      "passed": true,
+      "maps": null
+    },
+    "native_trace vs native_default": {
+      "delta": {
+        "sota_top": 0.0,
+        "fused_sofake": 0.0,
+        "fused_opensdi": 0.0,
+        "fusion": 0.0
+      },
+      "decision_equal": true,
+      "passed": true,
+      "maps": {
+        "sota_top": {
+          "n": 262144,
+          "different": 0,
+          "mean": 0.0,
+          "maximum": 0.0
+        },
+        "fused_sofake": {
+          "n": 262144,
+          "different": 0,
+          "mean": 0.0,
+          "maximum": 0.0
+        },
+        "fused_opensdi": {
+          "n": 262144,
+          "different": 0,
+          "mean": 0.0,
+          "maximum": 0.0
+        }
+      }
+    },
+    "native_default vs native_archive": {
+      "delta": {
+        "sota_top": 0.0,
+        "fused_sofake": 0.0,
+        "fused_opensdi": 0.0,
+        "fusion": 0.0
+      },
+      "decision_equal": true,
+      "passed": true,
+      "maps": null
+    },
+    "native_standard vs native_archive": {
+      "delta": {
+        "sota_top": 0.0005221366882324219,
+        "fused_sofake": 0.00081673264503479,
+        "fused_opensdi": 0.00019943714141845703,
+        "fusion": 0.00041367493413449474
+      },
+      "decision_equal": true,
+      "passed": false,
+      "maps": null
+    },
+    "native_standard vs native_default": {
+      "delta": {
+        "sota_top": 0.0005221366882324219,
+        "fused_sofake": 0.00081673264503479,
+        "fused_opensdi": 0.00019943714141845703,
+        "fusion": 0.00041367493413449474
+      },
+      "decision_equal": true,
+      "passed": false,
+      "maps": {
+        "sota_top": {
+          "n": 262144,
+          "different": 260786,
+          "mean": 0.0002268658677166968,
+          "maximum": 0.0015621781349182129
+        },
+        "fused_sofake": {
+          "n": 262144,
+          "different": 109034,
+          "mean": 4.3479799032297706e-05,
+          "maximum": 0.0004419088363647461
+        },
+        "fused_opensdi": {
+          "n": 262144,
+          "different": 27951,
+          "mean": 3.8319058148772456e-08,
+          "maximum": 6.198883056640625e-06
+        }
+      }
+    }
+  },
+  "paired": {
+    "sota_top_default": {
+      "delta": 0.00048667192459106445,
+      "map": {
+        "n": 262144,
+        "different": 259136,
+        "mean": 0.00020886805920383722,
+        "maximum": 0.007795512676239014
+      }
+    },
+    "sota_top_standard": {
+      "delta": 3.546476364135742e-05,
+      "map": {
+        "n": 262144,
+        "different": 259868,
+        "mean": 0.00020255029330940033,
+        "maximum": 0.006233334541320801
+      }
+    },
+    "fused_sofake_default": {
+      "delta": 0.00081673264503479,
+      "map": {
+        "n": 262144,
+        "different": 98966,
+        "mean": 3.9337824814467126e-05,
+        "maximum": 0.00041180849075317383
+      }
+    },
+    "fused_sofake_standard": {
+      "delta": 0.00013600289821624756,
+      "map": {
+        "n": 262144,
+        "different": 32806,
+        "mean": 1.208052251477909e-05,
+        "maximum": 0.0002621561288833618
+      }
+    }
+  }
+}

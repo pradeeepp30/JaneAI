@@ -1,0 +1,78 @@
+{
+  "native": {
+    "default": {
+      "ops": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "4b0c0dc56e8c1d0eeb88a1213ca05920a5f5501c012c8af3c98786f2a9773dd5",
+      "matches_trace": true
+    },
+    "efficient": {
+      "ops": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "4b0c0dc56e8c1d0eeb88a1213ca05920a5f5501c012c8af3c98786f2a9773dd5",
+      "matches_trace": true
+    },
+    "math": {
+      "ops": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "a47b9444bd0294194daa771b540c483969598c64adebaf059583dcce13181f33",
+      "matches_trace": false
+    }
+  },
+  "linux": {
+    "default": {
+      "ops": [
+        "aten::_flash_attention_forward",
+        "aten::_scaled_dot_product_flash_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "47e55cf277d1b89097d1085f7d6dddd18e22c1eaf0e56beb6b0064845f39405c",
+      "matches_trace": true
+    },
+    "efficient": {
+      "ops": [
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "4b0c0dc56e8c1d0eeb88a1213ca05920a5f5501c012c8af3c98786f2a9773dd5",
+      "matches_trace": false
+    },
+    "math": {
+      "ops": [
+        "aten::_scaled_dot_product_attention_math",
+        "aten::scaled_dot_product_attention"
+      ],
+      "digest": "a47b9444bd0294194daa771b540c483969598c64adebaf059583dcce13181f33",
+      "matches_trace": false
+    }
+  },
+  "errors": {
+    "default": {
+      "n": 1835008,
+      "different": 1094,
+      "mean": 8.22407335882807e-09,
+      "maximum": 0.00048828125
+    },
+    "efficient": {
+      "n": 1835008,
+      "different": 0,
+      "mean": 0.0,
+      "maximum": 0.0
+    },
+    "math": {
+      "n": 1835008,
+      "different": 0,
+      "mean": 0.0,
+      "maximum": 0.0
+    }
+  }
+}
