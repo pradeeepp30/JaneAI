@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "production_promotion": false,
+  "candidates": [
+    {
+      "id": "5B.2/two_plus_jpeg",
+      "task": "local integrity",
+      "status": "development reference",
+      "rationale": "Family-held-out engineering comparator; 95th percentile training-family benign maxima.",
+      "dependencies": [
+        "scripts/phase5b2_policies.py",
+        "research/phase5d1/v1/fusion.json",
+        "research/phase5d3/v1/fusion.json",
+        "research/phase5b7/v1/checkpoint-audit.json"
+      ]
+    },
+    {
+      "id": "5B.5/identity",
+      "task": "local integrity",
+      "status": "independent fitting pending",
+      "rationale": "Frozen Phase 5C procedure; fit and dual thresholds require separate admitted families.",
+      "dependencies": [
+        "PHASE_5C_EVALUATION_PROTOCOL.md",
+        "research/phase5b7/v1/architecture.json"
+      ]
+    },
+    {
+      "id": "5D.1/depth2",
+      "task": "local integrity",
+      "status": "rejected",
+      "rationale": "Lower recall and higher false alarms.",
+      "dependencies": [
+        "research/phase5d1/fusion.py",
+        "research/phase5d1/v1/fusion.json"
+      ]
+    },
+    {
+      "id": "5D.2/regional",
+      "task": "local integrity and localization",
+      "status": "rejected",
+      "rationale": "No recall recovery and lower mean IoU.",
+      "dependencies": [
+        "research/phase5d2/study.py",
+        "research/phase5d2/v1/observations.json",
+        "research/phase5d2/v1/metrics.json"
+      ]
+    },
+    {
+      "id": "5D.3/additive",
+      "task": "local integrity",
+      "status": "rejected",
+      "rationale": "Three fewer detections at one false positive.",
+      "dependencies": [
+        "research/phase5d3/fusion.py",
+        "research/phase5d3/v1/fusion.json"
+      ]
+    },
+    {
+      "id": "ORB",
+      "task": "registration",
+      "status": "baseline",
+      "rationale": "Succeeded on all bounded known transformations.",
+      "dependencies": [
+        "src/data/investigation.py",
+        "research/phase5d2/registration.py",
+        "research/phase5d3/align.py",
+        "research/phase5d2/v1/registration.json",
+        "research/phase5d3/v1/alignment.json"
+      ]
+    },
+    {
+      "id": "SuperPoint-LightGlue",
+      "task": "registration",
+      "status": "challenger only",
+      "rationale": "No measured registration advantage on expanded controls.",
+      "dependencies": [
+        "src/data/investigation.py",
+        "research/phase5d2/registration.py",
+        "research/phase5d3/align.py",
+        "research/phase5d2/v1/registration.json",
+        "research/phase5d3/v1/alignment.json"
+      ]
+    },
+    {
+      "id": "MTCNN landmarks",
+      "task": "registration",
+      "status": "rejected as standalone",
+      "rationale": "Rejected a legitimate transformed portrait.",
+      "dependencies": [
+        "src/data/investigation.py",
+        "research/phase5d2/registration.py",
+        "research/phase5d3/align.py",
+        "research/phase5d2/v1/registration.json",
+        "research/phase5d3/v1/alignment.json"
+      ]
+    }
+  ],
+  "pins": {
+    "PHASE_5B_FINAL_REPORT.md": "1052d173f2b80cee8c8b33397b518787918e15e68e539df433788bd031b97ee8",
+    "PHASE_5C_EVALUATION_PROTOCOL.md": "dd87fa2ecca9ed1060720f737cb0543b32ae753272c3297fb49697b4bf7b2fb3",
+    "PHASE_5D_STAGE1_REPORT.md": "ee0dc2e80f1ae2b8bc75422ab57b9050ffde347de5360539a572b68018141bc8",
+    "PHASE_5D_STAGE2_REPORT.md": "2445d59e1108da26560cf16c25eae083c375ee8d0fa544677bd5aa3ac883d31e",
+    "PHASE_5D_STAGE3_REPORT.md": "d75066fd45973eab379bb45fa725dc9d5904b3489d6121887167573435210752",
+    "research/phase5b7/v1/architecture.json": "48a7a071c864835bf95d2fc85c2b0c2b54994794e5386dc9edd2e9b69d9a11eb",
+    "research/phase5b7/v1/checkpoint-audit.json": "f4b3e3be130d0f6380ad4d83d578e52c951e0980cee9c0cc84b1d0bcb33f948b",
+    "research/phase5c/stage1b/v1/dashboard.json": "bf1334fdb03499132b035578d6a2598692131287dfbdcae0e70c4e491fbcd8f3",
+    "research/phase5d1/fusion.py": "65945e941eacc2e55e7ba4b37214994f6e2dc1bf2c8ec69815681608b5f7c3f0",
+    "research/phase5d1/v1/archive-pins.json": "99db845c06022b49f65479076823cafe1fe2420feffa70ac53cb5eaa08703739",
+    "research/phase5d1/v1/development-pairs.json": "f62b3aab3824d5a272ad340633e276ae5292e8bf64f95dd872fdfdd0a41efb31",
+    "research/phase5d1/v1/fusion.json": "b6c0a3b4ca612c6ddde0e316145fbd8a49193d3596cbfbc23c29d5d0158aae37",
+    "research/phase5d1/v1/portrait-benchmark.json": "979d219baee38462dd6e4e8d8a35dee13a65aa59ab44f1c768efe11dd96f5948",
+    "research/phase5d1/v1/portrait-custom.json": "b558400c0d94607235e8884e85f518755ed8d39855ed0edbca4846dbbe40539f",
+    "research/phase5d1/v1/portrait-perturbations.json": "749222ad58151e98e11fa8decc18091437d44142badc46eed0be418e9516fcab",
+    "research/phase5d1/v1/portrait-windows.json": "fda0915ade32df19eb673c754fe718dcdc0c1c94ad42072519f97e347f907308",
+    "research/phase5d1/v1/portrait.json": "118e56a9d6d4756fe12465ab5ba20f856fd39923e4665e9b01f3abe01ec6f82f",
+    "research/phase5d1/v1/reference-comparison.json": "e2f48fc600d19e0b3aa4453f70914488d12c1df0a41f2f44c1aed9b5a5dd87c0",
+    "research/phase5d2/registration.py": "688292c1c93424a4e8e33fb2e43d5d9a173cfc47f9110955472ad7b19ab4b141",
+    "research/phase5d2/study.py": "e2a0aa7c489bfbd6b81ae5d89061a04049281bec7122a1c5035b36f7c81298d3",
+    "research/phase5d2/v1/metrics.json": "091df9640de62a1cb33a9c04331ddfba1a6c375c8eb1fbf712a08aa4e01dc045",
+    "research/phase5d2/v1/observations.json": "a8f94023373ebb282c66f783b90258b29ac6ed5adf3de3e945685928e9843149",
+    "research/phase5d2/v1/registration.json": "a50a238b29180f06ef80abe37b942d9a0358e018096ba406bda1f56e43bb271f",
+    "research/phase5d3/align.py": "64b08a27def39b46edb1e1034a0a75a119e1c41598391c2eae09c333638a9bd5",
+    "research/phase5d3/fusion.py": "e138ed4048895d6ce52397bbaf71f16b5b952ddf073a29db70425f3758f124f9",
+    "research/phase5d3/v1/alignment.json": "d0b38788192d1f9fa15e461c23c5e8d605f7852bd81415633566b97d6b487b93",
+    "research/phase5d3/v1/forwards.json": "a9063bf78de2c0bb5423082ca12f330f426ff83fe26dbef3a2c13a1629cd2f88",
+    "research/phase5d3/v1/fusion.json": "533740cf034d797504d7e8c221045c3ccffc662491059d836ecdf38527ab2810",
+    "research/phase5d3/v1/intake.json": "b1f8a31b6b0759c3e042d9fac3b1f94fedda4ffb31a585d1c944a8256735fb34",
+    "scripts/phase5b2_policies.py": "eb6b688b8c35bcbd1fce4e96b5a4fbbf5c6b9ab33cfdba88c3e843834abb8c75",
+    "src/data/investigation.py": "814ffb33388bc5623237bf4ba5c3c3801dc21b08ff217eda500292ea3f80fa38"
+  }
+}

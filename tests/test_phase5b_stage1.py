@@ -93,6 +93,30 @@ def test_completed_worker_cache_resume_and_corruption(tmp_path,monkeypatch):
     (tmp_path/"controls.json").write_bytes(controls)
     monkeypatch.setattr(subject,"OUT",tmp_path)
     when=dest.stat().st_mtime_ns
+    # The pre-hardening fixture pins all src files, including HTTP-only code.
+    # Prove rejection under today's source, then exercise genuine cached resume
+    # against the original byte-verified source in a disposable directory.
+    import subprocess
+    from scripts.phase5_run import record_digest
+    archived = json.loads(dest.read_text())
+    assert archived["record_sha256"] == record_digest(archived)
+    with pytest.raises(ValueError, match="Incompatible cache"):
+        subject.benchmark([row])
+    frozen = tmp_path / "frozen"
+    revision = "660f26243ee457c0c41a7e7967bac7a09499cefd"
+    spec = json.loads((source / "worker-spec.json").read_text())
+    for name, digest in spec["files"].items():
+        data = (subject.ROOT / name).read_bytes()
+        if sha(data) != digest:
+            data = subprocess.check_output(["git", "show", f"{revision}:{name}"])
+            if sha(data) != digest:
+                data = data.replace(b"\n", b"\r\n")
+        assert sha(data) == digest, name
+        target = frozen / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    monkeypatch.setattr(subject, "ROOT", frozen)
+    monkeypatch.setattr(subject, "__file__", str(frozen / "scripts/phase5b_controls.py"))
     subject.benchmark([row])
     assert dest.stat().st_mtime_ns==when
     saved=json.loads(dest.read_text())

@@ -604,15 +604,17 @@ Install Python dependencies in your activated virtual environment and frontend d
 ```powershell
 python -m pip install -r requirements-api.txt
 npm --prefix frontend install
+# Once, from the trusted operator account. Use legacy only for access to existing cases.
+python -m src.api.identity create operator --tenant legacy --role admin
 node scripts/dev.mjs
 ```
 
-Open **http://127.0.0.1:3000**. The launcher starts the API on **127.0.0.1:8000** and Next.js on port **3000**; Ctrl+C stops both. It uses `.venv` by default; set `DETECTOR_PYTHON` to another Python executable when needed. Keep the local services bound to localhost.
+On Windows, double-click **Create JANE Account.cmd** in the project folder instead of running the first account command. This local window closes registration after the first account. Start the services separately with `node scripts/dev.mjs`. See [account provisioning, migration and revocation](PHASE_6_STAGE3_REPORT.md) before startup. Sign in at **http://127.0.0.1:3000**. The launcher starts the API on **127.0.0.1:8000** and Next.js on port **3000**; Ctrl+C stops both. It uses `.venv` by default; set `DETECTOR_PYTHON` to another Python executable when needed. Keep the local services bound to localhost.
 
 Alternatively, run these in two terminals:
 
 ```powershell
-python -m uvicorn src.api.server:app --host 127.0.0.1 --port 8000
+python -m uvicorn src.api.server:app --no-access-log --no-proxy-headers --host 127.0.0.1 --port 8000
 npm --prefix frontend run dev
 ```
 

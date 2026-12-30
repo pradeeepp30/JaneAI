@@ -1,0 +1,2 @@
+https://download.pytorch.org/whl/cpu/torch-2.2.2%2Bcpu-cp312-cp312-linux_x86_64.whl#sha256=431a747b5a880cf8e1fb6d58db6bfafa6768cbec76517d046854537c03323edf
+https://download.pytorch.org/whl/cpu/torchvision-0.17.2%2Bcpu-cp312-cp312-linux_x86_64.whl#sha256=7746e566d349c84dac35b5c4ec10ad10741b42d9590930a76a48d0107c1902fa

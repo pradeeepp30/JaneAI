@@ -1,0 +1,98 @@
+[
+  {
+    "ceiling": 0.01,
+    "criterion": "fpr",
+    "eligible": [],
+    "per_image_eligible": null,
+    "track": "integrity"
+  },
+  {
+    "ceiling": 0.02,
+    "criterion": "fpr",
+    "eligible": [],
+    "per_image_eligible": null,
+    "track": "integrity"
+  },
+  {
+    "ceiling": 0.05,
+    "criterion": "fpr",
+    "eligible": [
+      "always_two",
+      "four",
+      "production_local",
+      "single_fused"
+    ],
+    "per_image_eligible": null,
+    "track": "integrity"
+  },
+  {
+    "ceiling": 0.01,
+    "criterion": "benign_mean",
+    "eligible": [
+      "intersection"
+    ],
+    "per_image_eligible": [],
+    "track": "JPEG"
+  },
+  {
+    "ceiling": 0.02,
+    "criterion": "benign_mean",
+    "eligible": [
+      "intersection",
+      "trufor"
+    ],
+    "per_image_eligible": [
+      "intersection"
+    ],
+    "track": "JPEG"
+  },
+  {
+    "ceiling": 0.05,
+    "criterion": "benign_mean",
+    "eligible": [
+      "cand_c_high_only",
+      "intersection",
+      "selective",
+      "supported_components",
+      "trufor"
+    ],
+    "per_image_eligible": [
+      "intersection"
+    ],
+    "track": "JPEG"
+  },
+  {
+    "ceiling": 0.01,
+    "criterion": "benign_mean",
+    "eligible": [
+      "trufor_hann"
+    ],
+    "per_image_eligible": [],
+    "track": "PNG"
+  },
+  {
+    "ceiling": 0.02,
+    "criterion": "benign_mean",
+    "eligible": [
+      "trufor_full",
+      "trufor_hann",
+      "trufor_max"
+    ],
+    "per_image_eligible": [],
+    "track": "PNG"
+  },
+  {
+    "ceiling": 0.05,
+    "criterion": "benign_mean",
+    "eligible": [
+      "fused_intersection",
+      "trufor_full",
+      "trufor_hann",
+      "trufor_max"
+    ],
+    "per_image_eligible": [
+      "trufor_hann"
+    ],
+    "track": "PNG"
+  }
+]

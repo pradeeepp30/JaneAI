@@ -1,0 +1,581 @@
+{
+  "data/phase5c1/expansion/cm.tar.prefix": {
+    "etag": "\"3f46dc55a14af56877bfba7984e9f8307694e174812febcd67ff1d3ef926bf0e\"",
+    "last_modified": null,
+    "sha256": "6854e191cdd2040b3729568a1bf6d23cffc9d40c853f8378e1046e9b3bac2295",
+    "size_bytes": 8388608,
+    "span": [
+      0,
+      8388607
+    ],
+    "url": "https://huggingface.co/datasets/harshitajainn/coco-cmfd/resolve/9d77efb01a19f6746422049bb2474e0f11a6677e/wds/by/cmfd-train-0000.tar"
+  },
+  "data/phase5c1/expansion/coco/000000158702.jpg": {
+    "etag": "\"30b869898da8f9b7696b2001d15b873d\"",
+    "last_modified": "Tue, 10 Jul 2018 22:13:01 GMT",
+    "sha256": "0ce6187d2816e9e7c3bfe99e0dbc298773f388743d222d6e5a61f2dff831eba1",
+    "size_bytes": 118219,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000158702.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000164420.jpg": {
+    "etag": "\"7781a8f92ccd86d4ce31540919e05b2f\"",
+    "last_modified": "Tue, 10 Jul 2018 22:13:35 GMT",
+    "sha256": "13a390cb71748e032613fb0be34687867b8e7a2789d3100dc3ccbb68f2882ccd",
+    "size_bytes": 215554,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000164420.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000327726.jpg": {
+    "etag": "\"7a1f1ff621f28ead6ba694ad02efa714\"",
+    "last_modified": "Tue, 10 Jul 2018 22:30:48 GMT",
+    "sha256": "a5d987d8cecbeb57ecc73855c0bfe621037d630265c73610fc13e8d058c2010c",
+    "size_bytes": 234495,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000327726.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000397773.jpg": {
+    "etag": "\"85f469ce2db47db654c3aeccbb6f2b45\"",
+    "last_modified": "Tue, 10 Jul 2018 22:38:45 GMT",
+    "sha256": "20be2d0e2efe0efe0eb1534d608ebf5d9ebad36729d93541f5bf6cdfdb00e75b",
+    "size_bytes": 250327,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000397773.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000435242.jpg": {
+    "etag": "\"b602794d66e593d8c00ddd7d2a1b9cb9\"",
+    "last_modified": "Tue, 10 Jul 2018 22:42:41 GMT",
+    "sha256": "e24913610d083a3a100fba0bfc656a490ab3b5d4d4918c7b9c9b7756c7d745a8",
+    "size_bytes": 113139,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000435242.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000513551.jpg": {
+    "etag": "\"6f42f220ba60d452e9454d40c54cacfc\"",
+    "last_modified": "Tue, 10 Jul 2018 22:52:09 GMT",
+    "sha256": "847eca4acd0ac03b01809675331e4ba3104609f248cb81252fba9ae5be0a673d",
+    "size_bytes": 48154,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000513551.jpg"
+  },
+  "data/phase5c1/expansion/coco/000000519528.jpg": {
+    "etag": "\"955c2101b93968ceddbe843d47db254a\"",
+    "last_modified": "Tue, 10 Jul 2018 22:52:58 GMT",
+    "sha256": "2f26824dbd3a016208ecfa9cf52d5b3414be5b81f0c587e8662f28980f190d73",
+    "size_bytes": 382012,
+    "span": null,
+    "url": "https://s3.amazonaws.com/images.cocodataset.org/train2017/000000519528.jpg"
+  },
+  "data/phase5c1/expansion/credits/1472899257.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "336422b9a0b7fa9bf1fd185b6d019447780214be14ff63de82d424b89661d419",
+    "size_bytes": 1221,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F3f9ZCM&format=json"
+  },
+  "data/phase5c1/expansion/credits/4572720572.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "4591db221c8c1160bdea7230968dba58499745659ddbbf04530688f587fdef86",
+    "size_bytes": 1205,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2F7Y5ovS&format=json"
+  },
+  "data/phase5c1/expansion/credits/6110546855.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "fee711a9de8e249187575d78e8308c7f9c1fbaa39572266bf91666b7ba891f23",
+    "size_bytes": 1530,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FaiY9G8&format=json"
+  },
+  "data/phase5c1/expansion/credits/6151301295.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "4ac2ff2aa7962af12010081c814ec1c8e05cb5e713c472107cce9a889dc2c3e7",
+    "size_bytes": 1262,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2Fanz2yT&format=json"
+  },
+  "data/phase5c1/expansion/credits/6712861483.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "3bf81d2bcb93f175b93dc3f617ee47fa1cdd6f5399f322c867aa00c1eff3c7fa",
+    "size_bytes": 1227,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FbecaR6&format=json"
+  },
+  "data/phase5c1/expansion/credits/9066234086.json": {
+    "etag": null,
+    "last_modified": null,
+    "sha256": "a32b595cd226a94b182396cfbe8aaf7e0bd3c90e8e675862ab8889e6e8bea160",
+    "size_bytes": 1232,
+    "span": null,
+    "url": "https://www.flickr.com/services/oembed/?url=https%3A%2F%2Fflic.kr%2Fp%2FeP9PwN&format=json"
+  },
+  "data/phase5c1/expansion/mb-first/12583199-16777502.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "23970030739ac950efb4a1b1a3fc8ee7a201e5f299158311a1d18a60a1df7050",
+    "size_bytes": 4194304,
+    "span": [
+      12583199,
+      16777502
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/16777503-20971806.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "36771fdb86cb8b497b25901191c9949d7cb02334fb4feda3577f96d544975565",
+    "size_bytes": 4194304,
+    "span": [
+      16777503,
+      20971806
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/20971807-23180575.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "72fd12fe819b89d74feebd9a5e172ad0e064a6b8f4e607e8634db05ba00b191e",
+    "size_bytes": 2208769,
+    "span": [
+      20971807,
+      23180575
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/224-286.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "86ce8990cc04cda451a06471c6ee3da7a66410b2738eca33e537e9bbee94af9b",
+    "size_bytes": 63,
+    "span": [
+      224,
+      286
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/23180576-23180916.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "ca1fa442b631ee669b05767b876d7b035cc7578147f269a5a580fb12086383db",
+    "size_bytes": 341,
+    "span": [
+      23180576,
+      23180916
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/23180917-27375220.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "aec290ecd32c20b24a8080e8e1bb19766ce6d3e0ecd151467a2e5191982351c8",
+    "size_bytes": 4194304,
+    "span": [
+      23180917,
+      27375220
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/27375221-31569524.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "72713d5b9cd03654c02b2488b33785f2c235c6e8cccdf814a6093bfb9ca7bfba",
+    "size_bytes": 4194304,
+    "span": [
+      27375221,
+      31569524
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/287-4194590.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "9a6b62936d5edde760aa042d8e011b77ee0beb69fa15b38dc1de9a8af374aa52",
+    "size_bytes": 4194304,
+    "span": [
+      287,
+      4194590
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/31569525-35763828.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "fdbb845ae939d47adc387166a352bdd8cc8961d9a9386251d69ad87ab018a6cb",
+    "size_bytes": 4194304,
+    "span": [
+      31569525,
+      35763828
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/35763829-39958132.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "c3c4cc8e53f682e4f7c0a70cbce97a52fba8ba2e697b04f1e71057b3b222717f",
+    "size_bytes": 4194304,
+    "span": [
+      35763829,
+      39958132
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/39958133-44152436.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "9b3100f33f6f94ea573fd31019cebaeb7f5d9897e8aee111c39db9607adfa867",
+    "size_bytes": 4194304,
+    "span": [
+      39958133,
+      44152436
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/4-223.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "7b891c5ed247b6f0a56eff4aaa7fc96f1e93c6789c480c14dbdc236bff493dad",
+    "size_bytes": 220,
+    "span": [
+      4,
+      223
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/4194591-8388894.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "68cd5857e7276c1a8c907b69e7161cb9d1fa48a2f34272c9a3f12139b65bbfba",
+    "size_bytes": 4194304,
+    "span": [
+      4194591,
+      8388894
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/44152437-48346740.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "d8ab3136e506ad1caf139f95dd388eb0e84aef51a9cea9811f1f24018054a458",
+    "size_bytes": 4194304,
+    "span": [
+      44152437,
+      48346740
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/48346741-52541044.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "74af118d1c1f7a600ea81cd9d2f9f4f54b0034592bb29129a81ed06178b20f67",
+    "size_bytes": 4194304,
+    "span": [
+      48346741,
+      52541044
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/506260162-506325697.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "46d5a1e33420cb86c06a771051ddd7e4062c040279090564b581daa5062c1aeb",
+    "size_bytes": 65536,
+    "span": [
+      506260162,
+      506325697
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/52541045-56735348.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "2fd24ed153ad22dbf998da2eb36162b324d8742423554162e6b77f7588e776b8",
+    "size_bytes": 4194304,
+    "span": [
+      52541045,
+      56735348
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/56735349-59682198.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "95746dc3d80e5668e684d310755da6ab1f82f72c56f8746414f99bc78bc080ca",
+    "size_bytes": 2946850,
+    "span": [
+      56735349,
+      59682198
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/59682199-59682505.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "6fc8f7497666730024a77fd263ab1c3c089999f60dd87e83ac2b74d1e82d899e",
+    "size_bytes": 307,
+    "span": [
+      59682199,
+      59682505
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/59682506-59683372.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "24d8b3d51e4db389eb65a545ccfc9183275802280cb069591b0d3a0b6d5f0121",
+    "size_bytes": 867,
+    "span": [
+      59682506,
+      59683372
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/59683373-63877676.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "56f0130f5084b0742d911010b06bb6ba7158d5a5260e677aabab6f2b26879188",
+    "size_bytes": 4194304,
+    "span": [
+      59683373,
+      63877676
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/63877677-68071980.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "650f5675ba5319fb43c3d4090c55a53bf9c7d1ac3eb0b6e74b2afae3159d2d54",
+    "size_bytes": 4194304,
+    "span": [
+      63877677,
+      68071980
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/68071981-72266284.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "99d04fa3ab2b1358a2780f637e89b57818c489880b4af7cf4d4b4d439f238886",
+    "size_bytes": 4194304,
+    "span": [
+      68071981,
+      72266284
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/72266285-76460588.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "becab4a96f70f86f96933fd31a7d8da7506acc0237b33b9be0e8112b8ddcedcb",
+    "size_bytes": 4194304,
+    "span": [
+      72266285,
+      76460588
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/76460589-80654892.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "d02d16de06148e4bbb50e3a33d54cfe61d67843f809645fa6dc05ce88b4df0f4",
+    "size_bytes": 4194304,
+    "span": [
+      76460589,
+      80654892
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/80654893-84849196.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "d17688eb6aef6a5230101c956ae740a5b1d15ea76e05a7923574824bf109e7cf",
+    "size_bytes": 4194304,
+    "span": [
+      80654893,
+      84849196
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/8388895-12583198.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "b7882626a5c970eb2783d0034a5950d1c4e22da7f3ebfb872b27df90e3116abc",
+    "size_bytes": 4194304,
+    "span": [
+      8388895,
+      12583198
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/84849197-89043500.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "5d04279e19d8835f1fc08c0f583e862e0fc1632aaeff2cfcf12d3c88517af98d",
+    "size_bytes": 4194304,
+    "span": [
+      84849197,
+      89043500
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/89043501-93237804.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "d8e000d9be3a8d5dcc5b3c9cf9b7077a5ebbad5300c5fdf4948170c96e30b26d",
+    "size_bytes": 4194304,
+    "span": [
+      89043501,
+      93237804
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/93237805-95655084.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "eed10e03ebdd5a98ee17b45e66c2de6d1b1a14fcced4358eb8407b856d154d5e",
+    "size_bytes": 2417280,
+    "span": [
+      93237805,
+      95655084
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb-first/95655085-95655404.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "beb61f2cac6dc526f0b14233e24b02b0c3efec7d35de72d8b3000b7428c12ddb",
+    "size_bytes": 320,
+    "span": [
+      95655085,
+      95655404
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/470933299.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "6747d0585ef849d5de1ca956dd3ff95c7040dad8585b698fa7dd3739238fa0b0",
+    "size_bytes": 4194304,
+    "span": [
+      470933299,
+      475127602
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/475127603.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "bc5a8a6ab9de827bac6b08826a840c58cd3333b0043acf24371e160017ac2a3c",
+    "size_bytes": 4194304,
+    "span": [
+      475127603,
+      479321906
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/479321907.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "cfddcb10ed254b24d0a3e0c5bc128dbfaf778da127bb8755e82cd31adb1f9ab7",
+    "size_bytes": 4194304,
+    "span": [
+      479321907,
+      483516210
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/483516211.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "206904a03852753c742de10896cb8a10f4a5f5f75824ca7ac4bb45d173ec26ab",
+    "size_bytes": 4194304,
+    "span": [
+      483516211,
+      487710514
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/487710515.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "3f85227eaf0a4f83b5450b5ef233da0beb6fd8626ffe354db8badbb36733e848",
+    "size_bytes": 4194304,
+    "span": [
+      487710515,
+      491904818
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/491904819.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "5376b63748cff150677cb614490c4436c82fc70814ab95d9911146cbbc6102a7",
+    "size_bytes": 4194304,
+    "span": [
+      491904819,
+      496099122
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/496099123.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "70e28d397c4aef141f03748bff66f165834630ef7a89ece2fd3f792230116bcf",
+    "size_bytes": 4194304,
+    "span": [
+      496099123,
+      500293426
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/500293427.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "bfb138dcf2a230d008e3f7535b8f29f7f9f0067f9cc46abb45359d47a0b5dc87",
+    "size_bytes": 4194304,
+    "span": [
+      500293427,
+      504487730
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/mb/504487731.range": {
+    "etag": "\"c027ad4e2fe385ede85d876d7a9712e468345119f8c892f44adf7978fcc93b8e\"",
+    "last_modified": null,
+    "sha256": "85b690cd0efa79ba19d84d0d17b307329d5e0572386b18108162ceb1aeea70dc",
+    "size_bytes": 1837967,
+    "span": [
+      504487731,
+      506325697
+    ],
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/data/train-00000-of-00051-9fd9f23e2b1cb397.parquet"
+  },
+  "data/phase5c1/expansion/terms/cmfd-license.txt": {
+    "etag": "W/\"6d05d978cb427458ee2b3842ee7e051697f3037b\"",
+    "last_modified": null,
+    "sha256": "a3f128f487f731f03c8edcbf7e4dc36ac3fc3c4f758599ae6a21d63e7d9b5304",
+    "size_bytes": 4784,
+    "span": null,
+    "url": "https://huggingface.co/datasets/harshitajainn/coco-cmfd/resolve/9d77efb01a19f6746422049bb2474e0f11a6677e/LICENSING.md"
+  },
+  "data/phase5c1/expansion/terms/magicbrush-card.txt": {
+    "etag": "W/\"1f08079b37fee3550f4e837bc2367abd94b1db00\"",
+    "last_modified": null,
+    "sha256": "c191a1878eadfed18434b3bccb700019a279b71bd5e20a9012c6e1665e8b2174",
+    "size_bytes": 3845,
+    "span": null,
+    "url": "https://huggingface.co/datasets/osunlp/MagicBrush/resolve/6c254560879df7851233ea0fd2ae2a62764d0ef2/README.md"
+  },
+  "data/phase5c1/expansion/terms/magicbrush-license.txt": {
+    "etag": "W/\"696af7cf006a1140117f8b416520a53b7a8fdc76a51e4e24edd92bf53eb9f287\"",
+    "last_modified": null,
+    "sha256": "a6e35be679431ba4c11f088115fe9a452d43b3878819f807b8c8b26636aaae94",
+    "size_bytes": 18943,
+    "span": null,
+    "url": "https://raw.githubusercontent.com/OSU-NLP-Group/MagicBrush/main/LICENSE"
+  }
+}

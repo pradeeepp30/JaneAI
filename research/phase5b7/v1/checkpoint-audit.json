@@ -1,0 +1,72 @@
+[
+  {
+    "asset": "trufor",
+    "expected_sha256": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "catnet",
+    "expected_sha256": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "sota_top",
+    "expected_sha256": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "fused_sofake",
+    "expected_sha256": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "fused_opensdi",
+    "expected_sha256": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "FUSED semantic",
+    "expected_sha256": "1ddf6dbc7f0753fc4dfec5db5fa474acfd1ac6f67f466d6a976780c30b3a1b23",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "SAM backbone",
+    "expected_sha256": "a2345aede8715ab1d5d31b4a509fb160c5a4af1970f199d9054ccfb746c004c5",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "CAT-Net auxiliary",
+    "expected_sha256": "7177d18a814d6eb55f43eee77aa652f5c9983ecbfc1d392f55a7261339ffc00f",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "CAT-Net auxiliary",
+    "expected_sha256": "81210f5f283504549d4e15a162bda453caea8b1692022d816a46bcc5427ed95d",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "Junwei-Xi/Dual-Data-Alignment/DDA_ckpt.pth",
+    "expected_sha256": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "checkpoints/bfree/BFREE_dino2reg4/config.json",
+    "expected_sha256": "c1a30b3ddfd330ef05a99dac5ae1fca811d4055c6a694fef391b614c4559e1d0",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "checkpoints/bfree/BFREE_dino2reg4/model.safetensors",
+    "expected_sha256": "7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "yermandy/GenD_CLIP_L_14/model.safetensors",
+    "expected_sha256": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+    "status": "verified bytes"
+  },
+  {
+    "asset": "yermandy/GenD_PE_L/model.safetensors",
+    "expected_sha256": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+    "status": "verified bytes"
+  }
+]

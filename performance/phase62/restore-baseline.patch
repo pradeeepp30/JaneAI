@@ -1,0 +1,242 @@
+--- a/src/api/advanced_edits.py
++++ b/src/api/advanced_edits.py
+@@ -32,10 +32,7 @@
+     profile=read_edit_ensemble()
+     old=read_local_profile()
+     if profile['trufor_profile']!=old['profile_id']:raise ValueError('TruFor preprocessing/profile changed after fitting the advanced stack')
+-    preview = image if image.mode == 'RGB' else image.convert('RGB')
+-    if max(preview.size) > 640:
+-        preview = preview.copy()
+-        preview.thumbnail((640,640))
++    preview=image.convert('RGB').copy();preview.thumbnail((640,640))
+     def png(value):
+         b=io.BytesIO();value.save(b,format='PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+     def map_png(values):
+@@ -63,9 +60,7 @@
+                        status="running_inference")
+             job["phase"] = "running_inference"
+             started = time.perf_counter()
+-            check_cancel(job)
+             result=predict_edit(detector,image)
+-            check_cancel(job)
+             run.update(inference_seconds=time.perf_counter()-started, raw_score=result["score"],
+                        preprocessing={"original_size":list(image.size),"analyzed_size":result["analyzed_size"]})
+             if name == "trufor" and measurements is not None:
+--- a/src/api/case_batches.py
++++ b/src/api/case_batches.py
+@@ -79,7 +79,6 @@
+                 db.execute("UPDATE batch_items SET status='running' WHERE batch_id=? AND evidence_id=?",(batch_id,identifier))
+                 cases.insert(db,case_id,"analysis_submitted",{"evidence_id":identifier,"batch_id":batch_id})
+             job = BatchJob(flag,id=uuid.uuid4().hex,progress=0,events=[],created=time.time(),options=options.model_dump())
+-            content = reference = None
+             try:
+                 content, metadata = vault.original(case_id,identifier)
+                 suffix = os.path.splitext(metadata["filename"])[1].lower()
+@@ -109,9 +108,6 @@
+                                (safe_error(exc),batch_id,identifier))
+                     cases.insert(db,case_id,"analysis_finished",
+                                  {"evidence_id":identifier,"batch_id":batch_id,"status":"failed","error":safe_error(exc)})
+-            finally:
+-                # Drop originals and native maps before reading the next vault item.
+-                del content, reference, job
+     finally:
+         try:
+             with cases.database() as db:
+--- a/src/api/image_evidence.py
++++ b/src/api/image_evidence.py
+@@ -25,11 +25,8 @@
+         logger.warning("Forensic diagnostics unavailable: %s", type(exc).__name__)
+         result["forensics"] = {"items": [], "error": "Forensic measurements could not be completed."}
+     result["forensics"]["elapsed_seconds"] = time.monotonic() - started
+-    check_cancel(job)
+-    preview = image
+-    if max(image.size) > 640:
+-        preview = image.copy()
+-        preview.thumbnail((640, 640))
++    preview = image.copy()
++    preview.thumbnail((640, 640))
+     optional = []
+     if result["options"].get("mvssnet"):
+         from src.models.mvssnet import MVSSNet, WEIGHTS_SHA
+@@ -81,7 +78,6 @@
+             if detector is not None:
+                 detector.offload()
+     result["forensics"]["optional_models"] = optional
+-    check_cancel(job)
+     result["hybrid_assessment"] = assess_hybrid(result)
+     try:
+         result["multistream_assessment"] = collect_assessment(
+--- a/src/api/runtime.py
++++ b/src/api/runtime.py
+@@ -7,8 +7,6 @@
+ import psutil
+ import torch
+ from fastapi import HTTPException
+-
+-from src.models.wrapper import ModelWrapper
+ 
+ CACHE_BYTES = int(os.getenv("JANE_MODEL_CACHE_MIB", "4096")) * 1024**2
+ GPU_MIB = int(os.getenv("JANE_GPU_BUDGET_MIB", "0"))
+@@ -72,42 +70,3 @@
+ def expired(job, ttl):
+     finished = job.get("finished")
+     return finished is not None and time.time() - finished > ttl
+-
+-
+-
+-class WorkerClassifier(ModelWrapper):
+-    """Reuse immutable CPU storage only for the two inference-only DINO passes."""
+-
+-    _host_state = None
+-    cancel_check = None
+-    fallback_cache = None
+-
+-    def load(self):
+-        if self.cancel_check:
+-            self.cancel_check()
+-            if self.device.type == "cpu" and self.fallback_cache is not None:
+-                # On CUDA retry reclaim cold CPU weights before allocating activations.
+-                free = psutil.virtual_memory().available
+-                if free < 2 * 1024**3:
+-                    trim_cache(self.fallback_cache, keep=self, reserve=CACHE_BYTES)
+-                    self.cancel_check()
+-            if (self.is_loaded and self.device.type == "cuda"
+-                    and self.spec.architecture in {"bfree", "dda"}):
+-                if self._host_state is not None:
+-                    # execute() already placed this model before predict_proba().
+-                    return
+-                if psutil.virtual_memory().available > self.resident_weight_bytes + 2 * 1024**3:
+-                    state = self.model.state_dict()
+-                    if all(t.device.type == "cpu" for t in state.values()):
+-                        # Detached views keep the original CPU storage alive during .to().
+-                        self._host_state = state
+-        super().load()
+-
+-    def offload(self):
+-        state, self._host_state = self._host_state, None
+-        try:
+-            if state is not None:
+-                self.model.load_state_dict(state, strict=True, assign=True)
+-        finally:
+-            # Handles non-persistent buffers, cold loads, CPU retry and Grad-CAM.
+-            super().offload()
+--- a/src/api/server.py
++++ b/src/api/server.py
+@@ -144,9 +144,8 @@
+ 
+ def encode_image(image: Image.Image) -> str:
+     output = io.BytesIO()
+-    if max(image.size) > 640:
+-        image = image.copy()
+-        image.thumbnail((640, 640))
++    image = image.copy()
++    image.thumbnail((640, 640))
+     image.save(output, format="JPEG", quality=86)
+     return "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode()
+ 
+@@ -224,8 +223,6 @@
+         job.update(status="failed", error=safe_error(exc))
+     finally:
+         trim_cache(wrappers)
+-        if job.get("status") in {"cancelled", "failed"} and torch.cuda.is_available():
+-            torch.cuda.empty_cache()
+         rows = list(job["detector_runs"].values())
+         for row in rows:
+             if row["status"] == "queued":
+--- a/src/api/unified.py
++++ b/src/api/unified.py
+@@ -19,7 +19,7 @@
+ from src.models.combined import FACE_ARCHITECTURES, WHOLE_ARCHITECTURES, apply_combined, read_combined
+ from src.models.fusion import classify_verdict
+ from src.models.registry import load_app_config
+-from src.api.runtime import WorkerClassifier
++from src.models.wrapper import ModelWrapper
+ from src.models.execution import execute, finish_records
+ from src.utils.privacy import safe_error
+ from src.models.assessment import dimensions
+@@ -39,7 +39,7 @@
+         torch.backends.cudnn.allow_tf32 = False
+         artifact = read_combined(allow_missing=True)
+         cfg = load_app_config()
+-        check_cancel(job)
++        face_artifact, _ = current_calibration()
+         event(job, "Decoding input for whole-image and face checks", .03)
+         quantization = None
+         file_properties = None
+@@ -51,9 +51,7 @@
+                 quantization = file_properties["jpeg_quantization_mean"]
+             frames = [oriented]
+             if options.scan_mode != "quick":
+-                local_input = oriented
+-                if max(oriented.size) > 1600:
+-                    frames = [oriented.copy()]
++                local_input = oriented.copy()
+                 if file_properties["mime_type"] == "image/jpeg":
+                     jpeg_content = content
+             event(job, "Inspected original metadata, fingerprints and Content Credentials", .04)
+@@ -63,13 +61,12 @@
+                 max_file_size_mb=cfg.video.max_file_size_mb, max_duration_sec=cfg.video.max_duration_sec)
+             frames, timestamps, frame_indices, duration = sampled.frames, sampled.timestamps_sec, sampled.frame_indices, sampled.duration_sec
+         content = b""
+-        detector = None if options.scan_mode == "quick" else FaceDetector(**asdict(cfg.face_detection))
++        detector = FaceDetector(**asdict(cfg.face_detection))
+         faces, face_frames = [], []
+         quick = options.scan_mode == "quick"
+         for i, frame in enumerate(frames):
+             check_cancel(job)
+-            if max(frame.size) > 1600:
+-                frame.thumbnail((1600, 1600))
++            frame.thumbnail((1600, 1600))
+             detected = [] if quick else detector.detect_faces(frame)
+             faces.extend(detected)
+             face_frames.extend([i] * len(detected))
+@@ -97,21 +94,13 @@
+             wrapper = wrappers.get(spec.name)
+             try:
+                 if wrapper is None or wrapper.spec != spec:
+-                    wrapper = WorkerClassifier(spec)
++                    wrapper = ModelWrapper(spec)
+                     wrappers[spec.name] = wrapper
+                 def progress(done, total):
+                     check_cancel(job)
+                     event(job, f"{spec.name}: analyzed {done}/{total} regions", .22 + .6*(index+done/total)/max(1,len(specs)))
+                 started_model = time.monotonic()
+-                if isinstance(wrapper, WorkerClassifier):
+-                    wrapper.cancel_check = lambda: check_cancel(job)
+-                    wrapper.fallback_cache = wrappers
+-                try:
+-                    values = execute(wrapper, targets, job, progress, check_cancel, wrappers)
+-                finally:
+-                    if isinstance(wrapper, WorkerClassifier):
+-                        wrapper.cancel_check = None
+-                        wrapper.fallback_cache = None
++                values = execute(wrapper, targets, job, progress, check_cancel, wrappers)
+                 active[spec.name] = wrapper
+                 entry = job["detector_runs"][spec.name]
+                 telemetry[spec.name] = {"device": entry["device"], "seconds": time.monotonic() - started_model,
+@@ -128,9 +117,7 @@
+         job["phase"] = "aggregating_results"
+         evidence, crops, frame_results, frame_details = [], [], [], []
+         frame_predictions = []
+-        face_artifact = current_calibration()[0] if face_scores else None
+         for i, frame in enumerate(frames):
+-            check_cancel(job)
+             indices = [j for j, frame_index in enumerate(face_frames) if frame_index == i]
+             raw = {name: values[i] for name, values in global_scores.items()}
+             raw.update({name: max(values[j] for j in indices) for name, values in face_scores.items()} if indices else {})
+@@ -202,7 +189,6 @@
+             "aggregation_note": "Each frame combines whole-image scores with the maximum score across detected faces. Video uses the selected frame aggregation. No-face inputs retain the whole-image check."}
+         from src.api.local_edits import check_local_edits, attach_local_evidence
+         measurements = {}
+-        check_cancel(job)
+         if quick:
+             result["local_edits"] = {"status": "not_run", "message": "Local detection is skipped in Quick Scan.",
+                                      "limitations": "Run Deep Scan to collect local manipulation evidence."}
+@@ -212,7 +198,6 @@
+         if file_properties is not None and not quick:
+             from src.api.image_evidence import attach_image_evidence
+             attach_image_evidence(job, result, local_input, measurements, jpeg_content)
+-            check_cancel(job)
+             from src.models.source_attribution import attribute_source
+             event(job, "Checking generator family", .98)
+             file_properties["source_attribution"] = attribute_source(

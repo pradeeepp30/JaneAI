@@ -1,0 +1,21 @@
+﻿# Phase 6.4.5 • Conditional experiment protocol
+
+**BLOCKED pending explicit owner confirmation that cooling is resolved.** No scheduled job, no automatic resume and no inference authorization in this document. Use disposable local state, verified offline read-only models, a single worker and approved Phase 5B development inputs only.
+
+## Safety envelope
+
+Keep the existing 6.4.3 guard (77 °C start ceiling, 86 °C backstop). Proposed stricter supervisor policy is unit-tested as a pure function in scripts/thermal644.py. It has no hardware control. Before running anything, connect and verify independent host supervision against a harmless child process, including termination of the entire process tree or named container. Do not launch on confirmation alone.
+
+1. After cooling confirmation, check fan operation, power, competing GPU workloads, free VRAM, host RAM and swap. No parallel stacks. Require 16 valid two-second readings at or below 70 °C before each probe. Do not start if readings are stale, unavailable or inconsistent. Wait at most 90 s, then defer.
+2. Poll every two seconds with a separate watchdog. Stop at 82 °C, on missing samples, throttling, OOM, sustained swap growth, unexpected fallback or loss of control. Kill only the isolated probe if cancellation stalls. Verify termination. No retries after a thermal stop until the owner reviews cooling. Preserve the original 6.5 cancellation, admission and shutdown path.
+3. Record timestamps, temperature, clock, power, RSS, cgroup peak/events, GPU allocated/reserved peaks, cold load, transfers and synchronized prediction separately. No performance claim from one pair.
+
+## Ordered gates
+
+* **A — provenance.** Verify full checkpoint pins, input hashes, settings, API eligibility and build records. Capture live module maps after initialization and after first library use. Resolve canonical paths, SHA-256, driver/runtime, cuBLAS and Lt versions, exact precision controls, workspace, layout, stride and alignment. Missing identities block causal attribution. Keep the Windows baseline unchanged.
+* **B — FUSED first.** This is the unresolved blocker. Use archived control 140513 for OpenSDID and 122896 for So-Fake. Transiently regenerate operands only if hashes match the existing traces. Capture one native and Linux projection per control with one repeat, including bias, reduction permission, actual BLAS/Lt path and kernel or algorithm ID when supported. Prefer an isolated, vendor-supported build with verified package provenance. Do not repeat already rejected global switches. No candidate build currently qualified. Stop a candidate if it cannot reproduce the native projection on both probes. This conservative screening rule is stricter than the score gate.
+* **C — attention.** Reuse the bit-identical efficient SDPA result. Only if B passes, check the entire DetectiveSAM detector with efficient-only attention on Linux for 122896. Fail closed on unsupported attention, backend fallback, differing execution status or score drift above 0.0001. Compare maps before rendering. Never change Windows to match Linux.
+* **D — local stack.** Only after B and C pass, test the worst fused case 253975, then the remaining archived controls once each. Reuse compatible native results. Require exact input/profile correspondence and all intended raw and fused absolute deltas ≤0.0001 independently on every pair. Require identical execution eligibility, no failed or missing required outputs, identical decisions and branch states. Record map MAE, maximum and hashes. No certified map equivalence threshold exists. Investigate changed maps before any release.
+* **E — application.** Only survivors get fresh authorized development families, including eligible face, non-face, JPEG, PNG and near-threshold controls where available. Exercise serialized Quick, Deep and a minimal two-item batch through the authenticated local proxy. Compare cold and one warm result, exports, cancellation and tenant boundaries. Missing strata remain blocked. No self-promotion, independent validation claim or public deployment. Owner review required.
+
+Retain only aggregate diagnostics, hashes and sanitized failures. Remove transient tensors and image copies. No Phase 5C partition access.

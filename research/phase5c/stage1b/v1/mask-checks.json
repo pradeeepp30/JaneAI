@@ -1,0 +1,168 @@
+[
+  {
+    "aligned": true,
+    "canvas": [
+      640,
+      480
+    ],
+    "canvas_pixels": 307200,
+    "dataset": "COCO-CMFD",
+    "different_inside_white": 10393,
+    "different_outside_white": 0,
+    "edit_size": [
+      640,
+      480
+    ],
+    "exact_changed": 10393,
+    "mask_levels": 3,
+    "mask_size": [
+      640,
+      480
+    ],
+    "source_id": 164420,
+    "white_mask_pixels": 10393
+  },
+  {
+    "aligned": true,
+    "canvas": [
+      640,
+      480
+    ],
+    "canvas_pixels": 307200,
+    "dataset": "COCO-CMFD",
+    "different_inside_white": 6585,
+    "different_outside_white": 0,
+    "edit_size": [
+      640,
+      480
+    ],
+    "exact_changed": 6585,
+    "mask_levels": 3,
+    "mask_size": [
+      640,
+      480
+    ],
+    "source_id": 519528,
+    "white_mask_pixels": 6585
+  },
+  {
+    "aligned": true,
+    "canvas": [
+      640,
+      427
+    ],
+    "canvas_pixels": 273280,
+    "dataset": "COCO-CMFD",
+    "different_inside_white": 7618,
+    "different_outside_white": 0,
+    "edit_size": [
+      640,
+      427
+    ],
+    "exact_changed": 7618,
+    "mask_levels": 3,
+    "mask_size": [
+      640,
+      427
+    ],
+    "source_id": 397773,
+    "white_mask_pixels": 7618
+  },
+  {
+    "aligned": true,
+    "canvas": [
+      640,
+      427
+    ],
+    "canvas_pixels": 273280,
+    "dataset": "COCO-CMFD",
+    "different_inside_white": 7518,
+    "different_outside_white": 0,
+    "edit_size": [
+      640,
+      427
+    ],
+    "exact_changed": 7518,
+    "mask_levels": 3,
+    "mask_size": [
+      640,
+      427
+    ],
+    "source_id": 158702,
+    "white_mask_pixels": 7518
+  },
+  {
+    "aligned": false,
+    "canvas": [
+      500,
+      500
+    ],
+    "dataset": "MagicBrush",
+    "edit_size": [
+      1024,
+      1024
+    ],
+    "mask_size": [
+      1024,
+      1024
+    ],
+    "source_id": 327726
+  },
+  {
+    "aligned": false,
+    "canvas": [
+      500,
+      500
+    ],
+    "dataset": "MagicBrush",
+    "edit_size": [
+      1024,
+      1024
+    ],
+    "mask_size": [
+      1024,
+      1024
+    ],
+    "source_id": 435242
+  },
+  {
+    "aligned": false,
+    "canvas": [
+      500,
+      500
+    ],
+    "dataset": "MagicBrush",
+    "edit_size": [
+      1024,
+      1024
+    ],
+    "mask_size": [
+      1024,
+      1024
+    ],
+    "source_id": 513551
+  },
+  {
+    "aligned": true,
+    "canvas": [
+      640,
+      480
+    ],
+    "canvas_pixels": 307200,
+    "dataset": "controlled demonstration",
+    "different_inside_white": 144,
+    "different_outside_white": 0,
+    "edit_size": [
+      640,
+      480
+    ],
+    "exact_changed": 144,
+    "mask_levels": 2,
+    "mask_size": [
+      640,
+      480
+    ],
+    "source_id": 164420,
+    "white_mask_pixels": 144
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "sota_top": {
+    "index": 6,
+    "previous": [
+      [
+        "encoder.trunk.blocks.0.attn.qkv Linear.out",
+        "float16",
+        [
+          256,
+          8,
+          8,
+          336
+        ],
+        "aafc55329d953e26315b40bcd34fabfc80b10a6772011681420b8fa51302fe68",
+        true
+      ]
+    ],
+    "native": [
+      "encoder.trunk.blocks.0.attn.proj Linear.in/0",
+      "float16",
+      [
+        256,
+        8,
+        8,
+        112
+      ],
+      "4b0c0dc56e8c1d0eeb88a1213ca05920a5f5501c012c8af3c98786f2a9773dd5",
+      true
+    ],
+    "linux": [
+      "encoder.trunk.blocks.0.attn.proj Linear.in/0",
+      "float16",
+      [
+        256,
+        8,
+        8,
+        112
+      ],
+      "47e55cf277d1b89097d1085f7d6dddd18e22c1eaf0e56beb6b0064845f39405c",
+      true
+    ]
+  }
+}

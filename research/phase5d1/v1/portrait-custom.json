@@ -1,0 +1,238 @@
+{
+  "sha256": "b089f56460edf6d3e3a14f0717c104c350ad4561962143b00539186b01d71f64",
+  "format": "JPEG",
+  "size": [
+    400,
+    400
+  ],
+  "orientation": null,
+  "jpeg_quantization": true,
+  "performance": {
+    "forensics_seconds": 0.014378500000020722,
+    "classifier_inference_seconds": 1.2909990999978618,
+    "peak_allocated_bytes": 1296073728,
+    "peak_reserved_bytes": 1314914304,
+    "total_seconds": 14.968999999999141,
+    "memory_before": {
+      "process_rss_bytes": 89456640,
+      "system_available_bytes": 3526778880,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3357225780,
+      "gpu_total_bytes": 4294443008
+    },
+    "memory_after": {
+      "process_rss_bytes": 5104984064,
+      "system_available_bytes": 946053120,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3332059956,
+      "gpu_total_bytes": 4294443008
+    },
+    "cache_hits": 2,
+    "cache_misses": 2,
+    "completed_detectors": 6,
+    "failed_detectors": 0
+  },
+  "job": "21e544b0487b40cb896294b6d012f576",
+  "options": {
+    "models": [
+      "B-Free DINOv2-B/14 (CVPR 2025, research)",
+      "DDA DINOv2-L/14 (NeurIPS 2025)",
+      "GenD PE-L/14 (WACV 2026)",
+      "GenD CLIP-L/14 (WACV 2026)"
+    ],
+    "fusion": "combined_vote",
+    "threshold": 0.5,
+    "uncertain_low": 0.4,
+    "uncertain_high": 0.6,
+    "frames": 16,
+    "aggregation": "mean",
+    "full_image": true,
+    "mvssnet": false,
+    "tile_side": 512,
+    "tile_overlap": 128,
+    "localization_threshold": 0.5,
+    "localizers": [
+      "trufor",
+      "catnet"
+    ],
+    "native_tiles": false,
+    "scan_mode": "deep"
+  },
+  "assessment": {
+    "localization": {
+      "streams": {
+        "trufor": "available",
+        "catnet": "available"
+      },
+      "status": "Maps available"
+    },
+    "origin": "Photographic",
+    "integrity": "Inconclusive",
+    "facial_integrity": "No facial manipulation detected",
+    "provenance": "Unavailable",
+    "reasons": [],
+    "credential_status": "not_present",
+    "metadata": "Insufficient information"
+  },
+  "raw_maps": {
+    "trufor": {
+      "present": true,
+      "regions": 8,
+      "scale": "linear 0..65535 PNG, representing model response 0..1",
+      "image_score": 0.1106533482670784,
+      "jpeg_coefficients": null
+    },
+    "catnet": {
+      "present": true,
+      "regions": 2,
+      "scale": "linear 0..65535 PNG, representing model response 0..1",
+      "image_score": null,
+      "jpeg_coefficients": {
+        "luminance_blocks": 2500,
+        "quantization_table": [
+          [
+            3,
+            2,
+            2,
+            3,
+            5,
+            8,
+            10,
+            12
+          ],
+          [
+            2,
+            2,
+            3,
+            4,
+            5,
+            12,
+            12,
+            11
+          ],
+          [
+            3,
+            3,
+            3,
+            5,
+            8,
+            11,
+            14,
+            11
+          ],
+          [
+            3,
+            3,
+            4,
+            6,
+            10,
+            17,
+            16,
+            12
+          ],
+          [
+            4,
+            4,
+            7,
+            11,
+            14,
+            22,
+            21,
+            15
+          ],
+          [
+            5,
+            7,
+            11,
+            13,
+            16,
+            21,
+            23,
+            18
+          ],
+          [
+            10,
+            13,
+            16,
+            17,
+            21,
+            24,
+            24,
+            20
+          ],
+          [
+            14,
+            18,
+            19,
+            20,
+            22,
+            20,
+            21,
+            20
+          ]
+        ],
+        "nonzero_quantized_ac_fraction": 0.16412698412698412
+      }
+    }
+  },
+  "local": {
+    "message": "Custom localization selection. The fitted local ensemble was skipped.",
+    "model": null,
+    "status": "not_run",
+    "score": null,
+    "review_threshold": null,
+    "review_required": null,
+    "errors": null
+  },
+  "detectors": [
+    {
+      "name": "B-Free DINOv2-B/14 (CVPR 2025, research)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.03491956922737498,
+      "inference_seconds": 0.37437799999861454,
+      "analyzed_size": null
+    },
+    {
+      "name": "DDA DINOv2-L/14 (NeurIPS 2025)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.03874267810922912,
+      "inference_seconds": 0.29163320000043313,
+      "analyzed_size": null
+    },
+    {
+      "name": "GenD PE-L/14 (WACV 2026)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.2850094437599182,
+      "inference_seconds": 0.26060429999961343,
+      "analyzed_size": null
+    },
+    {
+      "name": "GenD CLIP-L/14 (WACV 2026)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.08772817672311602,
+      "inference_seconds": 0.36438359999920067,
+      "analyzed_size": null
+    },
+    {
+      "name": "TruFor",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.1106533482670784,
+      "inference_seconds": 1.0262352999998257,
+      "analyzed_size": null
+    },
+    {
+      "name": "CAT-Net v2",
+      "status": "completed",
+      "error": null,
+      "raw_score": null,
+      "inference_seconds": 2.4885082000000693,
+      "analyzed_size": null
+    }
+  ],
+  "local_inputs": []
+}

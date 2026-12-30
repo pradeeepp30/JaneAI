@@ -11,4 +11,7 @@ def safe_error(error):
             text = text.replace(value, "[redacted]")
     text = re.sub(r"hf_[a-zA-Z0-9]{8,}|(?i:Bearer)\s+[\w.\-]+", "[redacted]", text)
     text = re.sub(r"(https?://[^\s?]+)\?[^\s]+", r"\1?[redacted]", text)
-    return text[:1500]
+    text = re.sub(r"(?i)(https?://)[^/\s@]+@", r"\1[redacted]@", text)
+    text = re.sub(r"(?i)\b(token|password|api[_-]?key|secret)\s*[:=]\s*\S+", r"\1=[redacted]", text)
+    text = re.sub(r"(?:[A-Za-z]:[\\/]|/(?:home|Users|tmp|var|root)/)[^\r\n'\"]+", "[local path]", text)
+    return re.sub(r"[\x00-\x1f\x7f]", " ", text)[:1500]

@@ -1,0 +1,7 @@
+{
+  "identity": "forecast link only",
+  "platt": "nonnegative slope, mean NLL + .005*slope squared",
+  "temperature": "positive inverse T in [.01,100], true binary FP16 logit difference",
+  "beta": "monotone nonnegative log terms, clip 1e-8, L2",
+  "isotonic": "increasing interpolation; constant extrapolation; facial development only"
+}

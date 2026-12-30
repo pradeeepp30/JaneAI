@@ -70,9 +70,9 @@ def check_local_edits(job: dict, image: Image.Image | None, measurements: dict |
     except InterruptedError:
         raise
     except (OSError, ValueError, KeyError, RuntimeError, ImportError) as exc:
-        logger.exception("Local editing check failed")
+        logger.error("Local editing check failed: %s", type(exc).__name__)
         event(job,f"Local editing check unavailable: {exc}",.94,"warning")
-        return {"status":"error", "message":str(exc), "limitations":LIMITATION,
+        return {"status":"error", "message":safe_error(exc), "limitations":LIMITATION,
                 "recovery":"Install with python scripts/install_trufor.py and restore config/local_edits.json, or rerun the documented public-data benchmark."}
     finally:
         if detector is not None:

@@ -1,0 +1,352 @@
+[
+  {
+    "key": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+    "family": "cocoglide:131938",
+    "role": "matched_source_control",
+    "seconds": 0.3388293999596499,
+    "full_p99": 0.6337880790233617,
+    "supported": true,
+    "box": [
+      0,
+      96,
+      160,
+      256
+    ],
+    "classes": [
+      "wall",
+      "person",
+      "painting",
+      "poster"
+    ],
+    "patch_p99": 0.49208406299352636,
+    "full_core_p99": 0.5895430171489715,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Hair",
+      "Upper-clothes",
+      "Face"
+    ],
+    "sam_available": true,
+    "full_only": 0.6100244185659298,
+    "with_context": 0.657438200197397
+  },
+  {
+    "key": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+    "family": "cocoglide:131938",
+    "role": "edit",
+    "seconds": 0.2610879000276327,
+    "full_p99": 0.6918902724981314,
+    "supported": true,
+    "box": [
+      0,
+      0,
+      160,
+      160
+    ],
+    "classes": [
+      "wall",
+      "person",
+      "painting"
+    ],
+    "patch_p99": 0.10387445129454134,
+    "full_core_p99": 0.1969403578341007,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Hair",
+      "Upper-clothes",
+      "Face"
+    ],
+    "sam_available": true,
+    "full_only": 0.6601671006902341,
+    "with_context": 0.7111211497399484
+  },
+  {
+    "key": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+    "family": "cocoglide:125062",
+    "role": "matched_source_control",
+    "seconds": 0.24935850000474602,
+    "full_p99": 0.6625925421714783,
+    "supported": true,
+    "box": [
+      0,
+      96,
+      160,
+      256
+    ],
+    "classes": [
+      "wall",
+      "person",
+      "shelf",
+      "base",
+      "box",
+      "plaything"
+    ],
+    "patch_p99": 0.18475725889205927,
+    "full_core_p99": 0.6901226174831391,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Dress",
+      "Face",
+      "Right-arm"
+    ],
+    "sam_available": true,
+    "full_only": 0.653000070262351,
+    "with_context": 0.7107691219213564
+  },
+  {
+    "key": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+    "family": "cocoglide:125062",
+    "role": "edit",
+    "seconds": 0.25368989998241886,
+    "full_p99": 0.7782480210065842,
+    "supported": true,
+    "box": [
+      96,
+      96,
+      256,
+      256
+    ],
+    "classes": [
+      "wall",
+      "person",
+      "base",
+      "bottle",
+      "plaything",
+      "ball",
+      "bulletin board"
+    ],
+    "patch_p99": 0.6856762874126434,
+    "full_core_p99": 0.800687905550003,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Face",
+      "Left-arm",
+      "Right-arm"
+    ],
+    "sam_available": true,
+    "full_only": 0.7477718331555311,
+    "with_context": 0.7308082881901717
+  },
+  {
+    "key": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+    "family": "cocoglide:116362",
+    "role": "matched_source_control",
+    "seconds": 0.24979259999236092,
+    "full_p99": 0.1805291429162026,
+    "supported": true,
+    "box": [
+      96,
+      0,
+      256,
+      160
+    ],
+    "classes": [
+      "wall",
+      "painting",
+      "poster",
+      "screen",
+      "bulletin board"
+    ],
+    "patch_p99": 0.03039752023294568,
+    "full_core_p99": 0.18792731240391722,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Hair",
+      "Upper-clothes",
+      "Pants"
+    ],
+    "sam_available": true,
+    "full_only": 0.24103183940698095,
+    "with_context": 0.2151467436522317
+  },
+  {
+    "key": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+    "family": "cocoglide:116362",
+    "role": "edit",
+    "seconds": 0.2558370999759063,
+    "full_p99": 0.973239004611969,
+    "supported": true,
+    "box": [
+      96,
+      0,
+      256,
+      160
+    ],
+    "classes": [
+      "wall",
+      "painting",
+      "poster",
+      "bulletin board"
+    ],
+    "patch_p99": 0.3730667147040367,
+    "full_core_p99": 0.9820652765035629,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Hair",
+      "Upper-clothes",
+      "Pants"
+    ],
+    "sam_available": true,
+    "full_only": 0.8028912447325229,
+    "with_context": 0.6794656255660891
+  },
+  {
+    "key": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+    "family": "cocoglide:129054",
+    "role": "matched_source_control",
+    "seconds": 0.2409023999935016,
+    "full_p99": 0.4883842751383789,
+    "supported": true,
+    "box": [
+      96,
+      96,
+      256,
+      256
+    ],
+    "classes": [
+      "grass",
+      "field",
+      "hill",
+      "animal"
+    ],
+    "patch_p99": 0.3487445411086082,
+    "full_core_p99": 0.34855075269937386,
+    "coverage": 0.19140625,
+    "human_proposals": [],
+    "sam_available": true,
+    "full_only": 0.40381062792869576,
+    "with_context": 0.4583874543349343
+  },
+  {
+    "key": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+    "family": "cocoglide:129054",
+    "role": "edit",
+    "seconds": 0.252084800042212,
+    "full_p99": 0.3351487159729004,
+    "supported": true,
+    "box": [
+      0,
+      0,
+      160,
+      160
+    ],
+    "classes": [
+      "grass",
+      "earth",
+      "mountain",
+      "field",
+      "hill"
+    ],
+    "patch_p99": 0.14524536848068226,
+    "full_core_p99": 0.15794940963387466,
+    "coverage": 0.19140625,
+    "human_proposals": [],
+    "sam_available": true,
+    "full_only": 0.2512365594876622,
+    "with_context": 0.2849913317406907
+  },
+  {
+    "key": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+    "family": "cocoglide:104612",
+    "role": "matched_source_control",
+    "seconds": 0.2647024000179954,
+    "full_p99": 0.253857205808163,
+    "supported": true,
+    "box": [
+      0,
+      96,
+      160,
+      256
+    ],
+    "classes": [
+      "table",
+      "food"
+    ],
+    "patch_p99": 0.08912768542766569,
+    "full_core_p99": 0.2044249129295349,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Left-shoe"
+    ],
+    "sam_available": true,
+    "full_only": 0.250605060537444,
+    "with_context": 0.25120514288546386
+  },
+  {
+    "key": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+    "family": "cocoglide:104612",
+    "role": "edit",
+    "seconds": 0.24992779997410253,
+    "full_p99": 0.5306653589010238,
+    "supported": false,
+    "human_proposals": [
+      "Left-shoe"
+    ],
+    "sam_available": true,
+    "full_only": 0.4631529559638208,
+    "with_context": 0.4783596491269794
+  },
+  {
+    "key": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+    "family": "cocoglide:107554",
+    "role": "matched_source_control",
+    "seconds": 0.2433960000053048,
+    "full_p99": 0.31203700155019765,
+    "supported": true,
+    "box": [
+      96,
+      96,
+      256,
+      256
+    ],
+    "classes": [
+      "tree",
+      "windowpane",
+      "grass",
+      "door",
+      "plant",
+      "signboard"
+    ],
+    "patch_p99": 0.17003072842955586,
+    "full_core_p99": 0.4100603467226028,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Dress"
+    ],
+    "sam_available": true,
+    "full_only": 0.32544396367324,
+    "with_context": 0.2660149624581255
+  },
+  {
+    "key": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+    "family": "cocoglide:107554",
+    "role": "edit",
+    "seconds": 0.2559112000162713,
+    "full_p99": 0.6659849673509598,
+    "supported": true,
+    "box": [
+      96,
+      96,
+      256,
+      256
+    ],
+    "classes": [
+      "tree",
+      "grass",
+      "door",
+      "plant",
+      "fence",
+      "box",
+      "signboard"
+    ],
+    "patch_p99": 0.2628097522258757,
+    "full_core_p99": 0.7443698298931122,
+    "coverage": 0.19140625,
+    "human_proposals": [
+      "Bag"
+    ],
+    "sam_available": true,
+    "full_only": 0.5846677361597279,
+    "with_context": 0.45814290814038255
+  }
+]

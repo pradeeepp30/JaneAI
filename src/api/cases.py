@@ -11,6 +11,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from src.api.case_schema import migrate
+from src.api.identity import owner
 from src.models.registry import PROJECT_ROOT
 
 MAX_ARCHIVE = 48 * 1024 * 1024
@@ -22,18 +23,24 @@ EVENT_KINDS = {
 
 
 def database_path():
-    return Path(os.environ.get("JANE_CASE_DB", str(PROJECT_ROOT / "data/jane-cases.sqlite3")))
+    from src.api.identity import case_path
+    return case_path()
 
 
 @contextmanager
 def database():
     path = database_path()
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_symlink():
+        raise ValueError("Unsafe case database path.")
+    if not path.exists():
+        path.touch(mode=0o600, exist_ok=True)
     connection = sqlite3.connect(path, timeout=20)
     connection.row_factory = sqlite3.Row
     try:
         with connection:
             connection.execute("PRAGMA foreign_keys=ON")
+            connection.execute("PRAGMA secure_delete=ON")
             # Take a write reservation before migration or any read/modify/write operation.
             connection.execute("BEGIN IMMEDIATE")
             migrate(connection)
@@ -105,7 +112,7 @@ def insert(db, case_id, kind, payload):
     timestamp = time.time()
     if kind != "created":
         payload = {**payload, "audit_version": 1, "event_id": uuid.uuid4().hex,
-                   "actor": json.loads(row["metadata"]).get("investigator") or "local"}
+                   "actor": owner() or json.loads(row["metadata"]).get("investigator") or "local"}
     digest = digest_event(case_id, seq, kind, timestamp, payload, previous)
     db.execute("INSERT INTO case_events VALUES (?,?,?,?,?,?,?)",
                (case_id, seq, kind, timestamp, encode(payload), previous, digest))
@@ -121,7 +128,7 @@ def create(title, **values):
         db.execute("INSERT INTO investigations VALUES (?,?,?,?,?,?,?)",
                    (case_id, encode(metadata), now, now, metadata["status"], "", 0))
         insert(db, case_id, "created", {**metadata, "event_id":uuid.uuid4().hex,
-                                       "audit_version":1, "actor":metadata["investigator"] or "local"})
+                                       "audit_version":1, "actor":owner() or metadata["investigator"] or "local"})
     return read(case_id)
 
 
@@ -174,6 +181,19 @@ def import_history(db, archive):
     case_id, events = archive["case_id"], archive["events"]
     if archive.get("schema") != 1 or archive.get("product") != "JANE AI" or uuid.UUID(case_id).hex != case_id:
         raise ValueError("Unsupported case archive.")
+    from src.api.investigations import CaseTitle
+    if not isinstance(events, list) or len(events) > 50000:
+        raise ValueError("Invalid case history size.")
+    for event in events:
+        if not isinstance(event["payload"], dict) or type(event["timestamp"]) not in (float, int):
+            raise ValueError("Invalid case event.")
+        if event["kind"] == "created":
+            CaseTitle.model_validate(event["payload"])
+        elif event["kind"] == "updated":
+            changes = event["payload"]["changes"]
+            if set(changes) - CaseTitle.model_fields.keys():
+                raise ValueError("Unexpected case metadata.")
+            CaseTitle.model_validate({"title": "unchanged", **changes})
     verify_records(case_id, events, archive.get("audit_head"), archive.get("event_count"))
     first = events[0]["payload"]
     if not isinstance(first.get("title"), str) or not first["title"].strip():

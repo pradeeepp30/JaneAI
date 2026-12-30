@@ -27,3 +27,23 @@ Reproduce the intake from the project root with `.venv\Scripts\python -m scripts
 ## Phase 5B.3 outcome
 
 [Stage 3](../PHASE_5B_STAGE3_REPORT.md) evaluated fixed component rules at three benign-area ceilings. Prioritize independent replication of strict strong-single retention, source-linked PNG fallback analysis and additional small-region references before any production change.
+
+## Phase 5B.4 outcome
+
+Carry ordinary FUSED So-Fake and its full-frame/tile intersection into independent PNG replication alongside TruFor and the strict prior policy. For Phase 5B.5, define per-image control tolerances and acquire source- and donor-disjoint calibration families with verified tiny-edit masks before fitting thresholds. [Stage 4 report](../PHASE_5B_STAGE4_REPORT.md)
+
+## Phase 5B.5 disposition
+
+Keep the original JPEG-aware fusion link as the offline routing reference. Independent fit, operating and validation families are still needed before production calibration. [Stage 5 report](../PHASE_5B_STAGE5_REPORT.md)
+
+## Phase 5B.6 disposition
+
+Carry the always-two and FUSED-alone references into candidate comparison. The coverage-oriented dual exit requires independent false-alarm evaluation. [Stage 6 report](../PHASE_5B_STAGE6_REPORT.md)
+
+## Phase 5B.7 disposition
+
+Architecture and evaluation procedures are frozen. Stage 7 retains the fixed pair and FUSED-alone comparator, the dual-exit challenger, and separate JPEG/PNG spatial comparators. Enroll connected families into four disjoint roles and freeze independent numerical parameters before releasing the final test. [Independent protocol](../PHASE_5C_EVALUATION_PROTOCOL.md) Â· [Package and reproduction](phase5b7/v1/METHODS.md)
+
+## Independent enrollment handoff
+
+Phase 5C.1 staged camera controls, traditional copy-move pairs and TGIF source evidence. Phase 5C.2 awaits independently admitted fit and threshold families. [Intake and governance report](../PHASE_5C_STAGE1_REPORT.md) · [Custody instructions](phase5c/stage1/v1/CUSTODY.md)

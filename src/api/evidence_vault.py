@@ -22,14 +22,21 @@ from src.data.properties import inspect_image
 
 
 def root():
-    return Path(os.getenv("JANE_VAULT_DIR", str(cases.database_path().with_suffix(".vault")))).resolve()
+    from src.api.identity import current
+    user = current.get()
+    path = cases.database_path().with_suffix(".vault")
+    if user is None or user.tenant == "legacy":
+        path = Path(os.getenv("JANE_VAULT_DIR", str(path)))
+    if path.is_symlink() or (path.exists() and getattr(path.stat(), "st_file_attributes", 0) & 0x400):
+        raise ValueError("Unsafe vault root.")
+    return path.resolve()
 
 
 def asset_path(digest):
     if not re.fullmatch(r"[a-f0-9]{64}", digest):
         raise ValueError("Invalid asset identifier.")
     path = root() / digest
-    if path.is_symlink():
+    if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
         raise ValueError("Managed asset path is unsafe.")
     return path
 
@@ -57,7 +64,7 @@ def put(db, content, digest=None):
         used = sum(path.stat().st_size for path in root().iterdir() if path.is_file()) if root().exists() else 0
         if used + len(content) > int(os.getenv("JANE_VAULT_MIB", "2048")) * 1024**2:
             raise ValueError("The local evidence vault reached its storage limit.")
-        target.parent.mkdir(parents=True, exist_ok=True)
+        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         fd, temporary = tempfile.mkstemp(dir=target.parent, prefix=".pending-")
         try:
             with os.fdopen(fd, "wb") as stream:

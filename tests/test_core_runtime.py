@@ -45,7 +45,8 @@ def test_private_diagnostics(monkeypatch):
     assert "signed123" not in safe_error("https://example.org/file?signature=signed123")
 
 
-def test_real_upload_duplicate_cancel_and_partial():
+def test_real_upload_duplicate_cancel_and_partial(tmp_path,monkeypatch):
+    monkeypatch.setenv("JANE_CASE_DB",str(tmp_path/"test.db"))
     from src.models.checkpoints import inventory
     specs = load_app_config().models
     whole = next(s for s in specs if s.architecture == "bfree")
@@ -69,6 +70,11 @@ def test_real_upload_duplicate_cancel_and_partial():
                 break
             time.sleep(.05)
         with requests.Session() as client:
+            from src.api.identity import create
+            import secrets
+            password = secrets.token_urlsafe()
+            create("tester","legacy","admin",password)
+            client.post(base+"/auth/login",json=dict(username="tester",password=password)).raise_for_status()
             def post(name="x.png"):
                 return client.post(base+"/jobs",data={"options":json.dumps(opt)},
                                          files={"file":(name,binary,"image/png")})
@@ -117,7 +123,8 @@ def test_real_upload_duplicate_cancel_and_partial():
         thread.join(5)
         sock.close()
 
-def test_lifespan_can_restart_serial_worker():
+def test_lifespan_can_restart_serial_worker(monkeypatch,tmp_path):
+    monkeypatch.setenv("JANE_CASE_DB",str(tmp_path/"lifespan.db"))
     import asyncio
     async def twice():
         for _ in range(2):

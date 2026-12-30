@@ -1,0 +1,20 @@
+{
+  "semantic": {
+    "repo": "nvidia/segformer-b0-finetuned-ade-512-512",
+    "revision": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+    "hashes": {
+      "config.json": "209caa9091e4632f7c8883c11170cd08ad29af68b23c09590aa4a5befb1a2a7f",
+      "preprocessor_config.json": "8039d1d210abaa7117ad78e58cdfd6141a2ec72c03dae891b3cd76737e422c6c",
+      "model.safetensors": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9"
+    }
+  },
+  "human": {
+    "repo": "mattmdjaga/segformer_b0_clothes",
+    "revision": "7142c7f9d2be9ee39a47bd2091ad9d5fbe61bb1b",
+    "hashes": {
+      "config.json": "b1142790e14763a9b700446c601edad0b4e1dbdd47842ee61136f338a142e874",
+      "preprocessor_config.json": "a608e3a47dcfba8dc052a766babb4b6c963285ab4f176bc6c1eb2b257fd3ad93",
+      "model.safetensors": "aba74f4d77ca8f45e04b17cb170f4b13f02fa6259ecbf2d6d47743f6df4feec7"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: jane-api:cuda-local
+    build:
+      args:
+        TORCH_FLAVOR: cu121
+    environment:
+      JANE_DEVICE: cuda
+      JANE_DISABLE_FLASH: "${JANE_DISABLE_FLASH:-0}"
+      DISABLE_ADDMM_CUDA_LT: "${JANE_DISABLE_LT:-0}"
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,187 @@
+{
+  "historical_digests": 235,
+  "historical_matches": [],
+  "known_catalog_overlaps": [
+    104612,
+    116362,
+    125062,
+    131938
+  ],
+  "upstream_membership": "unknown at item level; see sources registry",
+  "within_intake_candidates": [
+    {
+      "a": "CG-1050/Im_17.jpg",
+      "b": "CG-1050/T_17/Im17_cm1.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "CG-1050/Im_18.jpg",
+      "b": "CG-1050/T_18/Im18_cm1.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "CG-1050/Im_19.jpg",
+      "b": "CG-1050/T_19/Im19_cm1.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/truck/495146_orig_1024.png",
+      "b": "TGIF/training/truck/495146_orig.png",
+      "exact": true,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "COCO/135561-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "COCO/135561-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "COCO/173008-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_2.png",
+      "b": "COCO/173008-large.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "COCO/173008-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_1.png",
+      "b": "COCO/173008-large.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "b": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/135561-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "b": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/173008-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_bbox.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/173008-large.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/173008-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/173008_mask_segm.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/173008-large.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "TGIF/training/toaster/135561_mask_segm.png_ps_mask.png_sd2_0.png",
+      "b": "COCO/135561-coco.jpg",
+      "exact": false,
+      "same_source": true
+    },
+    {
+      "a": "COCO/173008-coco.jpg",
+      "b": "COCO/173008-large.jpg",
+      "exact": false,
+      "same_source": true
+    }
+  ]
+}

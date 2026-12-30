@@ -1,0 +1,1830 @@
+[
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_opensdi": {
+          "median_s": 0.37527595000574365,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2296381440
+        },
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "sota_top": {
+          "median_s": 0.17891404998954386,
+          "n": 56,
+          "peak_allocated": 506102272,
+          "peak_reserved": 587202560
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "native fused_opensdi",
+      "native sota_top"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::production_local",
+    "id": "integrity/production_local",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake",
+      "fused_opensdi",
+      "sota_top"
+    ],
+    "operating_rule": "frozen advanced_edits.json",
+    "phase": "5A",
+    "pins": {
+      "fused_opensdi": {
+        "checkpoint": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "sota_top": {
+        "checkpoint": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+        "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+        "revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": "5B.6 cost-comparison.csv",
+      "per_head_cost_prior": {
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::single",
+    "id": "integrity/single",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native fused_sofake"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::single_fused",
+    "id": "integrity/single_fused",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": "5B.6 cost-comparison.csv",
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::always_two",
+    "id": "integrity/always_two",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_opensdi": {
+          "median_s": 0.37527595000574365,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2296381440
+        },
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "sota_top": {
+          "median_s": 0.17891404998954386,
+          "n": 56,
+          "peak_allocated": 506102272,
+          "peak_reserved": 587202560
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "native fused_opensdi",
+      "native sota_top"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::four",
+    "id": "integrity/four",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake",
+      "fused_opensdi",
+      "sota_top"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_opensdi": {
+        "checkpoint": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "sota_top": {
+        "checkpoint": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+        "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+        "revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::margin",
+    "id": "integrity/margin",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": "5B.6 cost-comparison.csv",
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::dual",
+    "id": "integrity/dual",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::format",
+    "id": "integrity/format",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_opensdi": {
+          "median_s": 0.37527595000574365,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2296381440
+        },
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "sota_top": {
+          "median_s": 0.17891404998954386,
+          "n": 56,
+          "peak_allocated": 506102272,
+          "peak_reserved": 587202560
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "native fused_opensdi",
+      "native sota_top",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::disagreement",
+    "id": "integrity/disagreement",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake",
+      "fused_opensdi",
+      "sota_top"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_opensdi": {
+        "checkpoint": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "sota_top": {
+        "checkpoint": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+        "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+        "revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": {
+      "direct": null,
+      "per_head_cost_prior": {
+        "fused_sofake": {
+          "median_s": 0.9207168499997351,
+          "n": 56,
+          "peak_allocated": 2048487936,
+          "peak_reserved": 2178940928
+        },
+        "trufor": {
+          "median_s": 0.2114846500044223,
+          "n": 56,
+          "peak_allocated": 754559488,
+          "peak_reserved": 836763648
+        }
+      }
+    },
+    "coverage": "whole image",
+    "eligibility": "registered held-family representation, maximum side 500 or 1024; every requested head available",
+    "features": [
+      "native trufor",
+      "native fused_sofake",
+      "JPEG indicator and two score interactions"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "phase5b6/routing.py::budget",
+    "id": "integrity/budget",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "pinned Stage 5 fold profile cutoffs and Stage 6 route",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "Stage 2 LOFO only",
+    "cost": null,
+    "coverage": "whole image",
+    "eligibility": "Stage 2 LOFO; 16 fit families",
+    "features": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "standardized logistic regression",
+    "id": "integrity/stage2_two",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "higher 95th percentile of fit-family control maxima",
+    "phase": "5B.2",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "Stage 2 LOFO only",
+    "cost": null,
+    "coverage": "whole image",
+    "eligibility": "Stage 2 LOFO; 16 fit families",
+    "features": [
+      "trufor",
+      "fused_sofake",
+      "JPEG",
+      "JPEG*TruFor",
+      "JPEG*FUSED"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "standardized logistic regression",
+    "id": "integrity/stage2_two_plus_jpeg",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "higher 95th percentile of fit-family control maxima",
+    "phase": "5B.2",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "68 matched 500 JPEG and 1024 PNG observations only",
+    "cost": "68 measured worker records in phase5b6/v1/production-assessments.json",
+    "coverage": "record actual stream availability",
+    "eligibility": "exact matching archived worker input",
+    "features": [
+      "separate local, origin, face, metadata and localization evidence"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "complete frozen investigation, retain integrity finding",
+    "id": "integrity/worker_reference",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake",
+      "fused_opensdi",
+      "sota_top",
+      "Junwei-Xi/Dual-Data-Alignment",
+      "checkpoints/bfree/BFREE_dino2reg4",
+      "yermandy/GenD_PE_L",
+      "yermandy/GenD_CLIP_L_14"
+    ],
+    "operating_rule": "frozen v0.4.0 task decisions",
+    "phase": "5A",
+    "pins": {
+      "Junwei-Xi/Dual-Data-Alignment": {
+        "files": {
+          "DDA_ckpt.pth": {
+            "digest": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+            "size": 1255621296
+          }
+        },
+        "license": "apache-2.0",
+        "revision": "4390d9023899196b437480bb6a441915ef5d816c"
+      },
+      "checkpoints/bfree/BFREE_dino2reg4": {
+        "files": {
+          "config.json": {
+            "digest": "c1a30b3ddfd330ef05a99dac5ae1fca811d4055c6a694fef391b614c4559e1d0",
+            "size": 330
+          },
+          "model.safetensors": {
+            "digest": "7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+            "size": 346123148
+          }
+        },
+        "license": "Nonprofit informational/research use only",
+        "origin": "Locally converted official release (author archive MD5 f3f53fa647848b16cf81c913f148a198)"
+      },
+      "fused_opensdi": {
+        "checkpoint": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "sota_top": {
+        "checkpoint": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+        "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+        "revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      },
+      "yermandy/GenD_CLIP_L_14": {
+        "files": {
+          "config.json": {
+            "digest": "a2ca1a2490d32efa941dacf8665d08ea296dbed6",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+            "size": 1215928160
+          }
+        },
+        "license": "mit",
+        "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504"
+      },
+      "yermandy/GenD_PE_L": {
+        "files": {
+          "config.json": {
+            "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+            "size": 1264456640
+          }
+        },
+        "license": "mit",
+        "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "integrity"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "trufor; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/trufor",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "catnet; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/catnet",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor",
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "union; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/union",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor",
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "intersection; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/intersection",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor",
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "supported_components; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/supported_components",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor",
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "cand_c_high_only; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/cand_c_high_only",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.3",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "30 JPEGs; family metadata incomplete",
+    "cost": "Stage 3 resources.json; no matched end-to-end route timing",
+    "coverage": "whole oriented raster",
+    "eligibility": "paired probe; original JPEG DCT required for CAT-Net",
+    "features": [
+      "restored native response from trufor",
+      "restored native response from catnet"
+    ],
+    "formats": [
+      "JPEG"
+    ],
+    "fusion": "selective; Stage 3 pair8, Stage 6 area gate for selective",
+    "id": "jpeg/selective",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "catnet"
+    ],
+    "operating_rule": "native response 0.5; pinned Stage 3 component rules",
+    "phase": "5B.6",
+    "pins": {
+      "catnet": {
+        "checkpoint": "9e537fcffda40eebd366ceabbec680523d456a817753d1953dab703633a6da71",
+        "preprocessing": "(RGB - 127.5)/127.5 + 21-bin one-hot |DCT| magnitude volume + luminance quantization table",
+        "revision": "5eb85900b0e72423c95a8d41bc835b86c8671f8a"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "jpeg"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "full",
+    "id": "png/trufor_full",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "hann",
+    "id": "png/trufor_hann",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "scale_max",
+    "id": "png/trufor_max",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "full",
+    "id": "png/fused_full",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "scale_intersection",
+    "id": "png/fused_intersection",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "scale_support",
+    "id": "png/fused_support",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "selective",
+    "id": "png/selective",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.6",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "six source/edit pairs",
+    "cost": "Stage 4 direct-timing.json on one pair; tile timings separate",
+    "coverage": "full coarse raster; fine coverage measured separately",
+    "eligibility": "registered complete CocoGlide geometry",
+    "features": [
+      "full response",
+      "same-model crop response and aligned coverage"
+    ],
+    "formats": [
+      "PNG"
+    ],
+    "fusion": "focus_one",
+    "id": "png/focus",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "0.5; Stage 4 registry and Stage 6 area gate for selective",
+    "phase": "5B.4",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "png"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "compatible profile output"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "identity after five-feature stack",
+    "id": "uncertainty/identity",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "compatible profile output"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "additional nonnegative-slope Platt",
+    "id": "uncertainty/platt",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "four compression families",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "verified upstream logits"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "positive temperature on actual logits",
+    "id": "uncertainty/temperature",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "fused_sofake"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "compatible profile output"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "low/high decisions",
+    "id": "uncertainty/dual",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "compatible profile output"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "twice distance from 0.5",
+    "id": "uncertainty/margin",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "development only; independent fit/operating point pending",
+    "cohort": "MagicBrush 17 families, 136 balanced observations; Stage 5 four disjoint roles",
+    "cost": null,
+    "coverage": "task-specific",
+    "eligibility": "pinned task, scope, format and checkpoint",
+    "features": [
+      "compatible profile output"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "Stage 6 sequential route",
+    "id": "uncertainty/disagreement",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "trufor",
+      "fused_sofake",
+      "fused_opensdi",
+      "sota_top"
+    ],
+    "operating_rule": "Stage 5 fit and selection procedures",
+    "phase": "5B.5\u20136",
+    "pins": {
+      "fused_opensdi": {
+        "checkpoint": "7e527d49080a773641cf96915b4b3fa12d571c5b87f35c527f13ab82f148364c",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "fused_sofake": {
+        "checkpoint": "0f9273ba9d48b1a6de0d2b602c7a26cdd3624967f465ff0683668ef9c4359ad3",
+        "preprocessing": "Resize 512x512 + ImageNet mean/std normalization, channels_last FP16",
+        "revision": "e8580ebad33decf0787a96133af4fafee640e024"
+      },
+      "sota_top": {
+        "checkpoint": "0c7c33c4c4ddb82459bc2b6bbfdfd1003561e2714d02163b3daffb25ede4e1cf",
+        "preprocessing": "Bilinear 512x512 + sigma=1.5 blur + deterministic SHA256-seeded Gaussian noise (std=0.15) + SAM2 norm",
+        "revision": "2ca86f12f6bab76ed693ddf105f7baa23f10b991"
+      },
+      "trufor": {
+        "checkpoint": "7bcbcd31fc896f60cac56654cdf1d739a3aefb72b29fd583939d9cc6b0d92b4e",
+        "preprocessing": "RGB conversion, Lanczos thumbnail <=1024, float32/256.0, TF32 disabled",
+        "revision": "ae54475df6f41a491d7615100feb19263dec13f7"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "uncertainty"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "historical worker, separate task end points",
+    "cost": null,
+    "coverage": "whole-image origin",
+    "eligibility": "whole-image origin",
+    "features": [
+      "label-mapped detector evidence"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "frozen production task assessment",
+    "id": "origin/frozen",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "Junwei-Xi/Dual-Data-Alignment",
+      "checkpoints/bfree/BFREE_dino2reg4"
+    ],
+    "operating_rule": "existing production config; provenance has no numeric threshold",
+    "phase": "5A",
+    "pins": {
+      "Junwei-Xi/Dual-Data-Alignment": {
+        "files": {
+          "DDA_ckpt.pth": {
+            "digest": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+            "size": 1255621296
+          }
+        },
+        "license": "apache-2.0",
+        "revision": "4390d9023899196b437480bb6a441915ef5d816c"
+      },
+      "checkpoints/bfree/BFREE_dino2reg4": {
+        "files": {
+          "config.json": {
+            "digest": "c1a30b3ddfd330ef05a99dac5ae1fca811d4055c6a694fef391b614c4559e1d0",
+            "size": 330
+          },
+          "model.safetensors": {
+            "digest": "7d1a92147b152fd9e9bd1c29acdbb3a9742d4f1f2db2933e2a682a8065e62849",
+            "size": 346123148
+          }
+        },
+        "license": "Nonprofit informational/research use only",
+        "origin": "Locally converted official release (author archive MD5 f3f53fa647848b16cf81c913f148a198)"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "origin"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "historical worker, separate task end points",
+    "cost": null,
+    "coverage": "eligible face crop",
+    "eligibility": "eligible face crop",
+    "features": [
+      "label-mapped detector evidence"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "frozen production task assessment",
+    "id": "face/frozen",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "yermandy/GenD_PE_L",
+      "yermandy/GenD_CLIP_L_14"
+    ],
+    "operating_rule": "existing production config; provenance has no numeric threshold",
+    "phase": "5A",
+    "pins": {
+      "yermandy/GenD_CLIP_L_14": {
+        "files": {
+          "config.json": {
+            "digest": "a2ca1a2490d32efa941dacf8665d08ea296dbed6",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "d76f0bdfd74a29fe1b1c1b84a80ac92486993e426878e8c7a3944281fbb96833",
+            "size": 1215928160
+          }
+        },
+        "license": "mit",
+        "revision": "891ce014a0308386c4d7d25b3dcf436a22db5504"
+      },
+      "yermandy/GenD_PE_L": {
+        "files": {
+          "config.json": {
+            "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+            "size": 1264456640
+          }
+        },
+        "license": "mit",
+        "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "face"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "historical worker, separate task end points",
+    "cost": null,
+    "coverage": "native file and accessible signed assertion",
+    "eligibility": "native file and accessible signed assertion",
+    "features": [
+      "credential verification status",
+      "metadata"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "frozen production task assessment",
+    "id": "provenance/frozen",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [],
+    "operating_rule": "existing production config; provenance has no numeric threshold",
+    "phase": "5A",
+    "pins": {},
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "provenance"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "226 observations, 113 recorded groups",
+    "cost": null,
+    "coverage": "face crop",
+    "eligibility": "archived eligible faces only",
+    "features": [
+      "GenD native face score"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "platt",
+    "id": "face/platt",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "yermandy/GenD_PE_L"
+    ],
+    "operating_rule": "calibration diagnostic, no new threshold",
+    "phase": "5B.5",
+    "pins": {
+      "yermandy/GenD_PE_L": {
+        "files": {
+          "config.json": {
+            "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+            "size": 1264456640
+          }
+        },
+        "license": "mit",
+        "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "face"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "226 observations, 113 recorded groups",
+    "cost": null,
+    "coverage": "face crop",
+    "eligibility": "archived eligible faces only",
+    "features": [
+      "GenD native face score"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "beta",
+    "id": "face/beta",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "yermandy/GenD_PE_L"
+    ],
+    "operating_rule": "calibration diagnostic, no new threshold",
+    "phase": "5B.5",
+    "pins": {
+      "yermandy/GenD_PE_L": {
+        "files": {
+          "config.json": {
+            "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+            "size": 1264456640
+          }
+        },
+        "license": "mit",
+        "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "face"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "226 observations, 113 recorded groups",
+    "cost": null,
+    "coverage": "face crop",
+    "eligibility": "archived eligible faces only",
+    "features": [
+      "GenD native face score"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "isotonic",
+    "id": "face/isotonic",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "yermandy/GenD_PE_L"
+    ],
+    "operating_rule": "calibration diagnostic, no new threshold",
+    "phase": "5B.5",
+    "pins": {
+      "yermandy/GenD_PE_L": {
+        "files": {
+          "config.json": {
+            "digest": "f16bcb44acc8d91125c30d37b84a638df5029f22",
+            "size": 193
+          },
+          "model.safetensors": {
+            "digest": "e2367f8db3a6b76f8d5cc5857f1ed0ea0993b33c9e1f428d3b06e5ca95de2213",
+            "size": 1264456640
+          }
+        },
+        "license": "mit",
+        "revision": "4fd5a38cf071af2640d314110826ed5cd25cab88"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "face"
+  },
+  {
+    "calibration": "frozen policy under evaluation",
+    "cohort": "grouped origin diagnostic; camera family independence uncertain",
+    "cost": null,
+    "coverage": "whole image",
+    "eligibility": "archived synthetic probe",
+    "features": [
+      "native origin score"
+    ],
+    "formats": [
+      "JPEG",
+      "PNG"
+    ],
+    "fusion": "Platt",
+    "id": "origin/platt",
+    "independent_validation": false,
+    "limitation": "consumed cohort; see track-specific constraints and decisions.json",
+    "models": [
+      "Junwei-Xi/Dual-Data-Alignment"
+    ],
+    "operating_rule": "calibration diagnostic, no new threshold",
+    "phase": "5B.5",
+    "pins": {
+      "Junwei-Xi/Dual-Data-Alignment": {
+        "files": {
+          "DDA_ckpt.pth": {
+            "digest": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e",
+            "size": 1255621296
+          }
+        },
+        "license": "apache-2.0",
+        "revision": "4390d9023899196b437480bb6a441915ef5d816c"
+      }
+    },
+    "reproduce": "python -m research.phase5b7.compare",
+    "task": "origin"
+  }
+]

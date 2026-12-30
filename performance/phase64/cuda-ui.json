@@ -1,0 +1,13 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "profile": "cuda",
+  "ready_seconds": 33.875,
+  "torch": "2.2.2+cu121",
+  "image_bytes": {
+    "jane-web:local": 103747306,
+    "jane-api:cuda-local": 3098612312
+  },
+  "auth_isolation_restart_export": "PASSED",
+  "runs": [],
+  "ui_exit": 0
+}

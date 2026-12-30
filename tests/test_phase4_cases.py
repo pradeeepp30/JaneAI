@@ -140,7 +140,12 @@ def test_local_api_and_genuine_batch(workspace):
     if len(specs)!=2 or not all(inventory(spec)["cached"] for spec in specs):
         pytest.skip("Paired Quick Scan checkpoints unavailable")
     with local_client(app) as host:
-        client = requests
+        from src.api.identity import create
+        import secrets
+        password = secrets.token_urlsafe()
+        create("tester","legacy","admin",password)
+        client = requests.Session()
+        client.post(host+"/auth/login",json=dict(username="tester",password=password)).raise_for_status()
         case_id=client.post(host+"/cases",json={"title":"Evidence test"}).json()["case_id"]
         path=host+"/cases/"+case_id
         item=original()

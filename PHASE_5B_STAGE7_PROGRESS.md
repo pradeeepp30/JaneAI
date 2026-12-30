@@ -1,0 +1,11 @@
+# Phase 5B.7 progress
+
+A. Audited Phase 5A and six Stage reports, upstream archives and model/config diff against v0.4.0. Existing working tree includes Stage 6 and research-document edits. Registered comparison rules in research/phase5b7/v1/SELECTION_PROTOCOL.md. Baseline regression and Stage 6 verifier started.
+Stages A through G are complete. Phase 5C enrollment, independent calibration, candidate validation and final evaluation remain pending.
+- A complete. Verified 35 Stage 6 digests, 1,360 routes, 138 spatial traces and 12 genuine runs. Baseline 200 tests passed. Candidate registry and ordered selection protocol registered before comparisons.
+- B complete. Rechecked all 136 inputs per image policy. Joined JPEG and PNG candidates by input identity to the registered references and verified source mask digests. Produced image, spatial, dataset and representation tables.
+- C complete. Reconstructed the two versus two-plus-JPEG ablation with paired family intervals, all PNG policy differences to ordinary FUSED, and the matched calibration/abstention tables. Unknown JPEG families restrict JPEG localization comparisons to descriptive results.
+- D complete. Recorded references, eligible operating budgets, conservative comparators and rejections. JPEG intersection passes the 1% mean ceiling; tapered TruFor passes it on PNG at low edit IoU. Fixed pair stays the research integrity reference.
+- E complete. Architecture, protocol, native preprocessing, upstream implementation/configuration identities and software pinned. Independent coefficients and thresholds are explicitly null.
+- F complete. Staged TGIF training metadata and a bounded image/mask sample in quarantine. Precision plan and Phase 5C protocol define four disjoint roles, primary operating constraint, sample sizes and stop conditions.
+- G complete. Full regression passed 207 tests (122 warnings, 188.45 seconds). Next.js production build, independent TypeScript validation, pip check and Git whitespace check passed. Stage 7 read-back verified 66 digests and 41 candidate contracts. Historical verification passed through Stage 6. The production model/config diff against v0.4.0 was empty. Deliverables are the Stage 7 and Phase 5B final reports, Phase 5C protocol, research/phase5b7 package, targeted tests and updated roadmap. Changes remain local.

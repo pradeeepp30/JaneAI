@@ -14,6 +14,19 @@ _active_lock = Lock()
 _active: dict[str, Event] = {}
 
 
+def recover_all():
+    from src.api.identity import current, database, Identity
+    with database() as db:
+        tenants = {row[0] for row in db.execute("SELECT DISTINCT tenant FROM users")}
+    for tenant in tenants | {"legacy"}:
+        key = current.set(Identity("system", tenant, "admin"))
+        try:
+            if cases.database_path().exists():
+                recover()
+        finally:
+            current.reset(key)
+
+
 def recover():
     with cases.database() as db:
         rows = db.execute("""SELECT i.*,b.case_id FROM batch_items i JOIN batches b ON b.id=i.batch_id
@@ -79,6 +92,7 @@ def run_batch(case_id,batch_id,flag):
                 db.execute("UPDATE batch_items SET status='running' WHERE batch_id=? AND evidence_id=?",(batch_id,identifier))
                 cases.insert(db,case_id,"analysis_submitted",{"evidence_id":identifier,"batch_id":batch_id})
             job = BatchJob(flag,id=uuid.uuid4().hex,progress=0,events=[],created=time.time(),options=options.model_dump())
+            content = reference = None
             try:
                 content, metadata = vault.original(case_id,identifier)
                 suffix = os.path.splitext(metadata["filename"])[1].lower()
@@ -108,6 +122,9 @@ def run_batch(case_id,batch_id,flag):
                                (safe_error(exc),batch_id,identifier))
                     cases.insert(db,case_id,"analysis_finished",
                                  {"evidence_id":identifier,"batch_id":batch_id,"status":"failed","error":safe_error(exc)})
+            finally:
+                # Drop originals and native maps before reading the next vault item.
+                del content, reference, job
     finally:
         try:
             with cases.database() as db:
@@ -123,13 +140,15 @@ def run_batch(case_id,batch_id,flag):
 def submit(case_id, identifiers, options, reference_id=None):
     from src.api.server import pool, validate_analysis_settings
     validate_analysis_settings(options)
-    limit = max(1,int(os.getenv("JANE_BATCH_MAX_IMAGES","24")))
+    from src.api.identity import owner
+    limit = min(4, max(1,int(os.getenv("JANE_BATCH_MAX_IMAGES","24"))))
     bytes_limit = int(os.getenv("JANE_BATCH_MAX_MIB","96")) * 1024**2
     if not 1<=len(identifiers)<=limit or len(identifiers)!=len(set(identifiers)):
         raise ValueError(f"Choose up to {limit} distinct evidence records.")
     batch_id, flag = uuid.uuid4().hex, Event()
+    flag.submitter = owner()
     with _active_lock:
-        if _active:
+        if any(item.submitter == owner() for item in _active.values()):
             raise ValueError("A batch is already queued or running.")
         with cases.database() as db:
             vault.editable(db,case_id)

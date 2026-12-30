@@ -1,0 +1,65 @@
+/* Shared workstation chrome. Evidence images and map layers retain native colours. */
+.station-rail {border-right-width:var(--rule)}
+.station-bar,.station-brand {border-bottom-width:2px}
+.station-brand {color:var(--ink);gap:9px}
+.station-brand svg {background:var(--signal);color:var(--accent-ink);border:2px solid var(--accent-ink);padding:3px;box-shadow:2px 2px 0 var(--accent-ink)}
+.station-brand b {font-size:22px}
+.station-heading h1 {font:700 clamp(25px,2.2vw,34px)/1.05 var(--display);letter-spacing:-.055em}
+.station-heading {margin-block:6px 24px}
+.station-rail nav button {color:var(--ink);border:2px solid transparent;border-radius:var(--radius)}
+.station-rail nav button[aria-current=page] {background:var(--signal);color:var(--accent-ink);border-color:var(--accent-ink);box-shadow:none;font-weight:750}
+.analysis-toolbar,.upload-panel,.specimen-stage,.case-file,.evidence-desk,.tool-surface,.model-card,.method-card,.research-status,.panel,.inspector-summary,.settings-drawer,.command-modal {border-width:var(--rule);border-radius:var(--radius)}
+.analysis-toolbar {padding:12px;gap:10px}
+.mode-control,.mode-control button,.dropzone span,.upload-target {border-radius:var(--radius)}
+.mode-control {border-width:2px}
+.mode-control button[aria-pressed=true] {color:var(--accent-ink);background:var(--selection);box-shadow:none}
+.primary,.dropzone span {color:var(--accent-ink);background:var(--signal);border:2px solid var(--accent-ink);border-radius:var(--radius);box-shadow:var(--shadow);font-weight:750}
+.primary:disabled {box-shadow:none;color:var(--muted);background:var(--stage)}
+.secondary,.icon-button {border-width:2px}
+.primary,.secondary,.dropzone span {transition:transform var(--duration),box-shadow var(--duration)}
+.primary:active:not(:disabled),.dropzone:active span {transform:translate(3px,3px);box-shadow:1px 1px 0 var(--accent-ink)}
+.dropzone {background:var(--paper);min-height:clamp(290px,43vh,560px)}
+.upload-target {border:2px solid var(--hairline);color:var(--ink);background:var(--sheet);box-shadow:none}
+.dropzone strong {font:700 clamp(21px,2vw,32px)/1.2 var(--display)}
+.section-label,.evidence-desk>summary,.inspector-summary>summary {background:var(--stage);border-bottom-width:2px}
+.section-label svg,.inspector-summary summary svg:first-child,.evidence-desk summary svg:first-child {color:var(--ink)}
+.evidence-desk nav button[aria-pressed=true] {color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--ink)}
+.appearance-picker {display:flex;gap:4px;padding:4px;border:1px solid var(--divider);border-radius:var(--radius);margin:20px 0;background:var(--sheet)}
+.appearance-picker legend {padding:0 6px;font:700 16px var(--display)}
+.appearance-picker label {flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 4px;cursor:pointer;border-radius:2px;font-weight:600}
+.appearance-picker input {width:16px;height:16px;margin:0}
+.appearance-picker label:has(:checked){background:var(--stage);box-shadow:inset 0 -2px var(--ink)}
+.tool-surface,.research-status,.model-card,.method-card {border:1px solid var(--divider)}
+.panel-heading,.tabs,.session-filters,.inspector-summary section,td,th {border-color:var(--divider)}
+th {background:var(--stage);font:600 12px/1.4 var(--ui)}
+th,td {padding:8px;vertical-align:top}
+tbody tr:hover {background:var(--stage)}
+.tabs button.active {box-shadow:inset 0 -2px var(--ink);font-weight:650}
+.section-heading h2,.panel-heading h2,.tool-surface h2 {font:700 20px/1.25 var(--display);letter-spacing:-.025em}
+select,textarea,input:not([type]) {max-width:100%;border-radius:var(--radius)}
+.table-scroll,.desk-body {overscroll-behavior-inline:contain}
+.tool-surface,.tool-split>*,.model-grid>*,.session-filters>* {min-width:0}
+.upload-target {margin-bottom:12px}
+:focus-visible {outline:3px solid var(--ink);outline-offset:2px}
+.appearance-picker label:focus-within {outline:3px dashed var(--ink);outline-offset:-5px}
+@media(max-width:760px){.station-heading h1{font-size:24px}.analysis-toolbar{padding:8px}.dropzone{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.primary:active:not(:disabled),.dropzone:active span{transform:none}}
+.inspector-summary,.evidence-desk {padding-block:0}.inspector-summary {margin-top:0}.inspector-summary>summary,.evidence-desk>summary {width:100%}
+
+.main-shell {min-height:100svh}
+.main-shell main {min-height:calc(100svh - 105px)}
+.station-rail {overflow-y:auto;overscroll-behavior:contain}
+.station-rail button,.rail-bottom kbd,.mode-control button,.evidence-desk nav button {white-space:nowrap}
+.station-rail button svg {flex-shrink:0}
+.station-brand small {font-size:10px;letter-spacing:.04em}
+.live,.station-footer,.inspector-summary small,.section-label span {font-size:var(--xs)}
+.rail-bottom button {gap:8px;padding-inline:8px}
+.rail-bottom kbd {white-space:nowrap}
+.specimen-frame.specimen-viewport,.specimen-viewport:fullscreen {background:var(--inspection)}
+code,kbd,time,pre,.mono,.run-summary dd,td,.live {font-variant-numeric:tabular-nums slashed-zero}
+.section-heading,.panel-heading,.viewer-controls {flex-wrap:wrap}
+.viewer-controls button,.analysis-toolbar button {min-height:var(--control-height)}
+:where(button,summary,select):focus-visible {outline-offset:-3px}
+.settings-drawer,.command-modal {max-height:100dvh}
+.station-heading p,.footnote {hanging-punctuation:first last}
+.dragging .dropzone {outline:2px dashed var(--ink);outline-offset:-8px}

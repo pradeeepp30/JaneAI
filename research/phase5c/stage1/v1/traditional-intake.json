@@ -1,0 +1,350 @@
+[
+  {
+    "annotation": {
+      "A": "Im_16",
+      "B": "Grayscale 3456x4608",
+      "C": "Parking lot",
+      "D": "T_16",
+      "E": "Copy-move",
+      "F": "Im16_cm1.jpg",
+      "G": "Mountain",
+      "H": "Upper",
+      "I": "Mask16",
+      "J": "Mask16_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 188764303,
+      "sha256": "5eca5f8e496b7d15174c6f74dadaf51f3138d06d2414b37f6eafde2b9d68607f",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/b34b7785-3591-4aea-a539-fdea01e2d6fe/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Im_16.jpg",
+    "path": "data/phase5c1/cg/members/Im_16.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "ORIGINAL",
+    "sha256": "54eeff0f9ffb2f8d6ac91967249cecbf4b16635488db692b771ea72252f2f1b9",
+    "source_id": "cg1050:16"
+  },
+  {
+    "annotation": {
+      "A": "Im_16",
+      "B": "Grayscale 3456x4608",
+      "C": "Parking lot",
+      "D": "T_16",
+      "E": "Copy-move",
+      "F": "Im16_cm1.jpg",
+      "G": "Mountain",
+      "H": "Upper",
+      "I": "Mask16",
+      "J": "Mask16_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1577409281,
+      "sha256": "02bae4a8111a867a9b9cea4c85f3558a8377539cc0161bc23766ff65551e8b91",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/00dbe789-25f9-4cb1-bf83-f033971ce185/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "T_16/Im16_cm1.jpg",
+    "path": "data/phase5c1/cg/members/Im16_cm1.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "TAMPERED",
+    "sha256": "55811a6a5d846d961c6381fc85792fc850a61036a66b421b79ee9f6cf9b71bbc",
+    "source_id": "cg1050:16"
+  },
+  {
+    "annotation": {
+      "A": "Im_16",
+      "B": "Grayscale 3456x4608",
+      "C": "Parking lot",
+      "D": "T_16",
+      "E": "Copy-move",
+      "F": "Im16_cm1.jpg",
+      "G": "Mountain",
+      "H": "Upper",
+      "I": "Mask16",
+      "J": "Mask16_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1112130825,
+      "sha256": "b2de00d4ed6e89f3bbc455ecd9969f79c172852e644232160661439868d66265",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/d7c52630-d760-473b-86d7-2305d4ad9330/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Mask16/Mask16_cm1.png",
+    "path": "data/phase5c1/cg/members/Mask16_cm1.png",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "MASK",
+    "sha256": "dfe4c09cbbb4f5cf07b431b668f6cb9a5107a49fedcf4269c5b7bbb03d098060",
+    "source_id": "cg1050:16"
+  },
+  {
+    "annotation": {
+      "A": "Im_17",
+      "B": "Grayscale 4608x3456",
+      "C": "Kitchen",
+      "D": "T_17",
+      "E": "Copy-move",
+      "F": "Im17_cm1.jpg",
+      "G": "Condiment",
+      "H": "Middle",
+      "I": "Mask17",
+      "J": "Mask17_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 188764303,
+      "sha256": "5eca5f8e496b7d15174c6f74dadaf51f3138d06d2414b37f6eafde2b9d68607f",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/b34b7785-3591-4aea-a539-fdea01e2d6fe/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Im_17.jpg",
+    "path": "data/phase5c1/cg/members/Im_17.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "ORIGINAL",
+    "sha256": "74073d43b054bb403c07a449a54b1820c2b7941ea2d3435589f05accf3d0b1b8",
+    "source_id": "cg1050:17"
+  },
+  {
+    "annotation": {
+      "A": "Im_17",
+      "B": "Grayscale 4608x3456",
+      "C": "Kitchen",
+      "D": "T_17",
+      "E": "Copy-move",
+      "F": "Im17_cm1.jpg",
+      "G": "Condiment",
+      "H": "Middle",
+      "I": "Mask17",
+      "J": "Mask17_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1577409281,
+      "sha256": "02bae4a8111a867a9b9cea4c85f3558a8377539cc0161bc23766ff65551e8b91",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/00dbe789-25f9-4cb1-bf83-f033971ce185/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "T_17/Im17_cm1.jpg",
+    "path": "data/phase5c1/cg/members/Im17_cm1.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "TAMPERED",
+    "sha256": "a21dfc00e9c336c30dd6b8204058df2fb5980359b4ce9c3f4655c543d9e08a4a",
+    "source_id": "cg1050:17"
+  },
+  {
+    "annotation": {
+      "A": "Im_17",
+      "B": "Grayscale 4608x3456",
+      "C": "Kitchen",
+      "D": "T_17",
+      "E": "Copy-move",
+      "F": "Im17_cm1.jpg",
+      "G": "Condiment",
+      "H": "Middle",
+      "I": "Mask17",
+      "J": "Mask17_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1112130825,
+      "sha256": "b2de00d4ed6e89f3bbc455ecd9969f79c172852e644232160661439868d66265",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/d7c52630-d760-473b-86d7-2305d4ad9330/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Mask17/Mask17_cm1.png",
+    "path": "data/phase5c1/cg/members/Mask17_cm1.png",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "MASK",
+    "sha256": "8070c2520b2b2aef66b7f6fb63a6cef8280a8e92f00b4665f389fc3908d50e98",
+    "source_id": "cg1050:17"
+  },
+  {
+    "annotation": {
+      "A": "Im_18",
+      "B": "Grayscale 4608x3456",
+      "C": "Street",
+      "D": "T_18",
+      "E": "Copy-move",
+      "F": "Im18_cm1.jpg",
+      "G": "Window",
+      "H": "Middle right",
+      "I": "Mask18",
+      "J": "Mask18_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 188764303,
+      "sha256": "5eca5f8e496b7d15174c6f74dadaf51f3138d06d2414b37f6eafde2b9d68607f",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/b34b7785-3591-4aea-a539-fdea01e2d6fe/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Im_18.jpg",
+    "path": "data/phase5c1/cg/members/Im_18.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "ORIGINAL",
+    "sha256": "ab5a32c46e3e4e4fe8d9b783d3f17a92c2658b15b67e31c145b377bf66cac858",
+    "source_id": "cg1050:18"
+  },
+  {
+    "annotation": {
+      "A": "Im_18",
+      "B": "Grayscale 4608x3456",
+      "C": "Street",
+      "D": "T_18",
+      "E": "Copy-move",
+      "F": "Im18_cm1.jpg",
+      "G": "Window",
+      "H": "Middle right",
+      "I": "Mask18",
+      "J": "Mask18_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1577409281,
+      "sha256": "02bae4a8111a867a9b9cea4c85f3558a8377539cc0161bc23766ff65551e8b91",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/00dbe789-25f9-4cb1-bf83-f033971ce185/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "T_18/Im18_cm1.jpg",
+    "path": "data/phase5c1/cg/members/Im18_cm1.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "TAMPERED",
+    "sha256": "e0e16dbbea5029879d8616118c7abe7c61df86ff93d4011bb0dda225c5f4cbf4",
+    "source_id": "cg1050:18"
+  },
+  {
+    "annotation": {
+      "A": "Im_18",
+      "B": "Grayscale 4608x3456",
+      "C": "Street",
+      "D": "T_18",
+      "E": "Copy-move",
+      "F": "Im18_cm1.jpg",
+      "G": "Window",
+      "H": "Middle right",
+      "I": "Mask18",
+      "J": "Mask18_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1112130825,
+      "sha256": "b2de00d4ed6e89f3bbc455ecd9969f79c172852e644232160661439868d66265",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/d7c52630-d760-473b-86d7-2305d4ad9330/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Mask18/Mask18_cm1.png",
+    "path": "data/phase5c1/cg/members/Mask18_cm1.png",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "MASK",
+    "sha256": "4bfa4c0a8357604659747e45257d15c9ed06808dbbf1bfe65e1a09a7a78b570f",
+    "source_id": "cg1050:18"
+  },
+  {
+    "annotation": {
+      "A": "Im_19",
+      "B": "Grayscale 4608x3456",
+      "C": "Playroom",
+      "D": "T_19",
+      "E": "Copy-move",
+      "F": "Im19_cm1.jpg",
+      "G": "Circle in the machine",
+      "H": "Middle",
+      "I": "Mask19",
+      "J": "Mask19_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 188764303,
+      "sha256": "5eca5f8e496b7d15174c6f74dadaf51f3138d06d2414b37f6eafde2b9d68607f",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/b34b7785-3591-4aea-a539-fdea01e2d6fe/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Im_19.jpg",
+    "path": "data/phase5c1/cg/members/Im_19.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "ORIGINAL",
+    "sha256": "b686a50c5f0f2bad72f36622d0167f77f53ab6d9672a81b67866ff2c4d34c701",
+    "source_id": "cg1050:19"
+  },
+  {
+    "annotation": {
+      "A": "Im_19",
+      "B": "Grayscale 4608x3456",
+      "C": "Playroom",
+      "D": "T_19",
+      "E": "Copy-move",
+      "F": "Im19_cm1.jpg",
+      "G": "Circle in the machine",
+      "H": "Middle",
+      "I": "Mask19",
+      "J": "Mask19_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1577409281,
+      "sha256": "02bae4a8111a867a9b9cea4c85f3558a8377539cc0161bc23766ff65551e8b91",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/00dbe789-25f9-4cb1-bf83-f033971ce185/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "T_19/Im19_cm1.jpg",
+    "path": "data/phase5c1/cg/members/Im19_cm1.jpg",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "TAMPERED",
+    "sha256": "18bfd5ea378ae576879c41233ac76e739d529ee93daa416b1a53e2d4de7375ef",
+    "source_id": "cg1050:19"
+  },
+  {
+    "annotation": {
+      "A": "Im_19",
+      "B": "Grayscale 4608x3456",
+      "C": "Playroom",
+      "D": "T_19",
+      "E": "Copy-move",
+      "F": "Im19_cm1.jpg",
+      "G": "Circle in the machine",
+      "H": "Middle",
+      "I": "Mask19",
+      "J": "Mask19_cm1.png",
+      "K": "Black"
+    },
+    "archive": {
+      "bytes": 1112130825,
+      "sha256": "b2de00d4ed6e89f3bbc455ecd9969f79c172852e644232160661439868d66265",
+      "url": "https://data.mendeley.com/public-files/datasets/dk84bmnyw9/files/d7c52630-d760-473b-86d7-2305d4ad9330/file_downloaded"
+    },
+    "credit": "Ballesteros L, Castro and Renza, CG-1050 v2",
+    "description_sha256": "a7a8dc2876b20002eaedd241124c38409411b949246cbcc1859cda25ec599986",
+    "member": "Mask19/Mask19_cm1.png",
+    "path": "data/phase5c1/cg/members/Mask19_cm1.png",
+    "revision": "10.17632/dk84bmnyw9.2",
+    "rights": "CC BY 4.0",
+    "role": "MASK",
+    "sha256": "230bf02b210df5fd1efe7fb90ae1ab84563a19615092919eaaecd12d6947553a",
+    "source_id": "cg1050:19"
+  }
+]

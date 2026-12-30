@@ -1,0 +1,167 @@
+{
+  "input": "0242fc03863a2f21ff7d156ef1757951f71c03f94edb5aa043f92ff8281567b5",
+  "profile": "cpu",
+  "ready_seconds": 27.82799999999952,
+  "torch": "2.2.2+cpu",
+  "image_bytes": {
+    "jane-web:local": 103747306,
+    "jane-api:cpu-local": 620150383
+  },
+  "auth_isolation_restart_export": "PASSED",
+  "runs": [
+    {
+      "mode": "quick",
+      "seconds": 32.95300000000043,
+      "outputs": {
+        "models": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.00610331876111656,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112612248280904
+        },
+        "verdict": "Uncertain",
+        "p_fake": 0.001506624551394986,
+        "review_reasons": [
+          "Quick Scan provides preliminary whole-image evidence only.",
+          "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+        ],
+        "detectors": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+            "completed",
+            0.00610331876111656
+          ],
+          "DDA DINOv2-L/14 (NeurIPS 2025)": [
+            "completed",
+            0.027112612248280904
+          ]
+        },
+        "local": {
+          "score": null,
+          "review_required": null,
+          "status": "not_run"
+        },
+        "maps": {}
+      },
+      "performance": {
+        "forensics_seconds": 0.020556144999773096,
+        "classifier_inference_seconds": 5.575991787000021,
+        "peak_allocated_bytes": null,
+        "peak_reserved_bytes": null,
+        "total_seconds": 30.140396077000332,
+        "memory_before": {
+          "process_rss_bytes": 424665088,
+          "system_available_bytes": 6599106560,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "memory_after": {
+          "process_rss_bytes": 2990235648,
+          "system_available_bytes": 4550668288,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "cache_hits": 0,
+        "cache_misses": 2,
+        "completed_detectors": 2,
+        "failed_detectors": 0
+      },
+      "parity": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "vs_gpu": {
+        "max_delta": 8.727476297730463e-08,
+        "changed": [
+          "/review_reasons"
+        ],
+        "maps_identical": true,
+        "passed": false
+      }
+    },
+    {
+      "mode": "quick",
+      "seconds": 3.5460000000002765,
+      "outputs": {
+        "models": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": 0.00610331876111656,
+          "DDA DINOv2-L/14 (NeurIPS 2025)": 0.027112612248280904
+        },
+        "verdict": "Uncertain",
+        "p_fake": 0.001506624551394986,
+        "review_reasons": [
+          "Quick Scan provides preliminary whole-image evidence only.",
+          "Some detectors ran outside the fitted CUDA protocol. Review the raw evidence."
+        ],
+        "detectors": {
+          "B-Free DINOv2-B/14 (CVPR 2025, research)": [
+            "completed",
+            0.00610331876111656
+          ],
+          "DDA DINOv2-L/14 (NeurIPS 2025)": [
+            "completed",
+            0.027112612248280904
+          ]
+        },
+        "local": {
+          "score": null,
+          "review_required": null,
+          "status": "not_run"
+        },
+        "maps": {}
+      },
+      "performance": {
+        "forensics_seconds": 0.011696093999944424,
+        "classifier_inference_seconds": 3.348440945999755,
+        "peak_allocated_bytes": null,
+        "peak_reserved_bytes": null,
+        "total_seconds": 3.408333696000227,
+        "memory_before": {
+          "process_rss_bytes": 2990239744,
+          "system_available_bytes": 4544184320,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "memory_after": {
+          "process_rss_bytes": 2992771072,
+          "system_available_bytes": 4544352256,
+          "system_total_bytes": 8156626944,
+          "gpu_free_bytes": null,
+          "gpu_total_bytes": null
+        },
+        "cache_hits": 2,
+        "cache_misses": 0,
+        "completed_detectors": 2,
+        "failed_detectors": 0
+      },
+      "parity": {
+        "max_delta": 3.49761913589694e-08,
+        "changed": [],
+        "maps_identical": true,
+        "passed": true
+      },
+      "vs_gpu": {
+        "max_delta": 8.727476297730463e-08,
+        "changed": [
+          "/review_reasons"
+        ],
+        "maps_identical": true,
+        "passed": false
+      }
+    }
+  ],
+  "cgroup_peak_bytes": 3758813184,
+  "batch": {
+    "counts": {
+      "queued": 0,
+      "running": 0,
+      "completed": 2,
+      "partially_completed": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "seconds": 6.813000000000102
+  }
+}

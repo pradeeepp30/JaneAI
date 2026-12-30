@@ -19,7 +19,13 @@ async function main() {
   dom.window.matchMedia=()=>({matches:true,media:'(prefers-reduced-motion: reduce)',onchange:null,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){},dispatchEvent(){return true;}});
   globalThis.requestAnimationFrame=dom.window.requestAnimationFrame.bind(dom.window);
   globalThis.cancelAnimationFrame=dom.window.cancelAnimationFrame.bind(dom.window);
-  const originalFetch=globalThis.fetch;
+  const nativeFetch=globalThis.fetch;
+  const originalFetch:typeof fetch=(input,init)=>{
+    const headers=new Headers(init?.headers);
+    if(process.env.JANE_SMOKE_COOKIE && new URL(String(input),base).origin===new URL(base).origin)
+      headers.set('cookie',process.env.JANE_SMOKE_COOKIE);
+    return nativeFetch(input,{...init,headers});
+  };
   const created:string[]=[];
   globalThis.fetch=async(input,init)=>{
     const url=typeof input==='string'?new URL(input,base):input;
@@ -33,7 +39,8 @@ async function main() {
   const {displayVerdict}=await import('../src/components/case-summary');
   const root=createRoot(dom.window.document.getElementById('root')!);
   const waitFor=async(predicate:()=>boolean,label:string)=>{
-    const deadline=Date.now()+120000;
+    // WSL bind mounts can take several minutes to read cold checkpoints.
+    const deadline=Date.now()+(process.env.JANE_SMOKE_COOKIE?420000:120000);
     while(Date.now()<deadline){
       if(predicate())return;
       await act(async()=>{await new Promise(resolve=>setTimeout(resolve,250));});
@@ -48,6 +55,19 @@ async function main() {
     const image=new File([await readFile(imagePath)],basename(imagePath),{type:'image/png'});
     Object.defineProperty(input,'files',{configurable:true,value:[image]});
     await act(async()=>{input.dispatchEvent(new dom.window.Event('change',{bubbles:true}));});
+    const settingsButton=dom.window.document.querySelector<HTMLButtonElement>('button[aria-label="Settings"]')!;
+    await act(async()=>settingsButton.click());
+    const choices=Array.from(dom.window.document.querySelectorAll<HTMLInputElement>('input[name="workstation-appearance"]'));
+    assert.equal(choices.length,3);
+    for(const choice of choices){
+      await act(async()=>choice.click());
+      assert.equal(dom.window.localStorage.getItem('jane-theme'),choice.value);
+      const {theme}=dom.window.document.documentElement.dataset;
+      assert.equal(theme,choice.value==='system'?'dark':choice.value);
+      assert.equal(dom.window.document.querySelector('input[type="file"]'),input);
+      assert.equal(input.files?.[0],image);
+    }
+    await act(async()=>dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true})));
     await waitFor(()=>!!dom.window.document.querySelector('[data-testid="analysis-result"]'),'real result displayed after upload');
     assert.equal(created.length,1,'A file selection must submit exactly one job, including in StrictMode');
     const response=await originalFetch(`${base}/api/jobs/${created[0]}`);
@@ -109,8 +129,14 @@ async function main() {
       assert(local?.querySelector('img[alt^="TruFor reliability map"]'),'TruFor must retain its genuine reliability map');
       assert(local?.querySelector('img[alt="TruFor manipulation overlay"]'),'The selected model must expose its overlay');
     }
-    assert(dom.window.document.body.textContent?.includes('Manual review required'));
-    assert(dom.window.document.body.textContent?.includes('Full image'));
+    const reviewBox=dom.window.document.querySelector('.review-box');
+    assert.equal(!!reviewBox,!!result.review_reasons?.length);
+    if(reviewBox){
+      assert(reviewBox.textContent?.includes('Manual review required'));
+      for(const reason of result.review_reasons??[])assert(reviewBox.textContent?.includes(reason));
+    }
+    assert.equal(!!dom.window.document.querySelector('.region-grid')?.textContent?.includes('Full image'),
+      result.faces.some(region=>region.full_image));
     assert(dom.window.document.body.textContent?.includes('Whole-image detectors check synthesis'));
     assert(!dom.window.document.body.textContent?.includes('Investigation agent'));
     const button=(text:string)=>Array.from(dom.window.document.querySelectorAll('button')).find(element=>element.getAttribute('aria-label')===text||element.textContent?.trim()===text);
@@ -144,7 +170,7 @@ async function main() {
   }finally{
     await act(async()=>root.unmount());
     for(const id of created)await originalFetch(`${base}/api/jobs/${id}`,{method:'DELETE'});
-    globalThis.fetch=originalFetch;
+    globalThis.fetch=nativeFetch;
     dom.window.close();
   }
 }

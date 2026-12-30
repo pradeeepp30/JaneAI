@@ -24,7 +24,13 @@ export type DetectorResult = {name:string;architecture:string;specialization:str
 export type Result = {forensic_evidence?:ForensicEvidence;evidence?:{id:string;sha256:string;duplicate:boolean};performance?:Record<string,unknown>;detector_results?:DetectorResult[];assessment?:{origin:string;integrity:string;facial_integrity:string;provenance:string;reasons:string[]};detector_telemetry?:Record<string,{device:string;seconds:number;peak_bytes:number|null;fallback?:boolean}>;multistream_assessment?:MultiStreamAssessment;forensics?:{items:ForensicMap[];optional_models?:ForensicMap[];jpeg_error_level_available?:boolean;error?:string};hybrid_assessment?:{classification:string;reason:string;probabilities?:Record<string,number>};filename:string; media_type:string; p_fake:number; verdict:string; disagreement:number; models:Record<string,number>; labels:Record<string,string>; faces:Face[]; timeline:{time:number; frame:number; score:number|null}[]; duration:number|null; elapsed:number; options:Settings; errors:{model:string; error:string; replacements:string[]}[]; warnings?:string[];review_reasons?:string[];calibration?:Calibration;model_metadata?:Record<string,unknown>;input_scope?:Record<string,unknown>;review_policy_version?:string; aggregation_note:string;file_properties?:ImageProperties|null;local_edits?:LocalEdits};
 export type Job = {phase?:string;id:string; filename:string; created:number; status:string; progress:number; error:string|null; result:Result|null; options?:Settings; events:{message:string; time:number; level:string}[]};
 export async function api<T>(path:string, init?:RequestInit):Promise<T> {
+  if(init?.method==='POST' && (path==='/jobs'||path.endsWith('/batches')||path.endsWith('/retry'))){
+    const headers=new Headers(init.headers);
+    if(!headers.has('idempotency-key'))headers.set('idempotency-key',crypto.randomUUID());
+    init={...init,headers};
+  }
   const response = await fetch(`/api${path}`, {...init, cache:'no-store'});
+  if (response.status===401 && typeof window!=='undefined') window.dispatchEvent(new Event('jane-expired'));
   if (!response.ok) {
     let message = `Backend request failed (${response.status}). Check that the Python API is running.`;
     try { const body=await response.json(); message=typeof body.detail==='string'?body.detail:body.detail?.message||JSON.stringify(body.detail)||message; } catch {}

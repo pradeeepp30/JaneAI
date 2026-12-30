@@ -9,7 +9,11 @@ export function displayVerdict(result:Result) {
   if(category==='Fully AI-generated') return 'Likely AI-generated.';
   if(hasEditFinding(category)||(!category&&result.faces.some(face=>!face.full_image&&face.verdict==='Likely Fake'))) return 'Likely edited / manipulated.';
  }
- if(result.verdict==='Likely Real'&&!result.local_edits?.review_required&&(!category||category==='Likely authentic')) return 'No manipulation indicators found.';
+ if(result.verdict==='Likely Real'&&!result.local_edits?.review_required&&(!category||category==='Likely authentic')) {
+  const hasRawRegions=Object.values(result.multistream_assessment?.localizations??{}).some(layer=>layer.raw_regions?.length);
+  if(hasRawRegions && result.local_edits?.status==='completed') return 'No image-level edit flag.';
+  return 'No manipulation indicators found.';
+ }
  return 'Inconclusive.';
 }
 
@@ -23,6 +27,7 @@ function hasEditFinding(category?:string) {
 }
 
 function explanation(result:Result, verdict:string) {
+ if(verdict==='No image-level edit flag.') return 'The image-level checks stayed below their review thresholds. Local detectors highlighted regions. Inspect the raw response maps under Localisation.';
  if(verdict==='Likely AI-generated.') return 'The fitted assessment identified a whole-image synthesis signal.';
  if(verdict==='Likely edited / manipulated.') return 'The analysis detected signals consistent with manipulation.';
  if(verdict==='No manipulation indicators found.') return 'The checks that ran found no strong manipulation signal.';

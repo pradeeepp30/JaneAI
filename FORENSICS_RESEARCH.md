@@ -39,3 +39,27 @@ See research/EXPERIMENT_PROTOCOL.md for the protocol, research/DATASET_REGISTRY.
 ## Phase 5B.3 development comparison
 
 See [the matched region-fusion study](PHASE_5B_STAGE3_REPORT.md) for the measured trade-off between localization and benign highlighted area, including the single-stream PNG failure and family uncertainty. The optional research viewer reads archived maps outside the production worker.
+
+## Phase 5B.4 multi-scale localization
+
+On six paired PNG families, intersecting FUSED So-Fake responses across scales lowered mean control area from 7.70% to 4.28%. Three controls still exceeded 5%. The study includes coordinate checks, native JPEG comparisons and direct timings. [Stage 4 report](PHASE_5B_STAGE4_REPORT.md)
+
+## Phase 5B.5 calibration study
+
+The additional Platt layer increased held-family Brier score on the balanced local-edit cohort. A mean spatial false-alarm ceiling also concealed individual control failures. [Calibration and operating-point report](PHASE_5B_STAGE5_REPORT.md)
+
+## Phase 5B.6 adaptive routing
+
+The dual exit saved detector executions but increased false positives against the fixed pair. All twelve registered GPU paths matched offline replay. [Routing report](PHASE_5B_STAGE6_REPORT.md)
+
+## Phase 5B.7 pre-validation freeze
+
+The fixed TruFor/FUSED pair is the development integrity reference. Spatial choices depend on format and whether the false-alarm ceiling applies to the mean or each image. Independent calibration and final-test enrollment remain open. [Phase 5B final report](PHASE_5B_FINAL_REPORT.md) · [Stage 7 selection](PHASE_5B_STAGE7_REPORT.md)
+
+## Phase 5C.1 public intake
+
+The intake ledger contains 47 quarantined assets in 25 provisional groups. Independent enrollment remains zero. The acquisition report identifies native mask geometry failures, TGIF attribution gaps, remaining role deficits and the custodial release procedure. [Stage 1 report](PHASE_5C_STAGE1_REPORT.md)
+
+## Phase 5C.1B admission readiness
+
+Four native copy-move pairs are ready for independent mask review. The expanded review queue covers 32 provisional connected groups. No independent cohort has met its enrollment floor. [Expansion report](PHASE_5C_STAGE1B_REPORT.md) · [Reviewer handoff](research/phase5c/stage1b/v1/HANDOFF.md)

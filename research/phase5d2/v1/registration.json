@@ -1,0 +1,128 @@
+[
+  {
+    "status": "aligned",
+    "method": "ORB",
+    "matrix": [
+      [
+        0.9852226031910377,
+        -0.1845034781008103,
+        38.07913810974954
+      ],
+      [
+        0.1698539034771807,
+        1.0732013961915685,
+        -35.73252703573874
+      ],
+      [
+        0.00014609642940854796,
+        -4.990789783241273e-05,
+        1.0
+      ]
+    ],
+    "inliers": 285,
+    "matches": 362,
+    "overlap": 0.934345703125,
+    "case": "known affine crop",
+    "seconds": 0.2273165000078734
+  },
+  {
+    "status": "rejected",
+    "matches": 5,
+    "inliers": 3,
+    "support": 0.008929237528085424,
+    "overlap": 0.958095703125,
+    "corroborating_cells": 3,
+    "matrix": [
+      [
+        1.0372272764852404,
+        -0.1687443302555696,
+        25.32524970171541
+      ],
+      [
+        0.13257792038214342,
+        0.9990111251666186,
+        -23.983208869467283
+      ]
+    ],
+    "case": "known affine crop",
+    "method": "landmarks",
+    "seconds": 0.17418719999841414
+  },
+  {
+    "status": "accepted",
+    "matches": 474,
+    "inliers": 405,
+    "support": 0.7795556640625,
+    "overlap": 0.938291015625,
+    "corroborating_cells": 16,
+    "matrix": [
+      [
+        0.9515591764759853,
+        -0.16675981717779367,
+        37.82614401193205
+      ],
+      [
+        0.1507323376532196,
+        1.059225586339294,
+        -33.090222110084824
+      ]
+    ],
+    "case": "known affine crop",
+    "method": "superpoint_lightglue",
+    "seconds": 1.2906167000182904
+  },
+  {
+    "status": "unreliable",
+    "inliers": 3,
+    "reason": "The images did not support a stable similarity transform.",
+    "case": "unverified reference",
+    "method": "ORB",
+    "seconds": 0.009276600001612678
+  },
+  {
+    "status": "rejected",
+    "matches": 5,
+    "inliers": 3,
+    "support": 0.008929237528085424,
+    "overlap": 0.926240234375,
+    "corroborating_cells": 1,
+    "matrix": [
+      [
+        1.622346271534835,
+        -0.24527067368088087,
+        -49.555611690508265
+      ],
+      [
+        0.05223250200374289,
+        0.9188372774908147,
+        -3.6133387183875683
+      ]
+    ],
+    "case": "unverified reference",
+    "method": "landmarks",
+    "seconds": 0.16428609998547472
+  },
+  {
+    "status": "rejected",
+    "matches": 48,
+    "inliers": 20,
+    "support": 0.0562744140625,
+    "overlap": 0.809150390625,
+    "corroborating_cells": 0,
+    "matrix": [
+      [
+        1.1351196267455748,
+        -0.12181568338139673,
+        5.038448173224975
+      ],
+      [
+        0.05705310145777851,
+        0.8037807091675963,
+        8.333223923340643
+      ]
+    ],
+    "case": "unverified reference",
+    "method": "superpoint_lightglue",
+    "seconds": 1.52868259997922
+  }
+]

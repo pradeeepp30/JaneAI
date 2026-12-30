@@ -1,0 +1,97 @@
+{
+  "assets": [
+    {
+      "catalog_sha256": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+      "exif_path": "data/phase5c1/camera/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e.txt",
+      "exif_sha256": "e1a21f42a5bd530bf96644ca20b185a0439f3f62fb81387008c09285a63abccf",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "make": "Canon",
+      "model": "EOS 7D",
+      "path": "data/phase5c1/camera/3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e.CR2",
+      "sha256": "3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e",
+      "source_url": "https://raw.pixls.us/getfile.php/129/nice/Canon - EOS 7D - sRAW2 (sRAW) (3:2).CR2",
+      "upstream_row": [
+        "Canon",
+        "EOS 7D",
+        "sRAW2 (sRAW) (3:2)",
+        17.92,
+        "",
+        "<a href='https://creativecommons.org/publicdomain/zero/1.0/' title='Creative Commons 0 - Public Domain' class='cc'>co</a>",
+        "2016-12-29",
+        "<a href='https://raw.pixls.us/getfile.php/129/nice/Canon - EOS 7D - sRAW2 (sRAW) (3:2).CR2'>Canon - EOS 7D - sRAW2 (sRAW) (3:2).CR2</a><div class='checksumdata'><span title='sha256 Checksum'>3789b1ba5d880613104637c40a06619cd9f3b54b0cf62d2d95b9f9e885edcf6e</span>&nbsp;(10.55MB)</div>",
+        "<a target='_blank' href='https://raw.pixls.us/getfile.php/129/exif/RAW_CANON_EOS_7D-sraw.CR2.exif.txt'>exifdata</a>"
+      ]
+    },
+    {
+      "catalog_sha256": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+      "exif_path": "data/phase5c1/camera/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd.txt",
+      "exif_sha256": "b2692ff79ccfe808f01c03ae1e92f9c52a4f9be3dbae0c870bca3e4305d4501c",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "make": "Olympus",
+      "model": "E-P3",
+      "path": "data/phase5c1/camera/540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd.ORF",
+      "sha256": "540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd",
+      "source_url": "https://raw.pixls.us/getfile.php/241/nice/Olympus - E-P3 - 16bit (4:3).ORF",
+      "upstream_row": [
+        "Olympus",
+        "E-P3",
+        "16bit (4:3)",
+        12.4,
+        "",
+        "<a href='https://creativecommons.org/publicdomain/zero/1.0/' title='Creative Commons 0 - Public Domain' class='cc'>co</a>",
+        "2015-01-04",
+        "<a href='https://raw.pixls.us/getfile.php/241/nice/Olympus - E-P3 - 16bit (4:3).ORF'>Olympus - E-P3 - 16bit (4:3).ORF</a><div class='checksumdata'><span title='sha256 Checksum'>540edabdd9d4e6ef8602f56443730cc3133d714dc4d3d2c607e2f0aa6be5cbcd</span>&nbsp;(11.31MB)</div>",
+        "<a target='_blank' href='https://raw.pixls.us/getfile.php/241/exif/RAW_OLYMPUS_EP3.ORF.exif.txt'>exifdata</a>"
+      ]
+    },
+    {
+      "catalog_sha256": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+      "exif_path": "data/phase5c1/camera/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e.txt",
+      "exif_sha256": "4d8582002f9b7d259519855fa9d2e8e4f6f209798f7d2c824a890bf9858d43ad",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "make": "Nikon",
+      "model": "D40X",
+      "path": "data/phase5c1/camera/c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e.NEF",
+      "sha256": "c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e",
+      "source_url": "https://raw.pixls.us/getfile.php/804/nice/Nikon - D40X - 12bit 12bit compressed (Lossy (type 1)) (3:2).NEF",
+      "upstream_row": [
+        "Nikon",
+        "D40X",
+        "12bit 12bit compressed (Lossy (type 1)) (3:2)",
+        10.21,
+        "",
+        "<a href='https://creativecommons.org/publicdomain/zero/1.0/' title='Creative Commons 0 - Public Domain' class='cc'>co</a>",
+        "2017-01-08",
+        "<a href='https://raw.pixls.us/getfile.php/804/nice/Nikon - D40X - 12bit 12bit compressed (Lossy (type 1)) (3:2).NEF'>Nikon - D40X - 12bit 12bit compressed (Lossy (type 1)) (3:2).NEF</a><div class='checksumdata'><span title='sha256 Checksum'>c3e4956f7e2d1f1b3f846b6ec9552678073db0bcaeb51132ec4c60bd2229d56e</span>&nbsp;(8.30MB)</div>",
+        "<a target='_blank' href='https://raw.pixls.us/getfile.php/804/exif/DSC_4670.NEF.exif.txt'>exifdata</a>"
+      ]
+    },
+    {
+      "catalog_sha256": "7f5832461c703641e377ed53f37597049efbe40e535b9eea1f4cf3a00255b169",
+      "exif_path": "data/phase5c1/camera/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93.txt",
+      "exif_sha256": "7ece8896e8d259a273b5d0153943903ae8ca202c2cd4061b5f368ffba2b017fe",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "make": "Leica",
+      "model": "D-LUX (Typ 109)",
+      "path": "data/phase5c1/camera/835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93.RWL",
+      "sha256": "835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93",
+      "source_url": "https://raw.pixls.us/getfile.php/807/nice/Leica - D-LUX (Typ 109) - 1:1.RWL",
+      "upstream_row": [
+        "Leica",
+        "D-LUX (Typ 109)",
+        "1:1",
+        9.59,
+        "",
+        "<a href='https://creativecommons.org/publicdomain/zero/1.0/' title='Creative Commons 0 - Public Domain' class='cc'>co</a>",
+        "2017-01-09",
+        "<a href='https://raw.pixls.us/getfile.php/807/nice/Leica - D-LUX (Typ 109) - 1:1.RWL'>Leica - D-LUX (Typ 109) - 1:1.RWL</a><div class='checksumdata'><span title='sha256 Checksum'>835bd9cae59ad29bfeb12d81d0c88740ddbb9806764aba83fde83b6136e2ec93</span>&nbsp;(11.97MB)</div>",
+        "<a target='_blank' href='https://raw.pixls.us/getfile.php/807/exif/pic_1-1.RWL.exif.txt'>exifdata</a>"
+      ]
+    }
+  ],
+  "errors": []
+}

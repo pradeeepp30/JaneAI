@@ -1,0 +1,296 @@
+[
+  {
+    "family": "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793",
+    "format": "JPEG",
+    "key": "1283151b8dec4212d9e61f3af00c7bcbb247f0959f7bbfe068aa022ad68e4793",
+    "label": 1,
+    "reference_sha256": "5d8a1ca100c5dc81406bfba1a930afa68e31d39b74ade56283cfdb9e245c354e"
+  },
+  {
+    "family": "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8",
+    "format": "JPEG",
+    "key": "21619deed8e567881ee9c82744b501c5b0741c7f2b90a8127e2b6b4b213566d8",
+    "label": 1,
+    "reference_sha256": "05b677cf5bcde17cb45aac0f9b2be99500990224611bd01749c10111e203d273"
+  },
+  {
+    "family": "30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b",
+    "format": "JPEG",
+    "key": "30916ba277bc7ce4e33970bfa6ddca136011f48dcc94f074f3676465c2817e9b",
+    "label": 1,
+    "reference_sha256": "c7bc7acea86fc6b5dc5f53255b33708c7d6aef1589b1f49314aef2a549b4616a"
+  },
+  {
+    "family": "cocoglide:107554",
+    "format": "JPEG",
+    "key": "3f35a48b2e1c2f28845062856298fc64e85015d1fcd5c9a3ff5490473ba21b89",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "format": "JPEG",
+    "key": "3f9d511a944b32c91aec87e2f82fc1237c9cc2799b0a1fd0dc2926519ae1d457",
+    "label": 0,
+    "reference_sha256": "349c9db43e6e8467cb81a59535a27709421bb2eac40e220fb1fd0a5d473fa654"
+  },
+  {
+    "family": "41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f",
+    "format": "JPEG",
+    "key": "41b895d213c380c14ada47f51348f59fa8a642621e46b74c2b6ec2d64c2f7a4f",
+    "label": 1,
+    "reference_sha256": "ccf752ac34de61b4766a160633abcae5cf70b4fef03fcc7f2cbd63dee01c4e2b"
+  },
+  {
+    "family": "4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c",
+    "format": "JPEG",
+    "key": "4bbb0c427ed0cf54b87968a18516eb23139cf2c9f47582335516d5f0220cb12c",
+    "label": 1,
+    "reference_sha256": "f170b364fa8c07c4761378fcf63fdfbd9edcf6aae580b9af73de21e13a44c0ef"
+  },
+  {
+    "family": "543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a",
+    "format": "JPEG",
+    "key": "543ea9df16a91de19e3c1541f2188fc4b72c641ad060a5650f2f6888c093450a",
+    "label": 1,
+    "reference_sha256": "d536187602f1f3a9f71397cf9f657820400f28fd6995983900da6fcb1981d935"
+  },
+  {
+    "family": "5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01",
+    "format": "JPEG",
+    "key": "5faaad811aa8afc9c056f9cd8f893f5063fe2f5cdfd508966db334f66f232b01",
+    "label": 0,
+    "reference_sha256": "42b78e20c66f2a14c006c3b0d24b8dc4ca4ffb53ad97ced3b28140df174241d9"
+  },
+  {
+    "family": "61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2",
+    "format": "JPEG",
+    "key": "61ea2fccd5d629bf84c6ca485ac50dd7a16e3d4455dafee38e6dc45f3e43a0c2",
+    "label": 0,
+    "reference_sha256": "42b78e20c66f2a14c006c3b0d24b8dc4ca4ffb53ad97ced3b28140df174241d9"
+  },
+  {
+    "family": "cocoglide:129054",
+    "format": "JPEG",
+    "key": "64301221380f2fcd4e6f092add40951cc1eca2ddaf56fd3bb3b9bdab6e17008e",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a",
+    "format": "JPEG",
+    "key": "6882d1862e149261b1458a085fe209a8042d9a4297465be5fbe89ad08276c76a",
+    "label": 1,
+    "reference_sha256": "2db7321fe28316546ca93e09b6210b45d45e48e9043ccd8a7a074a15236aa030"
+  },
+  {
+    "family": "73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895",
+    "format": "JPEG",
+    "key": "73ab79f9ea9d47d6350036152a9d287e6482da6aa226395650148b925c5ef895",
+    "label": 1,
+    "reference_sha256": "e4ae25491e3851244b9aa59345604344e5b30c85c7c0b66b4d6c914c42cdd941"
+  },
+  {
+    "family": "77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712",
+    "format": "JPEG",
+    "key": "77b67acab9e9837c2cdf73b8babceafde677ad60c57049bed3f35e615152b712",
+    "label": 0,
+    "reference_sha256": "349c9db43e6e8467cb81a59535a27709421bb2eac40e220fb1fd0a5d473fa654"
+  },
+  {
+    "family": "cocoglide:125062",
+    "format": "JPEG",
+    "key": "7cc16f6cea439a4bda8e7d5702fb7ee7057c2cd253879977e1563ab945d92629",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6",
+    "format": "JPEG",
+    "key": "919c0eb90890c0eb0cdcd2d071ca15a9e85b23bf10caed9d1fe144ef6ccb8ce6",
+    "label": 1,
+    "reference_sha256": "28d540c33b4e07f53d183187048b3e10051a6dad70ae610b456d5354f68548e6"
+  },
+  {
+    "family": "9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353",
+    "format": "JPEG",
+    "key": "9230fce61bb925b0f47978d9d9b90eee7a29d6086d7b8edf3cdd4f4d9e6c6353",
+    "label": 0,
+    "reference_sha256": "349c9db43e6e8467cb81a59535a27709421bb2eac40e220fb1fd0a5d473fa654"
+  },
+  {
+    "family": "a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb",
+    "format": "JPEG",
+    "key": "a38b91819150d530c23c61210d83e20521f0d2ba4b19262366856f61e868c1fb",
+    "label": 1,
+    "reference_sha256": "d428cdb68c9917d794950800d672457fa2d3e629d0c95a28897af69555f85f07"
+  },
+  {
+    "family": "aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5",
+    "format": "JPEG",
+    "key": "aad5355b26c33ec21d1a2bb87b3bc150f98234ef60c246eff8235f08583e64d5",
+    "label": 1,
+    "reference_sha256": "4518121933923c8463148977743269c5acf65f30dc91c55bf0abe01fbce5dad6"
+  },
+  {
+    "family": "bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e",
+    "format": "JPEG",
+    "key": "bc2ca892b27efa3b1c546c2c2c010342f5d1d81b1b237a1be7c98e2bb75e9e1e",
+    "label": 1,
+    "reference_sha256": "48295fe3f31551ed212d97d2f76073b2ca1523da02c8c262e2acd728c766a1a2"
+  },
+  {
+    "family": "bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165",
+    "format": "JPEG",
+    "key": "bd29c9b9ed13f38f4be59d56d341721c2c861c6cff9435bccf1b6a7a35d65165",
+    "label": 1,
+    "reference_sha256": "b849e82f72b6c7e2fea4d0c3368b2682f1d29aef88648aa805ad7e746cd372f0"
+  },
+  {
+    "family": "c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a",
+    "format": "JPEG",
+    "key": "c1ef2dacb8964b34a50e53d4ca6ede11be89c6b2185e1f980b5b9464bde5ac9a",
+    "label": 1,
+    "reference_sha256": "5be9d36635b9f53fa8340a73f3061efae1a0cf18e213a02491c13f6f28b60284"
+  },
+  {
+    "family": "e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258",
+    "format": "JPEG",
+    "key": "e53226b3311d329310294bb2dc24b0da632d4b714ae68d577efcfa57501cc258",
+    "label": 1,
+    "reference_sha256": "e83c3f7da29175b0b8c7b35bcad91f16547a5c6a14277725edf20ab8407a2bb4"
+  },
+  {
+    "family": "cocoglide:131938",
+    "format": "JPEG",
+    "key": "ec1b47aaadfdc80b362f5064ea8386f57d7a8a08deb2a13ed7327ade3d271c07",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "format": "JPEG",
+    "key": "f108a8a17e0754c27c6dcbf72bb836ccdd8f4f7c1c1f25a41b2c3797690d45f3",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f",
+    "format": "JPEG",
+    "key": "f5b3a99808e13994e841f75a8786bb2758bf527557a078cea0a187d4ddd8d60f",
+    "label": 1,
+    "reference_sha256": "3f4a2adc91a6cbd27ce6a4fc9753b11254ce8ae358ceb713a6bf2e3aea9e28d8"
+  },
+  {
+    "family": "cocoglide:104612",
+    "format": "JPEG",
+    "key": "fa60bdd1a56fabbde88567073ed5bf5761aab39685e42bcb049713d3f6afcf1a",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf",
+    "format": "JPEG",
+    "key": "fac0bf9e0102db94850143cdf7ce55cb39860230638dabcffd1f6ce8fff1dabf",
+    "label": 0,
+    "reference_sha256": "42b78e20c66f2a14c006c3b0d24b8dc4ca4ffb53ad97ced3b28140df174241d9"
+  },
+  {
+    "family": "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03",
+    "format": "JPEG",
+    "key": "fc10f990c0f43200f1730e840f5a6a87774bb47bda39d07b9e752420fbf32b03",
+    "label": 1,
+    "reference_sha256": "ed6ca8ed9d298ef2cf31e9c01f5ea07c5aa33a4898b852fe32875d6253a0b606"
+  },
+  {
+    "family": "fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba",
+    "format": "JPEG",
+    "key": "fcb8b6616c0283c727d94a032563373675cc16d32952adc8401841691510c7ba",
+    "label": 1,
+    "reference_sha256": "354421597b14ce5c5f5889ffcc4dacfc671ed7c368931a403c4843cb7da3fa9b"
+  },
+  {
+    "family": "cocoglide:129054",
+    "format": "PNG",
+    "key": "0919730d89a9596dfe99a8a467456f9d043d95c3e2e1c569abdb93780b5bc010",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:129054",
+    "format": "PNG",
+    "key": "0a05b47e306a333aed0f4e1742b46f7e91b7cb65bb9754ddad6b2f8b1b8a21b6",
+    "label": 1,
+    "reference_sha256": "00d307fe11d98dd0e8a9490f95ca20f24d7aee774df3dc5e7b0367b18db268f6"
+  },
+  {
+    "family": "cocoglide:104612",
+    "format": "PNG",
+    "key": "1bf84479d04f70a6b7555f6bf323b9b94931aff98e1b5f9e2ea05dfeba4ac202",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "format": "PNG",
+    "key": "3cb2ec5aa16eaca265b117a37f3dd7e4eccc4f1bb7791dceaa01deb6cae55961",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:104612",
+    "format": "PNG",
+    "key": "3f2fee402fee4c639793d96e65d00abb9a4bc8445e14b469893de08b69361f04",
+    "label": 1,
+    "reference_sha256": "3ed0183fa095772a88f9937f86de459cf5529f1aa4463b638715a235aca30014"
+  },
+  {
+    "family": "cocoglide:131938",
+    "format": "PNG",
+    "key": "431451feaf8cbf2775d005f8c9c3ecb641adab5c927dcd652e24779e1a4f44d7",
+    "label": 1,
+    "reference_sha256": "65cfba1cc170cb0fe87dc13efbf1f0b9884400bc87d7533288edd59adc42ea5b"
+  },
+  {
+    "family": "cocoglide:107554",
+    "format": "PNG",
+    "key": "4792ee717003bc52f66b1d401e80aa410804334834a1f2979fee614063c55908",
+    "label": 1,
+    "reference_sha256": "f495d20c346e6e80c4846af5504d4316de69f6760244c24a7becf2de093f20f0"
+  },
+  {
+    "family": "cocoglide:107554",
+    "format": "PNG",
+    "key": "947a5812940a4494d917810f5581bde780e744e07eae5bdb6b081b4fb19adc0d",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:131938",
+    "format": "PNG",
+    "key": "98c11bbd7658ce8d7c034a27c6440c004e95f4d0ef215e6b5121ad4994393b2e",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:125062",
+    "format": "PNG",
+    "key": "cf1095213301f65c2f6edb7f8c50d783f4753a633f17d05d04fbcc1679c4c420",
+    "label": 1,
+    "reference_sha256": "6e16a2056a35114d390261d0b604c372b5b0bc22e35c00addda574692a78c717"
+  },
+  {
+    "family": "cocoglide:125062",
+    "format": "PNG",
+    "key": "e021f50e9be5a9e23b929e40a4aebe85eae849dc1555b0187b52878de23cfb8e",
+    "label": 0,
+    "reference_sha256": null
+  },
+  {
+    "family": "cocoglide:116362",
+    "format": "PNG",
+    "key": "f36aef59c10591e5ada352ad2d6f5a9d04332ff2632321b5fba1e1a33903432d",
+    "label": 1,
+    "reference_sha256": "b82ea0bfe38bbec52e97c26e41ee1f1e11a640bb9349d1e232615187808c4815"
+  }
+]

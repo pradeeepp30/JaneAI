@@ -1,0 +1,28 @@
+{
+  "role": "development",
+  "connected_family": null,
+  "source_ids": [],
+  "donor_ids": [],
+  "subject_scene_links": [],
+  "editor": null,
+  "editor_version": null,
+  "edit_regions": [],
+  "control_history": null,
+  "reviewer": null,
+  "mask_provenance": null,
+  "upstream_membership": "unknown",
+  "rights_record": null,
+  "review_record": null,
+  "original": null,
+  "edited": null,
+  "matched_control": null,
+  "mask": null,
+  "digests": {
+    "rights_record": null,
+    "review_record": null,
+    "original": null,
+    "edited": null,
+    "matched_control": null,
+    "mask": null
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "sha256": "b089f56460edf6d3e3a14f0717c104c350ad4561962143b00539186b01d71f64",
+  "format": "JPEG",
+  "size": [
+    400,
+    400
+  ],
+  "orientation": null,
+  "jpeg_quantization": true,
+  "performance": {
+    "forensics_seconds": 0.006006999999954132,
+    "classifier_inference_seconds": 0.911544500002492,
+    "peak_allocated_bytes": 2059231744,
+    "peak_reserved_bytes": 2315255808,
+    "total_seconds": 62.96800000000076,
+    "memory_before": {
+      "process_rss_bytes": 5107183616,
+      "system_available_bytes": 1220694016,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3332059956,
+      "gpu_total_bytes": 4294443008
+    },
+    "memory_after": {
+      "process_rss_bytes": 3004301312,
+      "system_available_bytes": 2110472192,
+      "system_total_bytes": 16831897600,
+      "gpu_free_bytes": 3332059956,
+      "gpu_total_bytes": 4294443008
+    },
+    "cache_hits": 4,
+    "cache_misses": 0,
+    "completed_detectors": 9,
+    "failed_detectors": 0
+  },
+  "job": "8655298dbe5c48e9a1a6fc07abe6beab",
+  "options": {
+    "models": [
+      "B-Free DINOv2-B/14 (CVPR 2025, research)",
+      "DDA DINOv2-L/14 (NeurIPS 2025)",
+      "GenD PE-L/14 (WACV 2026)",
+      "GenD CLIP-L/14 (WACV 2026)"
+    ],
+    "fusion": "combined_vote",
+    "threshold": 0.5,
+    "uncertain_low": 0.4,
+    "uncertain_high": 0.6,
+    "frames": 16,
+    "aggregation": "mean",
+    "full_image": true,
+    "mvssnet": false,
+    "tile_side": 512,
+    "tile_overlap": 128,
+    "localization_threshold": 0.5,
+    "localizers": null,
+    "native_tiles": false,
+    "scan_mode": "deep"
+  },
+  "assessment": {
+    "localization": {
+      "streams": {
+        "trufor": "available",
+        "catnet": "available"
+      },
+      "status": "Maps available"
+    },
+    "origin": "Photographic",
+    "integrity": "No manipulation detected",
+    "facial_integrity": "No facial manipulation detected",
+    "provenance": "Unavailable",
+    "reasons": [],
+    "credential_status": "not_present",
+    "metadata": "Insufficient information"
+  },
+  "raw_maps": {
+    "trufor": {
+      "present": true,
+      "regions": 8,
+      "scale": "linear 0..65535 PNG, representing model response 0..1",
+      "image_score": 0.1106533482670784,
+      "jpeg_coefficients": null
+    },
+    "catnet": {
+      "present": true,
+      "regions": 2,
+      "scale": "linear 0..65535 PNG, representing model response 0..1",
+      "image_score": null,
+      "jpeg_coefficients": {
+        "luminance_blocks": 2500,
+        "quantization_table": [
+          [
+            3,
+            2,
+            2,
+            3,
+            5,
+            8,
+            10,
+            12
+          ],
+          [
+            2,
+            2,
+            3,
+            4,
+            5,
+            12,
+            12,
+            11
+          ],
+          [
+            3,
+            3,
+            3,
+            5,
+            8,
+            11,
+            14,
+            11
+          ],
+          [
+            3,
+            3,
+            4,
+            6,
+            10,
+            17,
+            16,
+            12
+          ],
+          [
+            4,
+            4,
+            7,
+            11,
+            14,
+            22,
+            21,
+            15
+          ],
+          [
+            5,
+            7,
+            11,
+            13,
+            16,
+            21,
+            23,
+            18
+          ],
+          [
+            10,
+            13,
+            16,
+            17,
+            21,
+            24,
+            24,
+            20
+          ],
+          [
+            14,
+            18,
+            19,
+            20,
+            22,
+            20,
+            21,
+            20
+          ]
+        ],
+        "nonzero_quantized_ac_fraction": 0.16412698412698412
+      }
+    }
+  },
+  "local": {
+    "message": "No strong local editing signal. This does not rule out ChatGPT edits.",
+    "model": "Advanced local editing ensemble",
+    "status": "completed",
+    "score": 0.2030472527421354,
+    "review_threshold": 0.5,
+    "review_required": false,
+    "errors": []
+  },
+  "detectors": [
+    {
+      "name": "B-Free DINOv2-B/14 (CVPR 2025, research)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.03491956922737498,
+      "inference_seconds": 0.3181882000008045,
+      "analyzed_size": null
+    },
+    {
+      "name": "DDA DINOv2-L/14 (NeurIPS 2025)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.03874267810922912,
+      "inference_seconds": 0.29754830000092625,
+      "analyzed_size": null
+    },
+    {
+      "name": "GenD PE-L/14 (WACV 2026)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.2850094437599182,
+      "inference_seconds": 0.15459259999988717,
+      "analyzed_size": null
+    },
+    {
+      "name": "GenD CLIP-L/14 (WACV 2026)",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.08772817672311602,
+      "inference_seconds": 0.14121540000087407,
+      "analyzed_size": null
+    },
+    {
+      "name": "TruFor",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.1106533482670784,
+      "inference_seconds": 0.6229961999997613,
+      "analyzed_size": null
+    },
+    {
+      "name": "FUSED OpenSDID",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.002540992572903633,
+      "inference_seconds": 1.8839812000005622,
+      "analyzed_size": null
+    },
+    {
+      "name": "FUSED So-Fake",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.8269215226173401,
+      "inference_seconds": 2.2092812999999296,
+      "analyzed_size": null
+    },
+    {
+      "name": "DetectiveSAM newer-editor release",
+      "status": "completed",
+      "error": null,
+      "raw_score": 0.7464854121208191,
+      "inference_seconds": 0.5764309999995021,
+      "analyzed_size": null
+    },
+    {
+      "name": "CAT-Net v2",
+      "status": "completed",
+      "error": null,
+      "raw_score": null,
+      "inference_seconds": 2.075755100000606,
+      "analyzed_size": null
+    }
+  ],
+  "local_inputs": [
+    {
+      "name": "TruFor",
+      "score": 0.1106533482670784,
+      "analyzed_size": [
+        400,
+        400
+      ],
+      "coefficient": 0.0
+    },
+    {
+      "name": "FUSED OpenSDID",
+      "score": 0.002540992572903633,
+      "analyzed_size": [
+        512,
+        512
+      ],
+      "coefficient": 0.06367244834387206
+    },
+    {
+      "name": "FUSED So-Fake",
+      "score": 0.8269215226173401,
+      "analyzed_size": [
+        512,
+        512
+      ],
+      "coefficient": 0.14833658191050764
+    },
+    {
+      "name": "DetectiveSAM newer-editor release",
+      "score": 0.7464854121208191,
+      "analyzed_size": [
+        512,
+        512
+      ],
+      "coefficient": 0.21634171931410948
+    }
+  ]
+}
